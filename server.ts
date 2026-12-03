@@ -52,6 +52,16 @@ async function startServer() {
     }
   });
 
+  app.all('/api/scholarships', (_req, res) => {
+    res.setHeader('Allow', 'GET');
+    res.status(405).json({ error: 'Method Not Allowed' });
+  });
+
+  app.all('/api/scholarships/sync', (_req, res) => {
+    res.setHeader('Allow', 'POST');
+    res.status(405).json({ error: 'Method Not Allowed' });
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
