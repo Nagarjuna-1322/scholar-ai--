@@ -40,6 +40,8 @@ const STORAGE_KEYS = {
   auth: 'scholar_ai_auth_v2',
 };
 
+const PROTECTED_ROUTES = new Set<ScreenRoute>(['compare', 'tracker', 'eligibility']);
+
 const DEFAULT_FILTERS: FilterState = {
   query: '',
   category: 'All',
@@ -107,6 +109,21 @@ function loadFromStorage<T>(key: string, fallback: T): T {
   }
 }
 
+function workspaceStorageKey(key: string, uid?: string | null): string {
+  return `${key}:${uid || 'guest'}`;
+}
+
+function loadWorkspaceValue<T>(key: string, fallback: T, uid?: string | null): T {
+  const scopedValue = loadFromStorage<T | undefined>(
+    workspaceStorageKey(key, uid),
+    undefined
+  );
+  if (scopedValue !== undefined) return scopedValue;
+
+  // Preserve pre-workspace browser data as guest data only; never use it for an account.
+  return uid ? fallback : loadFromStorage(key, fallback);
+}
+
 export default function App() {
   const [scholarships, setScholarships] = useState<Scholarship[]>(SCHOLARSHIPS);
 
@@ -118,16 +135,16 @@ export default function App() {
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
 
   const [savedApplications, setSavedApplications] = useState<SavedApplication[]>(() =>
-    loadFromStorage(STORAGE_KEYS.saved, INITIAL_SAVED)
+    loadWorkspaceValue(STORAGE_KEYS.saved, INITIAL_SAVED)
   );
   const [profile, setProfile] = useState<StudentProfile>(() =>
-    loadFromStorage(STORAGE_KEYS.profile, DEFAULT_PROFILE)
+    loadWorkspaceValue(STORAGE_KEYS.profile, DEFAULT_PROFILE)
   );
   const [compareIds, setCompareIds] = useState<number[]>(() =>
-    loadFromStorage(STORAGE_KEYS.compare, INITIAL_COMPARE_IDS)
+    loadWorkspaceValue(STORAGE_KEYS.compare, INITIAL_COMPARE_IDS)
   );
   const [feePlan, setFeePlan] = useState<FeePlanState>(() =>
-    loadFromStorage(STORAGE_KEYS.feePlan, INITIAL_FEE_PLAN)
+    loadWorkspaceValue(STORAGE_KEYS.feePlan, INITIAL_FEE_PLAN)
   );
   const [authUser, setAuthUser] = useState<AuthUser | null>(() =>
     loadFromStorage<AuthUser | null>(STORAGE_KEYS.auth, null)
@@ -139,6 +156,7 @@ export default function App() {
   const toastTimerRef = useRef<number | null>(null);
   const hydratedUidRef = useRef<string | null>(null);
   const skipNextCloudSaveRef = useRef(false);
+  const pendingRouteRef = useRef<{ screen: ScreenRoute; sectionId?: string } | null>(null);
 
   // Keep auth state synchronized with Firebase Authentication
   useEffect(() => {
@@ -152,6 +170,11 @@ export default function App() {
       if (!fbUser) {
         hydratedUidRef.current = null;
         setAuthUser(null);
+        setCurrentScreen('discover');
+        setProfile(loadWorkspaceValue(STORAGE_KEYS.profile, DEFAULT_PROFILE));
+        setSavedApplications(loadWorkspaceValue(STORAGE_KEYS.saved, INITIAL_SAVED));
+        setCompareIds(loadWorkspaceValue(STORAGE_KEYS.compare, INITIAL_COMPARE_IDS));
+        setFeePlan(loadWorkspaceValue(STORAGE_KEYS.feePlan, INITIAL_FEE_PLAN));
         return;
       }
 
@@ -166,6 +189,10 @@ export default function App() {
         signedInAt: fbUser.metadata.lastSignInTime ?? new Date().toISOString(),
       };
       setAuthUser(nextUser);
+      setProfile(loadWorkspaceValue(STORAGE_KEYS.profile, DEFAULT_PROFILE, fbUser.uid));
+      setSavedApplications(loadWorkspaceValue(STORAGE_KEYS.saved, INITIAL_SAVED, fbUser.uid));
+      setCompareIds(loadWorkspaceValue(STORAGE_KEYS.compare, INITIAL_COMPARE_IDS, fbUser.uid));
+      setFeePlan(loadWorkspaceValue(STORAGE_KEYS.feePlan, INITIAL_FEE_PLAN, fbUser.uid));
 
       if (hydratedUidRef.current === fbUser.uid) return;
       hydratedUidRef.current = fbUser.uid;
@@ -233,35 +260,47 @@ export default function App() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEYS.saved, JSON.stringify(savedApplications));
+      window.localStorage.setItem(
+        workspaceStorageKey(STORAGE_KEYS.saved, authUser?.uid),
+        JSON.stringify(savedApplications)
+      );
     } catch {
       // Ignore storage quota errors
     }
-  }, [savedApplications]);
+  }, [authUser?.uid, savedApplications]);
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile));
+      window.localStorage.setItem(
+        workspaceStorageKey(STORAGE_KEYS.profile, authUser?.uid),
+        JSON.stringify(profile)
+      );
     } catch {
       // Ignore storage quota errors
     }
-  }, [profile]);
+  }, [authUser?.uid, profile]);
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEYS.compare, JSON.stringify(compareIds));
+      window.localStorage.setItem(
+        workspaceStorageKey(STORAGE_KEYS.compare, authUser?.uid),
+        JSON.stringify(compareIds)
+      );
     } catch {
       // Ignore storage quota errors
     }
-  }, [compareIds]);
+  }, [authUser?.uid, compareIds]);
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEYS.feePlan, JSON.stringify(feePlan));
+      window.localStorage.setItem(
+        workspaceStorageKey(STORAGE_KEYS.feePlan, authUser?.uid),
+        JSON.stringify(feePlan)
+      );
     } catch {
       // Ignore storage quota errors
     }
-  }, [feePlan]);
+  }, [authUser?.uid, feePlan]);
 
   const showToast = useCallback((message: string) => {
     setToastMessage(message);
@@ -272,6 +311,13 @@ export default function App() {
       setToastMessage(null);
     }, 3600);
   }, []);
+
+  const requireWorkspaceAccess = useCallback(() => {
+    if (authUser?.uid) return true;
+    setAuthModalOpen(true);
+    showToast('Sign in to use your personal ScholarAI workspace');
+    return false;
+  }, [authUser?.uid, showToast]);
 
   useEffect(() => {
     let active = true;
@@ -361,6 +407,10 @@ export default function App() {
   }, [scholarships, selectedScholarship]);
 
   const handleNavigate = (screen: ScreenRoute, sectionId?: string) => {
+    if (PROTECTED_ROUTES.has(screen) && !requireWorkspaceAccess()) {
+      pendingRouteRef.current = { screen, sectionId };
+      return;
+    }
     setCurrentScreen(screen);
     if (sectionId) {
       window.setTimeout(() => {
@@ -400,6 +450,7 @@ export default function App() {
   };
 
   const handleToggleSave = (scholarshipId: number) => {
+    if (!requireWorkspaceAccess()) return;
     const scheme = scholarships.find((s) => s.id === scholarshipId);
     setSavedApplications((prev) => {
       const exists = prev.some((item) => item.scholarshipId === scholarshipId);
@@ -422,6 +473,7 @@ export default function App() {
   };
 
   const handleToggleCompare = (scholarshipId: number) => {
+    if (!requireWorkspaceAccess()) return;
     const scheme = scholarships.find((s) => s.id === scholarshipId);
     setCompareIds((prev) => {
       if (prev.includes(scholarshipId)) {
@@ -442,6 +494,7 @@ export default function App() {
   };
 
   const handleToggleDocument = (scholarshipId: number, docLabel: string) => {
+    if (!requireWorkspaceAccess()) return;
     setSavedApplications((prev) => {
       const existing = prev.find((item) => item.scholarshipId === scholarshipId);
       if (!existing) {
@@ -477,6 +530,7 @@ export default function App() {
   };
 
   const handleUpdateStatus = (scholarshipId: number, status: ApplicationStatus) => {
+    if (!requireWorkspaceAccess()) return;
     setSavedApplications((prev) =>
       prev.map((item) =>
         item.scholarshipId === scholarshipId ? { ...item, status } : item
@@ -485,6 +539,7 @@ export default function App() {
   };
 
   const handleUpdateNotes = (scholarshipId: number, notes: string) => {
+    if (!requireWorkspaceAccess()) return;
     setSavedApplications((prev) =>
       prev.map((item) =>
         item.scholarshipId === scholarshipId ? { ...item, notes } : item
@@ -595,6 +650,7 @@ export default function App() {
             profile={profile}
             onToggleCompare={handleToggleCompare}
             onClearCompare={() => {
+              if (!requireWorkspaceAccess()) return;
               setCompareIds([]);
               showToast('Cleared comparison list');
             }}
@@ -608,7 +664,9 @@ export default function App() {
             savedApplications={savedApplications}
             profile={profile}
             feePlan={feePlan}
-            onUpdateFeePlan={setFeePlan}
+            onUpdateFeePlan={(nextFeePlan) => {
+              if (requireWorkspaceAccess()) setFeePlan(nextFeePlan);
+            }}
             onViewDetails={handleViewDetails}
             onRemoveSaved={handleToggleSave}
             onUpdateStatus={handleUpdateStatus}
@@ -625,8 +683,11 @@ export default function App() {
             profile={profile}
             savedIds={savedIds}
             compareIds={compareIds}
-            onUpdateProfile={setProfile}
+            onUpdateProfile={(nextProfile) => {
+              if (requireWorkspaceAccess()) setProfile(nextProfile);
+            }}
             onResetProfile={() => {
+              if (!requireWorkspaceAccess()) return;
               setProfile(DEFAULT_PROFILE);
               showToast('Reset student profile to defaults');
             }}
@@ -679,9 +740,20 @@ export default function App() {
             setProfile((prev) => ({ ...prev, name: user.name }));
           }
           showToast(`Signed in as ${user.name}`);
+          const pendingRoute = pendingRouteRef.current;
+          pendingRouteRef.current = null;
+          if (pendingRoute) {
+            setCurrentScreen(pendingRoute.screen);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
         }}
         onSignOut={() => {
           hydratedUidRef.current = null;
+          setCurrentScreen('discover');
+          setProfile(loadWorkspaceValue(STORAGE_KEYS.profile, DEFAULT_PROFILE));
+          setSavedApplications(loadWorkspaceValue(STORAGE_KEYS.saved, INITIAL_SAVED));
+          setCompareIds(loadWorkspaceValue(STORAGE_KEYS.compare, INITIAL_COMPARE_IDS));
+          setFeePlan(loadWorkspaceValue(STORAGE_KEYS.feePlan, INITIAL_FEE_PLAN));
           setAuthUser(null);
           showToast('Signed out of ScholarAI');
         }}
