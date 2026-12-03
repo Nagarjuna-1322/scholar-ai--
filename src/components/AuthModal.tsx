@@ -76,7 +76,7 @@ export function AuthModal({
 
     if (!isFirebaseConfigured || !auth) {
       setErrorMessage(
-        'Firebase is not configured yet. Add VITE_FIREBASE_* keys to .env.local to enable authentication.'
+        'Firebase Authentication is not configured. Check firebase-applet-config.json and try again.'
       );
       return;
     }
@@ -139,7 +139,7 @@ export function AuthModal({
     setErrorMessage(null);
     if (!isFirebaseConfigured || !auth) {
       setErrorMessage(
-        'Firebase is not configured yet. Add VITE_FIREBASE_* keys to .env.local to enable Google Sign-In.'
+        'Firebase Authentication is not configured. Check firebase-applet-config.json and try again.'
       );
       return;
     }
