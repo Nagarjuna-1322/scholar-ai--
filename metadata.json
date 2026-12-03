@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Scholars",
+  "description": "A modern educational and scholarship discovery platform for students, applicants, and academic advisors with eligibility matching and application tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

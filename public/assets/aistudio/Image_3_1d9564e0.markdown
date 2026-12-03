@@ -1,0 +1,200 @@
+---
+name: Academic Clarity
+colors:
+  surface: '#f7f9fb'
+  surface-dim: '#d8dadc'
+  surface-bright: '#f7f9fb'
+  surface-container-lowest: '#ffffff'
+  surface-container-low: '#f2f4f6'
+  surface-container: '#eceef0'
+  surface-container-high: '#e6e8ea'
+  surface-container-highest: '#e0e3e5'
+  on-surface: '#191c1e'
+  on-surface-variant: '#434655'
+  inverse-surface: '#2d3133'
+  inverse-on-surface: '#eff1f3'
+  outline: '#737686'
+  outline-variant: '#c3c6d7'
+  surface-tint: '#0053db'
+  primary: '#004ac6'
+  on-primary: '#ffffff'
+  primary-container: '#2563eb'
+  on-primary-container: '#eeefff'
+  inverse-primary: '#b4c5ff'
+  secondary: '#565e74'
+  on-secondary: '#ffffff'
+  secondary-container: '#dae2fd'
+  on-secondary-container: '#5c647a'
+  tertiary: '#4d5568'
+  on-tertiary: '#ffffff'
+  tertiary-container: '#666d81'
+  on-tertiary-container: '#edf0ff'
+  error: '#ba1a1a'
+  on-error: '#ffffff'
+  error-container: '#ffdad6'
+  on-error-container: '#93000a'
+  primary-fixed: '#dbe1ff'
+  primary-fixed-dim: '#b4c5ff'
+  on-primary-fixed: '#00174b'
+  on-primary-fixed-variant: '#003ea8'
+  secondary-fixed: '#dae2fd'
+  secondary-fixed-dim: '#bec6e0'
+  on-secondary-fixed: '#131b2e'
+  on-secondary-fixed-variant: '#3f465c'
+  tertiary-fixed: '#dbe2fa'
+  tertiary-fixed-dim: '#bfc6dd'
+  on-tertiary-fixed: '#141b2c'
+  on-tertiary-fixed-variant: '#3f4759'
+  background: '#f7f9fb'
+  on-background: '#191c1e'
+  surface-variant: '#e0e3e5'
+typography:
+  headline-lg:
+    fontFamily: Source Serif 4
+    fontSize: 48px
+    fontWeight: '700'
+    lineHeight: 56px
+    letterSpacing: -0.02em
+  headline-lg-mobile:
+    fontFamily: Source Serif 4
+    fontSize: 32px
+    fontWeight: '700'
+    lineHeight: 40px
+    letterSpacing: -0.015em
+  headline-md:
+    fontFamily: Source Serif 4
+    fontSize: 32px
+    fontWeight: '600'
+    lineHeight: 40px
+    letterSpacing: -0.01em
+  headline-sm:
+    fontFamily: Inter
+    fontSize: 24px
+    fontWeight: '600'
+    lineHeight: 32px
+    letterSpacing: -0.01em
+  title-lg:
+    fontFamily: Inter
+    fontSize: 20px
+    fontWeight: '600'
+    lineHeight: 28px
+  title-md:
+    fontFamily: Inter
+    fontSize: 18px
+    fontWeight: '600'
+    lineHeight: 26px
+  title-sm:
+    fontFamily: Inter
+    fontSize: 16px
+    fontWeight: '600'
+    lineHeight: 24px
+  body-lg:
+    fontFamily: Inter
+    fontSize: 16px
+    fontWeight: '400'
+    lineHeight: 24px
+  body-md:
+    fontFamily: Inter
+    fontSize: 14px
+    fontWeight: '400'
+    lineHeight: 20px
+  body-sm:
+    fontFamily: Inter
+    fontSize: 13px
+    fontWeight: '400'
+    lineHeight: 18px
+  label-lg:
+    fontFamily: Inter
+    fontSize: 14px
+    fontWeight: '500'
+    lineHeight: 20px
+  label-md:
+    fontFamily: Inter
+    fontSize: 12px
+    fontWeight: '600'
+    lineHeight: 16px
+    letterSpacing: 0.06em
+  label-sm:
+    fontFamily: Inter
+    fontSize: 11px
+    fontWeight: '500'
+    lineHeight: 16px
+rounded:
+  sm: 0.25rem
+  DEFAULT: 0.5rem
+  md: 0.75rem
+  lg: 1rem
+  xl: 1.5rem
+  full: 9999px
+spacing:
+  gutter: 1.5rem
+  margin: 1.5rem
+  space-xs: 0.25rem
+  space-sm: 0.5rem
+  space-md: 1rem
+  space-lg: 1.5rem
+  space-xl: 2.5rem
+---
+
+## Brand & Style
+
+This design system is crafted for a modern educational and scholarship discovery platform aimed at students, applicants, and academic advisors. It balances institutional trust with approachable optimism, evoking a sense of clarity, focus, and forward momentum.
+
+The aesthetic merges **Minimalism** with **Corporate / Modern** principles:
+- **Crisp, airy surfaces:** Generous whitespace and clean white cards keep dense eligibility and financial data effortless to scan.
+- **Editorial authority:** Classic serif display headings establish credibility and warmth, paired with a neutral sans-serif for functional UI controls and metadata.
+- **Softly structured depth:** Subtle borders, gentle lavender-blue gradient bands, and diffused ambient shadows guide the eye without visual clutter.
+
+## Colors
+
+The palette is anchored in a high-clarity light mode that pairs crisp white (`#FFFFFF`) and cool slate-tinted neutrals (`#F8FAFC`) with a vibrant royal blue primary action color.
+
+- **Primary (`#2563EB`):** Used for primary CTA buttons, active states, key numerical highlights (such as award amounts), and icon accents.
+- **Secondary (`#0F172A`):** Deep navy reserved for high-contrast display headings, primary body copy, and the anchored footer surface.
+- **Tertiary (`#E0E7FF`):** Soft lavender-blue used for subtle section gradient washes, hero backdrops, and tinted icon containers.
+- **Neutral (`#F8FAFC` / `#E2E8F0`):** Cool slate grays for secondary backgrounds, subtle 1px card borders, and muted metadata text (`#64748B`).
+- **Semantic Accents:** Soft mint green (`#D1FAE5` background with `#065F46` text) is used for informational status badges and verification tags.
+
+## Typography
+
+The typographic hierarchy pairs **Source Serif 4** for editorial hero and section headlines with **Inter** for UI controls, body copy, and structured data.
+
+- **Section Eyebrows (`label-md`):** Styled in uppercase with wide letter-spacing (`0.06em`) and royal blue (`#2563EB`) or muted slate (`#64748B`) to introduce each content band.
+- **Responsive Scaling:** Hero headlines scale down from `48px` (`headline-lg`) on desktop to `32px` (`headline-lg-mobile`) on mobile viewports to preserve above-the-fold balance.
+- **Tabular Clarity:** Use `Inter` with clear weight contrast (`600` for card titles and award figures, `400` for descriptions) so financial amounts and deadlines stand out immediately.
+
+## Layout & Spacing
+
+The layout uses a **12-column fluid grid** constrained to a `1200px` maximum content width, centered within generous full-bleed background bands.
+
+- **Desktop (`>= 1024px`):** 12-column grid with `1.5rem` (`24px`) gutters. Feature cards and scholarship previews span 4 columns (3-up), while category tiles span 3 columns (4-up).
+- **Tablet (`768px – 1023px`):** Collapses to an 8-column grid; 3-up card rows reflow to 2-up, and 4-up category tiles reflow to 2x2.
+- **Mobile (`< 768px`):** Single-column (4-column base) stack with `1rem` (`16px`) outer margins and `1rem` vertical gaps between stacked cards.
+- **Section Rhythm:** Alternate crisp white sections with soft lavender-blue gradient bands, maintaining generous vertical padding (`4rem` to `5rem`) between major sections.
+
+## Elevation & Depth
+
+Depth is communicated through a restrained combination of **low-contrast outlines** and **ambient shadows**, keeping the interface light and uncluttered.
+
+- **Subtle Borders:** Cards, inputs, and secondary buttons use a crisp `1px solid #E2E8F0` border to define boundaries against white or tinted backgrounds.
+- **Ambient Shadows:** Interactive cards, the hero search bar, and floating callout pills use a soft, diffused shadow (`0 4px 20px -2px rgba(15, 23, 42, 0.05)`) that gently lifts elements without harsh edges.
+- **Layered Backdrops:** Hero imagery is framed by a soft, offset lavender-blue (`#E0E7FF`) shape to create subtle depth behind the focal photograph.
+
+## Shapes
+
+The design system uses a **Rounded (`2`)** shape language that feels modern, friendly, and approachable.
+
+- **Base (`0.5rem` / `8px`):** Applied to buttons, form inputs, and small icon containers.
+- **Large (`1rem` / `16px`):** Applied to category tiles, feature cards, and scholarship preview cards.
+- **Extra Large (`1.5rem` / `24px`) & Pills:** Applied to the hero media frame, floating status callouts, and compact verification badges (`9999px` full pill).
+
+## Components
+
+- **Buttons:**
+  - *Primary:* Solid royal blue (`#2563EB`) fill, white text (`#FFFFFF`), `0.5rem` radius, `0.625rem 1.25rem` padding. Hover darkens to `#1D4ED8`.
+  - *Secondary:* White fill (`#FFFFFF`), `1px solid #E2E8F0` border, royal blue (`#2563EB`) or dark navy (`#0F172A`) text, `0.5rem` radius.
+- **Search Input:** Full-width pill-like container (`0.75rem` radius) with a `1px solid #E2E8F0` border, subtle ambient shadow, leading search icon, and an embedded primary action button on the right.
+- **Chips & Badges:** Compact pill-shaped tags (`9999px` radius) with soft mint (`#D1FAE5`) or lavender (`#E0E7FF`) backgrounds and high-contrast semantic text (`11px`–`12px`, `fontWeight: 500`).
+- **Cards:** White surface (`#FFFFFF`), `1px solid #E2E8F0` border, `1rem` radius, and `1.5rem` internal padding. Scholarship cards include a top status badge, serif or bold sans title, prominent royal blue award amount, muted metadata, and a dual-button footer (`View details` + `Save example`).
+- **Lists & Accordions:** Clean vertical stacks separated by `1px solid #E2E8F0` dividers. FAQ items feature a leading disclosure triangle, `title-sm` question text, and generous `1rem` vertical padding.
+- **Checkboxes & Radio Buttons:** `1px solid #CBD5E1` border, `0.25rem` radius for checkboxes (full circle for radios), transitioning to solid `#2563EB` fill with a white checkmark when selected.
