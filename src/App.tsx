@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, X } from 'lucide-react';
+import { onAuthStateChanged } from 'firebase/auth';
 import { AuthModal, AuthUser } from './components/AuthModal';
+import { auth, isFirebaseConfigured } from './lib/firebase';
+import {
+  fetchActiveScholarshipsFromFirestore,
+  fetchUserCloudState,
+  saveUserCloudState,
+} from './lib/userDataService';
 import { BrowseScreen } from './components/BrowseScreen';
 import { CompareScreen } from './components/CompareScreen';
 import { DetailScreen } from './components/DetailScreen';
@@ -129,6 +136,83 @@ export default function App() {
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const hydratedUidRef = useRef<string | null>(null);
+  const skipNextCloudSaveRef = useRef(false);
+
+  // Keep auth state synchronized with Firebase Authentication
+  useEffect(() => {
+    if (!isFirebaseConfigured || !auth) return;
+
+    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
+      if (!fbUser) {
+        hydratedUidRef.current = null;
+        setAuthUser(null);
+        return;
+      }
+
+      const nextUser: AuthUser = {
+        uid: fbUser.uid,
+        name:
+          fbUser.displayName ||
+          fbUser.email?.split('@')[0]?.replace(/[._-]/g, ' ') ||
+          'Student Applicant',
+        email: fbUser.email ?? '',
+        photoURL: fbUser.photoURL,
+        signedInAt: fbUser.metadata.lastSignInTime ?? new Date().toISOString(),
+      };
+      setAuthUser(nextUser);
+
+      if (hydratedUidRef.current === fbUser.uid) return;
+      hydratedUidRef.current = fbUser.uid;
+
+      try {
+        const cloudState = await fetchUserCloudState(fbUser.uid);
+        if (cloudState) {
+          skipNextCloudSaveRef.current = true;
+          setProfile(cloudState.profile);
+          setSavedApplications(cloudState.savedApplications);
+          setCompareIds(cloudState.compareIds);
+          setFeePlan(cloudState.feePlan);
+        } else {
+          await saveUserCloudState(fbUser.uid, {
+            profile,
+            savedApplications,
+            compareIds,
+            feePlan,
+          });
+        }
+      } catch {
+        // Keep local state if Firestore is unreachable
+      }
+    });
+
+    return () => unsubscribe();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Debounced sync of user state to Cloud Firestore when signed in
+  useEffect(() => {
+    if (!isFirebaseConfigured || !authUser?.uid) return;
+    if (hydratedUidRef.current !== authUser.uid) return;
+
+    if (skipNextCloudSaveRef.current) {
+      skipNextCloudSaveRef.current = false;
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      void saveUserCloudState(authUser.uid!, {
+        profile,
+        savedApplications,
+        compareIds,
+        feePlan,
+      }).catch(() => {
+        // Silent retry on next change; localStorage remains up to date
+      });
+    }, 600);
+
+    return () => window.clearTimeout(timer);
+  }, [authUser?.uid, profile, savedApplications, compareIds, feePlan]);
 
   useEffect(() => {
     try {
@@ -189,25 +273,38 @@ export default function App() {
 
     const loadActiveCatalog = async () => {
       try {
-        const res = await fetch('/api/scholarships', {
-          headers: { Accept: 'application/json' },
-          cache: 'no-store',
-        });
-        const contentType = res.headers.get('content-type') ?? '';
-        if (!res.ok || !contentType.includes('application/json')) {
-          return;
+        let fetchedScholarships: Scholarship[] = [];
+
+        try {
+          const res = await fetch('/api/scholarships', {
+            headers: { Accept: 'application/json' },
+            cache: 'no-store',
+          });
+          const contentType = res.headers.get('content-type') ?? '';
+          if (res.ok && contentType.includes('application/json')) {
+            const payload = (await res.json()) as {
+              activeScholarships?: Scholarship[];
+            };
+            if (Array.isArray(payload.activeScholarships)) {
+              fetchedScholarships = payload.activeScholarships;
+            }
+          }
+        } catch {
+          // Fall back to direct Firestore query if API endpoint is unavailable
         }
-        const payload = (await res.json()) as {
-          activeScholarships?: Scholarship[];
-        };
-        if (!active || !Array.isArray(payload.activeScholarships)) {
+
+        if (fetchedScholarships.length === 0 && isFirebaseConfigured) {
+          fetchedScholarships = await fetchActiveScholarshipsFromFirestore();
+        }
+
+        if (!active || fetchedScholarships.length === 0) {
           return;
         }
         const now = new Date();
         const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
           now.getDate()
         ).padStart(2, '0')}`;
-        const openOnly = payload.activeScholarships.filter(
+        const openOnly = fetchedScholarships.filter(
           (s) => s.deadline >= todayIso && s.application_status !== 'Closed' && !s.isExpired
         );
         if (openOnly.length === 0) return;
@@ -542,14 +639,44 @@ export default function App() {
         isOpen={authModalOpen}
         user={authUser}
         onClose={() => setAuthModalOpen(false)}
-        onSignIn={(user, syncLocalData) => {
+        onSignIn={async (user, syncLocalData) => {
           setAuthUser(user);
-          if (syncLocalData) {
+          if (user.uid) {
+            hydratedUidRef.current = user.uid;
+            const nextProfile = syncLocalData ? { ...profile, name: user.name } : profile;
+            if (syncLocalData) {
+              setProfile(nextProfile);
+              try {
+                await saveUserCloudState(user.uid, {
+                  profile: nextProfile,
+                  savedApplications,
+                  compareIds,
+                  feePlan,
+                });
+              } catch {
+                // Silent fallback to local state
+              }
+            } else {
+              try {
+                const cloudState = await fetchUserCloudState(user.uid);
+                if (cloudState) {
+                  skipNextCloudSaveRef.current = true;
+                  setProfile(cloudState.profile);
+                  setSavedApplications(cloudState.savedApplications);
+                  setCompareIds(cloudState.compareIds);
+                  setFeePlan(cloudState.feePlan);
+                }
+              } catch {
+                // Silent fallback to local state
+              }
+            }
+          } else if (syncLocalData) {
             setProfile((prev) => ({ ...prev, name: user.name }));
           }
           showToast(`Signed in as ${user.name}`);
         }}
         onSignOut={() => {
+          hydratedUidRef.current = null;
           setAuthUser(null);
           showToast('Signed out of ScholarAI');
         }}

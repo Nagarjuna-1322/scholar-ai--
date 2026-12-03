@@ -1,0 +1,180 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following Cloud Firestore data structures
+// for the ScholarAI application:
+//
+// 1. Collection: users
+//    Document ID: {userId} (must match request.auth.uid)
+//    Fields:
+//      - profile: map (required) - StudentProfile object:
+//          - name: string (required, <= 120 chars)
+//          - course: string (required, <= 100 chars)
+//          - academic_year: string (required, <= 60 chars)
+//          - marks_percent: number (required, 0..100)
+//          - income: number (required, >= 0)
+//          - state: string (required, <= 100 chars)
+//          - category: string (required, <= 40 chars)
+//          - gender: string (required, <= 40 chars)
+//          - is_specially_abled: bool (required)
+//          - is_armed_forces_ward: bool (required)
+//          - completed_documents: list (required, <= 50 items)
+//      - savedApplications: list (required, <= 200 items) - SavedApplication objects
+//      - compareIds: list (required, <= 20 items) - Scholarship IDs selected for comparison
+//      - feePlan: map (required) - FeePlanState object:
+//          - tuitionFee: number (required, >= 0)
+//          - hostelExpense: number (required, >= 0)
+//          - booksAndLaptop: number (required, >= 0)
+//          - transportAndLiving: number (required, >= 0)
+//          - selectedPlanIds: list (required, <= 50 items)
+//      - updatedAt: string (optional, ISO 8601 date string <= 40 chars) or timestamp
+//
+// 2. Collection: scholarships
+//    Document ID: {scholarshipId}
+//    Access: Publicly readable catalog; writes denied to clients (Admin SDK only).
+//
+// 3. Collection: system
+//    Document ID: {docId} (e.g., syncMetadata)
+//    Access: Publicly readable metadata; writes denied to clients (Admin SDK only).
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the document by path userId
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Validate required top-level fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed top-level fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate a string's length within bounds
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // Validate a list's type and maximum size
+    function isValidList(listVal, maxSize) {
+      return listVal is list && listVal.size() <= maxSize;
+    }
+
+    // Validate ISO 8601 date string format (YYYY-MM-DDTHH:MM:SS...)
+    function isValidDateString(dateStr) {
+      return dateStr is string &&
+        dateStr.size() <= 40 &&
+        dateStr.matches("^\\\\d{4}-\\\\d{2}-\\\\d{2}T\\\\d{2}:\\\\d{2}:\\\\d{2}.*Z?$");
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidProfile(profile) {
+      return profile is map &&
+        profile.keys().hasAll([
+          'name', 'course', 'academic_year', 'marks_percent', 'income',
+          'state', 'category', 'gender', 'is_specially_abled',
+          'is_armed_forces_ward', 'completed_documents'
+        ]) &&
+        profile.keys().hasOnly([
+          'name', 'course', 'academic_year', 'marks_percent', 'income',
+          'state', 'category', 'gender', 'is_specially_abled',
+          'is_armed_forces_ward', 'completed_documents'
+        ]) &&
+        isValidString(profile.name, 0, 120) &&
+        isValidString(profile.course, 0, 100) &&
+        isValidString(profile.academic_year, 0, 60) &&
+        profile.marks_percent is number && profile.marks_percent >= 0 && profile.marks_percent <= 100 &&
+        profile.income is number && profile.income >= 0 &&
+        isValidString(profile.state, 0, 100) &&
+        isValidString(profile.category, 0, 40) &&
+        isValidString(profile.gender, 0, 40) &&
+        profile.is_specially_abled is bool &&
+        profile.is_armed_forces_ward is bool &&
+        isValidList(profile.completed_documents, 50);
+    }
+
+    function isValidFeePlan(feePlan) {
+      return feePlan is map &&
+        feePlan.keys().hasAll([
+          'tuitionFee', 'hostelExpense', 'booksAndLaptop',
+          'transportAndLiving', 'selectedPlanIds'
+        ]) &&
+        feePlan.keys().hasOnly([
+          'tuitionFee', 'hostelExpense', 'booksAndLaptop',
+          'transportAndLiving', 'selectedPlanIds'
+        ]) &&
+        feePlan.tuitionFee is number && feePlan.tuitionFee >= 0 &&
+        feePlan.hostelExpense is number && feePlan.hostelExpense >= 0 &&
+        feePlan.booksAndLaptop is number && feePlan.booksAndLaptop >= 0 &&
+        feePlan.transportAndLiving is number && feePlan.transportAndLiving >= 0 &&
+        isValidList(feePlan.selectedPlanIds, 50);
+    }
+
+    function isValidUserState(data) {
+      return hasOnlyAllowedFields([
+          'profile', 'savedApplications', 'compareIds', 'feePlan', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'profile', 'savedApplications', 'compareIds', 'feePlan'
+        ]) &&
+        isValidProfile(data.profile) &&
+        isValidList(data.savedApplications, 200) &&
+        isValidList(data.compareIds, 20) &&
+        isValidFeePlan(data.feePlan) &&
+        (!('updatedAt' in data) ||
+          data.updatedAt is timestamp ||
+          isValidDateString(data.updatedAt));
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Private student state: only the owning authenticated user can read, create, update, or delete
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUserState(request.resource.data);
+      allow update: if isOwner(userId) && isValidUserState(request.resource.data);
+      allow delete: if isOwner(userId);
+    }
+
+    // Public scholarship catalog: readable by all, managed exclusively via Admin SDK
+    match /scholarships/{scholarshipId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Public sync metadata: readable by all, managed exclusively via Admin SDK
+    match /system/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Default deny for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

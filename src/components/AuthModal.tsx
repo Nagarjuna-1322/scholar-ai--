@@ -1,10 +1,43 @@
 import { FormEvent, useState } from 'react';
 import { Check, LogOut, ShieldCheck, User, X } from 'lucide-react';
+import {
+  createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  updateProfile,
+} from 'firebase/auth';
+import { auth, googleProvider, isFirebaseConfigured } from '../lib/firebase';
 
 export interface AuthUser {
+  uid?: string;
   name: string;
   email: string;
+  photoURL?: string | null;
   signedInAt: string;
+}
+
+function getAuthErrorMessage(err: unknown): string {
+  const code = (err as { code?: string })?.code ?? '';
+  switch (code) {
+    case 'auth/invalid-credential':
+    case 'auth/user-not-found':
+    case 'auth/wrong-password':
+      return 'Invalid email or password. Please check your credentials and try again.';
+    case 'auth/email-already-in-use':
+      return 'An account with this email already exists. Try signing in instead.';
+    case 'auth/weak-password':
+      return 'Password should be at least 6 characters long.';
+    case 'auth/invalid-email':
+      return 'Please enter a valid email address.';
+    case 'auth/popup-closed-by-user':
+      return 'Google sign-in popup was closed before completing.';
+    case 'auth/unauthorized-domain':
+      return 'This domain is not authorized in Firebase Console (Authentication > Settings > Authorized domains).';
+    default:
+      return err instanceof Error ? err.message : 'Authentication failed. Please try again.';
+  }
 }
 
 interface AuthModalProps {
@@ -28,30 +61,116 @@ export function AuthModal({
   const [password, setPassword] = useState('');
   const [syncLocal, setSyncLocal] = useState(true);
   const [resetSent, setResetSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (mode === 'reset') {
-      setResetSent(true);
+    setErrorMessage(null);
+
+    if (!isFirebaseConfigured || !auth) {
+      setErrorMessage(
+        'Firebase is not configured yet. Add VITE_FIREBASE_* keys to .env.local to enable authentication.'
+      );
       return;
     }
 
-    const derivedName =
-      mode === 'register' && name.trim()
-        ? name.trim()
-        : email.split('@')[0]?.replace(/[._-]/g, ' ') || 'Student Applicant';
+    setSubmitting(true);
+    try {
+      if (mode === 'reset') {
+        await sendPasswordResetEmail(auth, email.trim());
+        setResetSent(true);
+        return;
+      }
 
-    onSignIn(
-      {
-        name: derivedName.replace(/\b\w/g, (c) => c.toUpperCase()),
-        email: email.trim(),
-        signedInAt: new Date().toISOString(),
-      },
-      syncLocal
-    );
-    setPassword('');
+      if (mode === 'register') {
+        const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
+        const displayName =
+          name.trim() ||
+          email.split('@')[0]?.replace(/[._-]/g, ' ') ||
+          'Student Applicant';
+        const formattedName = displayName.replace(/\b\w/g, (c) => c.toUpperCase());
+        await updateProfile(credential.user, { displayName: formattedName });
+
+        onSignIn(
+          {
+            uid: credential.user.uid,
+            name: formattedName,
+            email: credential.user.email ?? email.trim(),
+            photoURL: credential.user.photoURL,
+            signedInAt: new Date().toISOString(),
+          },
+          syncLocal
+        );
+      } else {
+        const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
+        const fallbackName =
+          credential.user.displayName ||
+          email.split('@')[0]?.replace(/[._-]/g, ' ') ||
+          'Student Applicant';
+        onSignIn(
+          {
+            uid: credential.user.uid,
+            name: fallbackName.replace(/\b\w/g, (c) => c.toUpperCase()),
+            email: credential.user.email ?? email.trim(),
+            photoURL: credential.user.photoURL,
+            signedInAt: new Date().toISOString(),
+          },
+          syncLocal
+        );
+      }
+
+      setPassword('');
+      onClose();
+    } catch (err) {
+      setErrorMessage(getAuthErrorMessage(err));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setErrorMessage(null);
+    if (!isFirebaseConfigured || !auth) {
+      setErrorMessage(
+        'Firebase is not configured yet. Add VITE_FIREBASE_* keys to .env.local to enable Google Sign-In.'
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const fbUser = result.user;
+      onSignIn(
+        {
+          uid: fbUser.uid,
+          name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Student Applicant',
+          email: fbUser.email ?? '',
+          photoURL: fbUser.photoURL,
+          signedInAt: new Date().toISOString(),
+        },
+        syncLocal
+      );
+      onClose();
+    } catch (err) {
+      setErrorMessage(getAuthErrorMessage(err));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleSignOutClick = async () => {
+    if (auth) {
+      try {
+        await signOut(auth);
+      } catch {
+        // Proceed with local sign-out state cleanup
+      }
+    }
+    onSignOut();
     onClose();
   };
 
@@ -121,10 +240,7 @@ export function AuthModal({
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  onSignOut();
-                  onClose();
-                }}
+                onClick={handleSignOutClick}
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg cursor-pointer"
               >
                 <LogOut className="w-4 h-4" aria-hidden="true" />
@@ -160,6 +276,53 @@ export function AuthModal({
                 </button>
               ))}
             </div>
+
+            {errorMessage && (
+              <div
+                role="alert"
+                className="text-xs text-[#991b1b] bg-[#fef2f2] border border-[#fecaca] rounded-lg px-3.5 py-2.5"
+              >
+                {errorMessage}
+              </div>
+            )}
+
+            {mode !== 'reset' && !resetSent && (
+              <div className="space-y-3">
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={handleGoogleSignIn}
+                  className="w-full py-2.5 px-4 text-sm font-medium text-[#0f172a] bg-white border border-[#e2e8f0] hover:bg-[#f8fafc] rounded-lg transition-colors flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="#4285F4"
+                      d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+                    />
+                  </svg>
+                  Continue with Google
+                </button>
+                <div className="relative flex items-center py-0.5">
+                  <div className="flex-grow border-t border-[#e2e8f0]" />
+                  <span className="shrink mx-3 text-[11px] uppercase tracking-[0.06em] text-[#94a3b8]">
+                    or with email
+                  </span>
+                  <div className="flex-grow border-t border-[#e2e8f0]" />
+                </div>
+              </div>
+            )}
 
             {resetSent ? (
               <div className="space-y-4">
@@ -265,13 +428,16 @@ export function AuthModal({
 
                 <button
                   type="submit"
-                  className="w-full py-2.5 text-sm font-medium text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg transition-colors cursor-pointer"
+                  disabled={submitting}
+                  className="w-full py-2.5 text-sm font-medium text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg transition-colors cursor-pointer disabled:opacity-60"
                 >
-                  {mode === 'login'
-                    ? 'Sign In'
-                    : mode === 'register'
-                      ? 'Create Account'
-                      : 'Send Reset Link'}
+                  {submitting
+                    ? 'Please wait...'
+                    : mode === 'login'
+                      ? 'Sign In'
+                      : mode === 'register'
+                        ? 'Create Account'
+                        : 'Send Reset Link'}
                 </button>
               </form>
             )}

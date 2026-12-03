@@ -1,0 +1,1623 @@
+[
+  {
+    "id": 1,
+    "title": "Central Sector Scheme of Scholarship for College & University Students",
+    "provider": "Ministry of Education (Govt of India)",
+    "category": "Government",
+    "provider_type": "Central Government",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Engineering",
+      "Medical",
+      "Science",
+      "Commerce",
+      "Arts"
+    ],
+    "education_level": "Undergraduate & Postgraduate",
+    "academic_years": [
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "4th Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS",
+      "Minority"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 80,
+    "income_limit": 450000,
+    "deadline": "2026-11-30",
+    "description": "Central government scheme implemented through the National Scholarship Portal (NSP) supporting meritorious students above the 80th percentile in Class 12 pursuing regular higher education degrees.",
+    "apply_link": "https://scholarships.gov.in/",
+    "official_source_url": "https://scholarships.gov.in/",
+    "tags": [
+      "government",
+      "merit",
+      "central",
+      "nsp"
+    ],
+    "amount": 20000,
+    "annual_amount_numeric": 20000,
+    "source_portal": "National Scholarship Portal (scholarships.gov.in)",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-01",
+    "application_status": "Open",
+    "required_documents": [
+      "Class 12 Mark Sheet (minimum 80th percentile)",
+      "Family Income Certificate (≤ ₹4.5 Lakh/year)",
+      "Bonafide Student Certificate from Institution",
+      "Aadhaar-seeded Bank Account Passbook",
+      "Category Certificate (if applicable)"
+    ],
+    "application_steps": [
+      "Complete One-Time Registration (OTR) on the National Scholarship Portal (scholarships.gov.in).",
+      "Log in with your NSP OTR ID and select 'Central Sector Scheme of Scholarships for College and University Students'.",
+      "Enter academic details from Class 12 board examination and current college AISHE code.",
+      "Upload income certificate and bonafide certificate, then submit for Institute Nodal Officer (INO) verification."
+    ],
+    "combinable_rules": "Students receiving this scholarship cannot hold any other Central or State Government scholarship simultaneously, though fee waivers from institutions are permitted.",
+    "amount_label": "₹20,000 / year",
+    "link": "https://scholarships.gov.in/",
+    "region": "All India",
+    "level": "Undergraduate & Postgraduate",
+    "field_of_study": "Bachelors, Masters, Engineering, Medical, Science, Commerce, Arts",
+    "eligibility": {
+      "description": "Central government scheme implemented through the National Scholarship Portal (NSP) supporting meritorious students above the 80th percentile in Class 12 pursuing regular higher education degrees.",
+      "minMarks": 80,
+      "maxIncome": 450000
+    }
+  },
+  {
+    "id": 2,
+    "title": "AICTE Pragati Scholarship Scheme for Girl Students (Technical Degree & Diploma)",
+    "provider": "All India Council for Technical Education (AICTE)",
+    "category": "Government",
+    "provider_type": "AICTE / Statutory",
+    "eligible_courses": [
+      "Bachelors",
+      "Diploma",
+      "Engineering",
+      "Technology"
+    ],
+    "education_level": "Technical Degree / Diploma",
+    "academic_years": [
+      "1st Year",
+      "2nd Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "Female",
+    "min_marks_percent": 60,
+    "income_limit": 800000,
+    "deadline": "2026-12-15",
+    "description": "AICTE flagship scheme providing ₹50,000 per annum to female students admitted to 1st year or 2nd year (lateral entry) of AICTE-approved technical degree or diploma institutions (up to two girls per family).",
+    "apply_link": "https://www.aicte-india.org/schemes/students-development-schemes/Pragati",
+    "official_source_url": "https://scholarships.gov.in/",
+    "tags": [
+      "government",
+      "women",
+      "stem",
+      "aicte",
+      "technical"
+    ],
+    "amount": 50000,
+    "annual_amount_numeric": 50000,
+    "source_portal": "AICTE & National Scholarship Portal (scholarships.gov.in)",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-02",
+    "application_status": "Open",
+    "isNew": true,
+    "publishedAt": "2026-10-15",
+    "required_documents": [
+      "Class 10 & Class 12 / Diploma Mark Sheets",
+      "AICTE College Admission Allotment Letter",
+      "Annual Family Income Certificate (≤ ₹8.0 Lakh/year issued by Tehsildar or above)",
+      "Tuition Fee Receipt & Bonafide Certificate",
+      "Parent Declaration (confirming maximum 2 female beneficiaries in family)",
+      "Bank Passbook Copy (Aadhaar-linked)"
+    ],
+    "application_steps": [
+      "Register on the National Scholarship Portal (scholarships.gov.in) under AICTE schemes.",
+      "Select 'AICTE Pragati Scholarship for Girl Students' and verify your AICTE institution code.",
+      "Upload scanned copies of admission letter, income certificate, and parent declaration.",
+      "Submit the online form and provide hard copies to your college AICTE nodal officer for Level-1 verification."
+    ],
+    "combinable_rules": "Cannot be combined with other NSP central scholarships. Can be used alongside institutional merit tuition waivers.",
+    "amount_label": "₹50,000 / year",
+    "link": "https://www.aicte-india.org/schemes/students-development-schemes/Pragati",
+    "region": "All India",
+    "level": "Technical Degree / Diploma",
+    "field_of_study": "Bachelors, Diploma, Engineering, Technology",
+    "eligibility": {
+      "description": "AICTE flagship scheme providing ₹50,000 per annum to female students admitted to 1st year or 2nd year (lateral entry) of AICTE-approved technical degree or diploma institutions (up to two girls per family).",
+      "minMarks": 60,
+      "maxIncome": 800000
+    }
+  },
+  {
+    "id": 3,
+    "title": "AICTE Saksham Scholarship for Specially Abled Students",
+    "provider": "All India Council for Technical Education (AICTE)",
+    "category": "Government",
+    "provider_type": "AICTE / Statutory",
+    "eligible_courses": [
+      "Bachelors",
+      "Diploma",
+      "Engineering",
+      "Technology"
+    ],
+    "education_level": "Technical Degree / Diploma",
+    "academic_years": [
+      "1st Year",
+      "2nd Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 50,
+    "income_limit": 800000,
+    "disability_required": true,
+    "deadline": "2026-12-15",
+    "description": "Government scheme supporting specially-abled students having not less than 40% disability who are admitted to first year or lateral entry second year of technical degree/diploma courses in AICTE-approved institutions.",
+    "apply_link": "https://www.aicte-india.org/schemes/students-development-schemes/Saksham",
+    "official_source_url": "https://scholarships.gov.in/",
+    "tags": [
+      "government",
+      "welfare",
+      "stem",
+      "disability",
+      "aicte"
+    ],
+    "amount": 50000,
+    "annual_amount_numeric": 50000,
+    "source_portal": "National Scholarship Portal & AICTE",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-02",
+    "application_status": "Open",
+    "required_documents": [
+      "UDID / Disability Certificate (≥ 40% disability issued by competent medical authority)",
+      "Family Income Certificate (≤ ₹8.0 Lakh/year)",
+      "AICTE Institution Admission Letter & Bonafide Certificate",
+      "Class 10 / 12 Mark Sheets",
+      "Aadhaar-linked Bank Account Passbook"
+    ],
+    "application_steps": [
+      "Log in to the National Scholarship Portal (NSP) and complete OTR verification.",
+      "Choose AICTE Saksham Scholarship Scheme and enter UDID / Disability certificate details.",
+      "Upload required academic, disability, and income certificates.",
+      "Submit and track Institute Nodal Officer verification on NSP."
+    ],
+    "combinable_rules": "Cannot be combined with other central NSP schemes.",
+    "amount_label": "₹50,000 / year",
+    "link": "https://www.aicte-india.org/schemes/students-development-schemes/Saksham",
+    "region": "All India",
+    "level": "Technical Degree / Diploma",
+    "field_of_study": "Bachelors, Diploma, Engineering, Technology",
+    "eligibility": {
+      "description": "Government scheme supporting specially-abled students having not less than 40% disability who are admitted to first year or lateral entry second year of technical degree/diploma courses in AICTE-approved institutions.",
+      "minMarks": 50,
+      "maxIncome": 800000
+    }
+  },
+  {
+    "id": 4,
+    "title": "Telangana ePASS Post-Matric Scholarship (RTF & MTF)",
+    "provider": "Government of Telangana (Scheduled Castes, ST, BC, EBC & Minority Welfare)",
+    "category": "Government",
+    "provider_type": "State Government",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "PhD",
+      "Diploma",
+      "Engineering",
+      "Medical",
+      "MBA",
+      "Pharmacy"
+    ],
+    "education_level": "Post-Matric (Intermediate, Diploma, UG, PG, Professional)",
+    "academic_years": [
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "4th Year"
+    ],
+    "eligible_states": [
+      "Telangana"
+    ],
+    "eligible_categories": [
+      "SC",
+      "ST",
+      "OBC",
+      "EWS",
+      "Minority"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 50,
+    "income_limit": 200000,
+    "deadline": "2027-01-31",
+    "description": "Official Telangana State ePASS Post-Matric Scholarship providing Reimbursement of Tuition Fee (RTF) and Maintenance Charges (MTF) for eligible SC, ST, BC, EBC, Minority, and Disabled students domiciled in Telangana.",
+    "apply_link": "https://telanganaepass.cgg.gov.in/",
+    "official_source_url": "https://telanganaepass.cgg.gov.in/",
+    "tags": [
+      "government",
+      "state",
+      "telangana",
+      "welfare",
+      "post-matric"
+    ],
+    "amount": 45000,
+    "annual_amount_numeric": 45000,
+    "source_portal": "Telangana ePASS Official Portal (telanganaepass.cgg.gov.in)",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-05",
+    "application_status": "Open",
+    "isNew": true,
+    "publishedAt": "2026-10-20",
+    "required_documents": [
+      "MeeSeva Caste Certificate (SC / ST / BC / EBC / Minority)",
+      "MeeSeva Income Certificate (≤ ₹2.0 Lakh Rural/Urban as per category norms)",
+      "SSC (Class 10) Hall Ticket & Pass Memo",
+      "Bonafide Certificates for last 7 consecutive years of study (Residence proof)",
+      "CET Allotment Order (TG EAPCET / TG ICET / TG PGECET) for professional courses",
+      "College Bonafide & Tuition Fee Structure Certificate"
+    ],
+    "application_steps": [
+      "Visit telanganaepass.cgg.gov.in and select 'Post Matric Scholarships Services'.",
+      "Click 'Fresh Registration (2026-27)' or 'Renewal Registration' and verify SSC details.",
+      "Enter MeeSeva Caste and Income Certificate transaction numbers for online validation.",
+      "Upload scanned copies of allotment order and bonafide certificate, then complete biometric authentication at MeeSeva/College."
+    ],
+    "combinable_rules": "Students claiming Telangana ePASS RTF/MTF cannot simultaneously draw Central Sector NSP maintenance allowances, though private CSR merit grants may be held subject to foundation rules.",
+    "amount_label": "100% Tuition Reimbursement + Monthly Maintenance",
+    "link": "https://telanganaepass.cgg.gov.in/",
+    "region": "Telangana",
+    "level": "Post-Matric (Intermediate, Diploma, UG, PG, Professional)",
+    "field_of_study": "Bachelors, Masters, PhD, Diploma, Engineering, Medical, MBA, Pharmacy",
+    "eligibility": {
+      "description": "Official Telangana State ePASS Post-Matric Scholarship providing Reimbursement of Tuition Fee (RTF) and Maintenance Charges (MTF) for eligible SC, ST, BC, EBC, Minority, and Disabled students domiciled in Telangana.",
+      "minMarks": 50,
+      "maxIncome": 200000
+    }
+  },
+  {
+    "id": 5,
+    "title": "INSPIRE Scholarship for Higher Education (SHE)",
+    "provider": "Department of Science and Technology (DST, Govt of India)",
+    "category": "Government",
+    "provider_type": "UGC / Research",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Science",
+      "Research"
+    ],
+    "education_level": "B.Sc. / B.S. / Integrated M.Sc. / M.S.",
+    "academic_years": [
+      "1st Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 88,
+    "income_limit": 1500000,
+    "deadline": "2026-12-31",
+    "description": "Premier DST fellowship for students within the top 1% of their Class 12 Board examination (or JEE/NEET top 10,000 rankers) pursuing Basic and Natural Sciences at B.Sc., B.S., or Integrated M.Sc. levels.",
+    "apply_link": "https://online-inspire.gov.in/",
+    "official_source_url": "https://online-inspire.gov.in/",
+    "tags": [
+      "government",
+      "merit",
+      "stem",
+      "research",
+      "science"
+    ],
+    "amount": 80000,
+    "annual_amount_numeric": 80000,
+    "source_portal": "DST INSPIRE Portal (online-inspire.gov.in)",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-01",
+    "application_status": "Open",
+    "required_documents": [
+      "Class 12 Mark Sheet & State/Central Board Top 1% Eligibility Advisory Note",
+      "Class 10 Mark Sheet / Date of Birth Proof",
+      "Endorsement Certificate signed by Principal/Registrar of College/University",
+      "SBI Bank Account Details (as required by DST INSPIRE portal)"
+    ],
+    "application_steps": [
+      "Register on the DST INSPIRE web portal (online-inspire.gov.in).",
+      "Select the Scholarship for Higher Education (SHE) component and fill in Class 12 board details.",
+      "Upload the Principal Endorsement Form confirming enrollment in eligible Natural/Basic Science subjects.",
+      "Submit online before the deadline and retain the application reference number."
+    ],
+    "combinable_rules": "Cannot be held concurrently with KVPY, CSSTE, or other Government of India fellowships.",
+    "amount_label": "₹80,000 / year (₹60,000 Cash + ₹20,000 Research Mentorship)",
+    "link": "https://online-inspire.gov.in/",
+    "region": "All India",
+    "level": "B.Sc. / B.S. / Integrated M.Sc. / M.S.",
+    "field_of_study": "Bachelors, Masters, Science, Research",
+    "eligibility": {
+      "description": "Premier DST fellowship for students within the top 1% of their Class 12 Board examination (or JEE/NEET top 10,000 rankers) pursuing Basic and Natural Sciences at B.Sc., B.S., or Integrated M.Sc. levels.",
+      "minMarks": 88,
+      "maxIncome": 1500000
+    }
+  },
+  {
+    "id": 6,
+    "title": "UGC Ishan Uday Special Scholarship for North Eastern Region",
+    "provider": "University Grants Commission (UGC)",
+    "category": "Government",
+    "provider_type": "UGC / Research",
+    "eligible_courses": [
+      "Bachelors",
+      "Engineering",
+      "Medical",
+      "Science",
+      "Arts",
+      "Commerce"
+    ],
+    "education_level": "First-Year Undergraduate Degree",
+    "academic_years": [
+      "1st Year"
+    ],
+    "eligible_states": [
+      "Assam",
+      "Arunachal Pradesh",
+      "Manipur",
+      "Meghalaya",
+      "Mizoram",
+      "Nagaland",
+      "Sikkim",
+      "Tripura"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 60,
+    "income_limit": 450000,
+    "deadline": "2026-11-30",
+    "description": "Special UGC scheme awarding 10,000 fresh scholarships annually to students holding domicile of North Eastern states enrolled in general, technical, medical, or paramedical degree courses.",
+    "apply_link": "https://scholarships.gov.in/",
+    "official_source_url": "https://scholarships.gov.in/",
+    "tags": [
+      "government",
+      "regional",
+      "welfare",
+      "ugc",
+      "nsp"
+    ],
+    "amount": 96000,
+    "annual_amount_numeric": 96000,
+    "source_portal": "National Scholarship Portal (scholarships.gov.in)",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-10-28",
+    "application_status": "Open",
+    "required_documents": [
+      "Domicile Certificate of a North Eastern State (Assam, Meghalaya, Manipur, Mizoram, Tripura, Nagaland, Arunachal, Sikkim)",
+      "Annual Family Income Certificate (≤ ₹4.5 Lakh/year)",
+      "Class 12 Mark Sheet",
+      "First-Year UG Admission Proof & Bonafide Certificate"
+    ],
+    "application_steps": [
+      "Log in to the National Scholarship Portal (scholarships.gov.in) using OTR credentials.",
+      "Select UGC -> Ishan Uday Special Scholarship Scheme for North Eastern Region.",
+      "Upload NER Domicile Certificate, Income Certificate, and College Verification Form."
+    ],
+    "combinable_rules": "Cannot be combined with any other central or state government scholarship on NSP.",
+    "amount_label": "₹8,000 / month (₹96,000 / year)",
+    "link": "https://scholarships.gov.in/",
+    "region": "Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura",
+    "level": "First-Year Undergraduate Degree",
+    "field_of_study": "Bachelors, Engineering, Medical, Science, Arts, Commerce",
+    "eligibility": {
+      "description": "Special UGC scheme awarding 10,000 fresh scholarships annually to students holding domicile of North Eastern states enrolled in general, technical, medical, or paramedical degree courses.",
+      "minMarks": 60,
+      "maxIncome": 450000
+    }
+  },
+  {
+    "id": 7,
+    "title": "MahaDBT Post-Matric Scholarship & Tuition Fee Waiver (Maharashtra)",
+    "provider": "Government of Maharashtra",
+    "category": "Government",
+    "provider_type": "State Government",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Diploma",
+      "Engineering",
+      "Medical",
+      "MBA"
+    ],
+    "education_level": "Post-Matric (Diploma, UG, PG)",
+    "academic_years": [
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "4th Year"
+    ],
+    "eligible_states": [
+      "Maharashtra"
+    ],
+    "eligible_categories": [
+      "SC",
+      "ST",
+      "OBC",
+      "EWS",
+      "General",
+      "Minority"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 50,
+    "income_limit": 800000,
+    "deadline": "2027-01-31",
+    "description": "Unified Maharashtra Direct Benefit Transfer (MahaDBT) scholarship covering Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti (EBC/SEBC/EWS) and Social Justice Post-Matric schemes.",
+    "apply_link": "https://mahadbt.maharashtra.gov.in/",
+    "official_source_url": "https://mahadbt.maharashtra.gov.in/",
+    "tags": [
+      "government",
+      "state",
+      "maharashtra",
+      "welfare"
+    ],
+    "amount": 55000,
+    "annual_amount_numeric": 55000,
+    "source_portal": "MahaDBT Official Portal (mahadbt.maharashtra.gov.in)",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-04",
+    "application_status": "Open",
+    "required_documents": [
+      "Maharashtra Domicile Certificate",
+      "Tahsildar Income Certificate (≤ ₹8.0 Lakh/year)",
+      "CAP Allotment Letter (for Engineering/Professional courses)",
+      "Caste Certificate & Validity (if applying under reserved category)",
+      "Previous Year Mark Sheet & Current Fee Receipt"
+    ],
+    "application_steps": [
+      "Create an Aadhaar-authenticated applicant profile on mahadbt.maharashtra.gov.in.",
+      "Complete profile 100% including address, course, and past qualification details.",
+      "Under 'All Schemes', select your department scheme and submit with CAP letter and income proof."
+    ],
+    "combinable_rules": "Only one government scholarship scheme may be redeemed per academic year on MahaDBT.",
+    "amount_label": "50% to 100% Tuition & Exam Fee Waiver",
+    "link": "https://mahadbt.maharashtra.gov.in/",
+    "region": "Maharashtra",
+    "level": "Post-Matric (Diploma, UG, PG)",
+    "field_of_study": "Bachelors, Masters, Diploma, Engineering, Medical, MBA",
+    "eligibility": {
+      "description": "Unified Maharashtra Direct Benefit Transfer (MahaDBT) scholarship covering Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti (EBC/SEBC/EWS) and Social Justice Post-Matric schemes.",
+      "minMarks": 50,
+      "maxIncome": 800000
+    }
+  },
+  {
+    "id": 8,
+    "title": "Prime Minister's Scholarship Scheme (PMSS) for CAPF & Assam Rifles",
+    "provider": "Welfare and Rehabilitation Board (MHA, Govt of India)",
+    "category": "Government",
+    "provider_type": "Central Government",
+    "eligible_courses": [
+      "Bachelors",
+      "Engineering",
+      "Medical",
+      "Dental",
+      "MBA",
+      "B.Ed"
+    ],
+    "education_level": "Professional Degree (B.Tech, MBBS, MBA, B.Ed)",
+    "academic_years": [
+      "1st Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 60,
+    "income_limit": 1200000,
+    "armed_forces_ward_only": true,
+    "deadline": "2026-12-20",
+    "description": "Encourages technical and professional education for dependent wards and widows of Central Armed Police Forces (CAPF), Assam Rifles, and State Police personnel.",
+    "apply_link": "https://scholarships.gov.in/",
+    "official_source_url": "https://scholarships.gov.in/",
+    "tags": [
+      "government",
+      "defence",
+      "merit",
+      "nsp"
+    ],
+    "amount": 36000,
+    "annual_amount_numeric": 36000,
+    "source_portal": "National Scholarship Portal (scholarships.gov.in)",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-01",
+    "application_status": "Open",
+    "required_documents": [
+      "Service Certificate / Ex-Serviceman Discharge Book of CAPF/Assam Rifles Personnel",
+      "Minimum 60% Marks in Minimum Entry Qualification (Class 12 / Graduation)",
+      "Bonafide Certificate from Professional College",
+      "Aadhaar-linked Bank Account Passbook"
+    ],
+    "application_steps": [
+      "Apply online via the National Scholarship Portal (scholarships.gov.in) under WARB, Ministry of Home Affairs.",
+      "Upload Service/Force certificate and Class 12 mark sheet.",
+      "Verify online through your institution and force welfare board."
+    ],
+    "combinable_rules": "Cannot be combined with other NSP central scholarships.",
+    "amount_label": "₹36,000 / year (Girls) | ₹30,000 / year (Boys)",
+    "link": "https://scholarships.gov.in/",
+    "region": "All India",
+    "level": "Professional Degree (B.Tech, MBBS, MBA, B.Ed)",
+    "field_of_study": "Bachelors, Engineering, Medical, Dental, MBA, B.Ed",
+    "eligibility": {
+      "description": "Encourages technical and professional education for dependent wards and widows of Central Armed Police Forces (CAPF), Assam Rifles, and State Police personnel.",
+      "minMarks": 60,
+      "maxIncome": 1200000
+    }
+  },
+  {
+    "id": 9,
+    "title": "LIC Golden Jubilee Scholarship Scheme",
+    "provider": "Life Insurance Corporation of India (LIC)",
+    "category": "Government",
+    "provider_type": "PSU / Corporate CSR",
+    "eligible_courses": [
+      "Bachelors",
+      "Diploma",
+      "Engineering",
+      "Medical"
+    ],
+    "education_level": "UG, Diploma, Vocational Courses",
+    "academic_years": [
+      "1st Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 60,
+    "income_limit": 250000,
+    "deadline": "2026-12-25",
+    "description": "Awarded to economically weaker students who passed Class 10 or Class 12 with at least 60% marks and are pursuing higher education in Medicine, Engineering, Graduation, or Diploma courses.",
+    "apply_link": "https://licindia.in/golden-jubilee-scholarship-scheme",
+    "official_source_url": "https://licindia.in/golden-jubilee-scholarship-scheme",
+    "tags": [
+      "government",
+      "merit",
+      "welfare",
+      "lic"
+    ],
+    "amount": 30000,
+    "annual_amount_numeric": 30000,
+    "source_portal": "LIC India Official Portal (licindia.in)",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-03",
+    "application_status": "Open",
+    "required_documents": [
+      "Class 10 / Class 12 Mark Sheet (minimum 60% marks)",
+      "Family Income Certificate (≤ ₹2.5 Lakh/year)",
+      "Current Year College Admission & Fee Receipt",
+      "Bank Passbook / Cancelled Cheque with IFSC Code"
+    ],
+    "application_steps": [
+      "Open the official LIC India portal (licindia.in) and navigate to the Golden Jubilee Scholarship link.",
+      "Complete the online application form and select your nearest LIC Divisional Office.",
+      "Receive acknowledgment email and submit document copies when shortlisted by the LIC Divisional Office."
+    ],
+    "combinable_rules": "Should not be held alongside another full-tuition scholarship; check LIC Divisional Office undertaking.",
+    "amount_label": "₹20,000 to ₹40,000 / year",
+    "link": "https://licindia.in/golden-jubilee-scholarship-scheme",
+    "region": "All India",
+    "level": "UG, Diploma, Vocational Courses",
+    "field_of_study": "Bachelors, Diploma, Engineering, Medical",
+    "eligibility": {
+      "description": "Awarded to economically weaker students who passed Class 10 or Class 12 with at least 60% marks and are pursuing higher education in Medicine, Engineering, Graduation, or Diploma courses.",
+      "minMarks": 60,
+      "maxIncome": 250000
+    }
+  },
+  {
+    "id": 10,
+    "title": "Reliance Foundation Undergraduate & Postgraduate Scholarships",
+    "provider": "Reliance Foundation",
+    "category": "Private",
+    "provider_type": "Private Foundation",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Engineering",
+      "Computer Science",
+      "Science",
+      "Commerce",
+      "Arts"
+    ],
+    "education_level": "First-Year Undergraduate & Masters",
+    "academic_years": [
+      "1st Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 60,
+    "income_limit": 1500000,
+    "deadline": "2026-10-06",
+    "description": "Selects 5,000 undergraduate scholars (any stream, income ≤ ₹15L, preference < ₹2.5L) and 100 postgraduate scholars in STEM/AI/Computer Science based on an online aptitude test and academic merit.",
+    "apply_link": "https://www.reliancefoundation.org/scholarships",
+    "official_source_url": "https://www.reliancefoundation.org/scholarships",
+    "tags": [
+      "private",
+      "merit",
+      "reliance",
+      "stem"
+    ],
+    "amount": 50000,
+    "annual_amount_numeric": 50000,
+    "source_portal": "Reliance Foundation Official Portal",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-10-10",
+    "application_status": "Closed",
+    "isExpired": true,
+    "required_documents": [
+      "Class 12 Mark Sheet",
+      "Bonafide Student Certificate (1st Year UG/PG)",
+      "Family Income Proof",
+      "Online Aptitude Test Completion"
+    ],
+    "application_steps": [
+      "Complete the eligibility questionnaire on scholarships.reliancefoundation.org.",
+      "Fill in academic and personal details and upload supporting documents.",
+      "Appear for the mandatory 60-minute online aptitude test."
+    ],
+    "combinable_rules": "Can be combined with other partial scholarships provided total aid does not exceed total cost of education.",
+    "amount_label": "Up to ₹2,00,000 (UG) / ₹6,00,000 (PG)",
+    "link": "https://www.reliancefoundation.org/scholarships",
+    "region": "All India",
+    "level": "First-Year Undergraduate & Masters",
+    "field_of_study": "Bachelors, Masters, Engineering, Computer Science, Science, Commerce, Arts",
+    "eligibility": {
+      "description": "Selects 5,000 undergraduate scholars (any stream, income ≤ ₹15L, preference < ₹2.5L) and 100 postgraduate scholars in STEM/AI/Computer Science based on an online aptitude test and academic merit.",
+      "minMarks": 60,
+      "maxIncome": 1500000
+    }
+  },
+  {
+    "id": 11,
+    "title": "Generation Google Scholarship (APAC / India)",
+    "provider": "Google",
+    "category": "Private",
+    "provider_type": "PSU / Corporate CSR",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Engineering",
+      "Computer Science"
+    ],
+    "education_level": "Undergraduate / Masters in Computer Science",
+    "academic_years": [
+      "2nd Year",
+      "3rd Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "Female",
+    "min_marks_percent": 75,
+    "income_limit": 1500000,
+    "deadline": "2027-04-15",
+    "description": "Helps aspiring women in computer science excel in technology and become leaders in the field. Selected students receive $2,500 USD for the academic year based on diversity commitment, leadership, and academic record.",
+    "apply_link": "https://buildyourfuture.withgoogle.com/scholarships/generation-google-scholarship-apac",
+    "official_source_url": "https://buildyourfuture.withgoogle.com/scholarships/generation-google-scholarship-apac",
+    "tags": [
+      "private",
+      "women",
+      "stem",
+      "google",
+      "computer-science"
+    ],
+    "amount": 210000,
+    "annual_amount_numeric": 210000,
+    "source_portal": "Google Build Your Future Portal",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-01",
+    "application_status": "Upcoming",
+    "required_documents": [
+      "Updated Resume / CV (highlighting technical projects, leadership, and community impact)",
+      "Academic Transcripts from Current & Prior Institutions (PDF)",
+      "Two Short-Answer Essays (400 words each on leadership & overcoming technical challenges)"
+    ],
+    "application_steps": [
+      "Monitor the Google Build Your Future portal for the APAC application window opening.",
+      "Submit your resume, academic transcripts, and responses to the two essay prompts.",
+      "Complete the Google online coding/technical challenge if invited."
+    ],
+    "combinable_rules": "Awarded directly to the student for tuition, fees, books, supplies, and equipment; generally combinable with institutional aid.",
+    "amount_label": "$2,500 USD (~₹2,10,000)",
+    "link": "https://buildyourfuture.withgoogle.com/scholarships/generation-google-scholarship-apac",
+    "region": "All India",
+    "level": "Undergraduate / Masters in Computer Science",
+    "field_of_study": "Bachelors, Masters, Engineering, Computer Science",
+    "eligibility": {
+      "description": "Helps aspiring women in computer science excel in technology and become leaders in the field. Selected students receive $2,500 USD for the academic year based on diversity commitment, leadership, and academic record.",
+      "minMarks": 75,
+      "maxIncome": 1500000
+    }
+  },
+  {
+    "id": 12,
+    "title": "Tata Capital Pankh Scholarship Program 2026-27",
+    "provider": "Tata Capital Limited",
+    "category": "Private",
+    "provider_type": "PSU / Corporate CSR",
+    "eligible_courses": [
+      "Bachelors",
+      "Diploma",
+      "Engineering",
+      "Medical",
+      "Commerce",
+      "Arts",
+      "Science"
+    ],
+    "education_level": "Class 11-12, Diploma, General & Professional UG",
+    "academic_years": [
+      "1st Year",
+      "2nd Year",
+      "3rd Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 60,
+    "income_limit": 250000,
+    "deadline": "2026-12-20",
+    "description": "CSR initiative of Tata Capital supporting economically weaker students who scored at least 60% in their preceding exam, covering up to 80% of tuition fees (from ₹10,000 to ₹1,00,000 depending on degree stream).",
+    "apply_link": "https://www.buddy4study.com/page/tata-capital-pankh-scholarship-programme",
+    "official_source_url": "https://www.buddy4study.com/page/tata-capital-pankh-scholarship-programme",
+    "tags": [
+      "private",
+      "tata",
+      "welfare",
+      "need-based",
+      "new"
+    ],
+    "amount": 50000,
+    "annual_amount_numeric": 50000,
+    "source_portal": "Tata Capital & Buddy4Study",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-04",
+    "application_status": "Open",
+    "isNew": true,
+    "publishedAt": "2026-10-12",
+    "required_documents": [
+      "Previous Academic Year Mark Sheet (minimum 60% marks)",
+      "Government-issued Income Certificate (≤ ₹2.5 Lakh/year)",
+      "Current Year Admission Proof & College Fee Receipt",
+      "Student Bank Account Passbook & Photograph"
+    ],
+    "application_steps": [
+      "Visit the official Tata Capital Pankh Scholarship page on Buddy4Study.",
+      "Select your category (General Graduation / Professional Engineering & Medical / Diploma).",
+      "Fill in the online form, upload mark sheets and fee receipts, and complete the telephonic interview if shortlisted."
+    ],
+    "combinable_rules": "Can be used alongside partial state fee concessions provided total reimbursement does not exceed 100% of annual tuition fees.",
+    "amount_label": "Up to 80% of Tuition Fees (₹10,000 to ₹1,00,000)",
+    "link": "https://www.buddy4study.com/page/tata-capital-pankh-scholarship-programme",
+    "region": "All India",
+    "level": "Class 11-12, Diploma, General & Professional UG",
+    "field_of_study": "Bachelors, Diploma, Engineering, Medical, Commerce, Arts, Science",
+    "eligibility": {
+      "description": "CSR initiative of Tata Capital supporting economically weaker students who scored at least 60% in their preceding exam, covering up to 80% of tuition fees (from ₹10,000 to ₹1,00,000 depending on degree stream).",
+      "minMarks": 60,
+      "maxIncome": 250000
+    }
+  },
+  {
+    "id": 13,
+    "title": "Infosys Foundation STEM Stars Scholarship",
+    "provider": "Infosys Foundation",
+    "category": "Private",
+    "provider_type": "Private Foundation",
+    "eligible_courses": [
+      "Bachelors",
+      "Engineering",
+      "Medical",
+      "Science"
+    ],
+    "education_level": "First-Year B.Tech / MBBS / Integrated M.Sc (NIRF Top Institutions)",
+    "academic_years": [
+      "1st Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "Female",
+    "min_marks_percent": 75,
+    "income_limit": 800000,
+    "deadline": "2026-10-25",
+    "description": "Four-year comprehensive scholarship covering tuition, living expenses, and study materials up to ₹1,00,000 per annum for first-year female students enrolled in NIRF-accredited STEM colleges.",
+    "apply_link": "https://www.infosys.com/infosys-foundation/initiatives/education/stem-stars.html",
+    "official_source_url": "https://www.infosys.com/infosys-foundation/initiatives/education/stem-stars.html",
+    "tags": [
+      "private",
+      "women",
+      "stem",
+      "infosys"
+    ],
+    "amount": 100000,
+    "annual_amount_numeric": 100000,
+    "source_portal": "Infosys Foundation Official Portal",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-10-26",
+    "application_status": "Closed",
+    "isExpired": true,
+    "required_documents": [
+      "Class 12 Mark Sheet & JEE / NEET / CET Rank Card",
+      "NIRF-ranked College Admission Letter & Fee Structure",
+      "Family Income Certificate (≤ ₹8.0 Lakh/year)",
+      "Bank Account Passbook & Identity Proof"
+    ],
+    "application_steps": [
+      "Verify that your admitted institution is on the Infosys STEM Stars NIRF list.",
+      "Submit your academic transcripts, JEE/NEET rank card, and fee receipts on the Infosys Foundation portal."
+    ],
+    "combinable_rules": "Reimburses actual receipts for tuition, hostel, and books up to ₹1 Lakh/year.",
+    "amount_label": "Up to ₹1,00,000 / year for 4 years",
+    "link": "https://www.infosys.com/infosys-foundation/initiatives/education/stem-stars.html",
+    "region": "All India",
+    "level": "First-Year B.Tech / MBBS / Integrated M.Sc (NIRF Top Institutions)",
+    "field_of_study": "Bachelors, Engineering, Medical, Science",
+    "eligibility": {
+      "description": "Four-year comprehensive scholarship covering tuition, living expenses, and study materials up to ₹1,00,000 per annum for first-year female students enrolled in NIRF-accredited STEM colleges.",
+      "minMarks": 75,
+      "maxIncome": 800000
+    }
+  },
+  {
+    "id": 14,
+    "title": "HDFC Bank Parivartan's ECSS Programme 2026-27",
+    "provider": "HDFC Bank CSR",
+    "category": "Private",
+    "provider_type": "PSU / Corporate CSR",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Diploma",
+      "Engineering",
+      "Medical",
+      "MBA"
+    ],
+    "education_level": "Undergraduate & Postgraduate (General & Professional)",
+    "academic_years": [
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "4th Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 55,
+    "income_limit": 250000,
+    "deadline": "2026-12-30",
+    "description": "Educational Crisis Support Scholarship (ECSS) by HDFC Bank supporting meritorious and needy students (≥ 55% marks, income ≤ ₹2.5L) or families facing personal/economic crises to prevent dropouts.",
+    "apply_link": "https://www.buddy4study.com/page/hdfc-bank-parivartan-ecss-programme",
+    "official_source_url": "https://www.buddy4study.com/page/hdfc-bank-parivartan-ecss-programme",
+    "tags": [
+      "private",
+      "hdfc",
+      "merit",
+      "welfare",
+      "need-based"
+    ],
+    "amount": 75000,
+    "annual_amount_numeric": 75000,
+    "source_portal": "HDFC Bank Parivartan & Buddy4Study",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-05",
+    "application_status": "Open",
+    "required_documents": [
+      "Previous Year Mark Sheet (minimum 55% marks)",
+      "Income Proof (≤ ₹2.5 Lakh/year) & Crisis Proof (if applicable)",
+      "Current Academic Year Fee Receipt / Admission Letter",
+      "Bank Passbook & Passport Photograph"
+    ],
+    "application_steps": [
+      "Select the appropriate ECSS track (UG General, UG Professional, or PG) on the portal.",
+      "Upload previous year mark sheet, income proof, and current year fee demand letter.",
+      "Attend the telephonic verification round conducted by the selection panel."
+    ],
+    "combinable_rules": "Can be combined with partial aid if total financial support does not exceed annual college fee liability.",
+    "amount_label": "Up to ₹75,000 / year",
+    "link": "https://www.buddy4study.com/page/hdfc-bank-parivartan-ecss-programme",
+    "region": "All India",
+    "level": "Undergraduate & Postgraduate (General & Professional)",
+    "field_of_study": "Bachelors, Masters, Diploma, Engineering, Medical, MBA",
+    "eligibility": {
+      "description": "Educational Crisis Support Scholarship (ECSS) by HDFC Bank supporting meritorious and needy students (≥ 55% marks, income ≤ ₹2.5L) or families facing personal/economic crises to prevent dropouts.",
+      "minMarks": 55,
+      "maxIncome": 250000
+    }
+  },
+  {
+    "id": 15,
+    "title": "Amazon Future Engineer Scholarship India",
+    "provider": "Amazon India (with Foundation for Excellence)",
+    "category": "Private",
+    "provider_type": "PSU / Corporate CSR",
+    "eligible_courses": [
+      "Bachelors",
+      "Engineering",
+      "Computer Science"
+    ],
+    "education_level": "First-Year B.Tech / B.E. in CS, IT, AI, or Allied Branches",
+    "academic_years": [
+      "1st Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "Female",
+    "min_marks_percent": 70,
+    "income_limit": 300000,
+    "deadline": "2026-12-31",
+    "description": "Provides female first-year Computer Science/IT engineering students ₹50,000/year for 4 years, a laptop in the first year, technical bootcamps, Amazon engineer mentorship, and internship interview opportunities.",
+    "apply_link": "https://www.amazonfutureengineer.in/scholarship",
+    "official_source_url": "https://www.amazonfutureengineer.in/scholarship",
+    "tags": [
+      "private",
+      "amazon",
+      "women",
+      "stem",
+      "computer-science"
+    ],
+    "amount": 50000,
+    "annual_amount_numeric": 50000,
+    "source_portal": "Amazon Future Engineer India & FFE Portal",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-05",
+    "application_status": "Open",
+    "required_documents": [
+      "Class 12 Mark Sheet & State/JEE Engineering Entrance Rank Certificate",
+      "First-Year B.Tech/B.E. (CS/IT) Admission Allotment Letter",
+      "Family Income Certificate (≤ ₹3.0 Lakh/year)",
+      "College Bonafide & Fee Structure Certificate",
+      "Bank Account Passbook"
+    ],
+    "application_steps": [
+      "Visit amazonfutureengineer.in/scholarship and click Apply via Foundation for Excellence (FFE).",
+      "Submit your JEE/State CET rank details, Class 12 marks, and family income proof.",
+      "Complete the FFE facilitator verification interview with a parent/guardian."
+    ],
+    "combinable_rules": "Managed via Foundation for Excellence (FFE); can complement state tuition waivers to cover hostel, laptop, and academic expenses.",
+    "amount_label": "₹50,000 / year + Laptop + Amazon Mentorship",
+    "link": "https://www.amazonfutureengineer.in/scholarship",
+    "region": "All India",
+    "level": "First-Year B.Tech / B.E. in CS, IT, AI, or Allied Branches",
+    "field_of_study": "Bachelors, Engineering, Computer Science",
+    "eligibility": {
+      "description": "Provides female first-year Computer Science/IT engineering students ₹50,000/year for 4 years, a laptop in the first year, technical bootcamps, Amazon engineer mentorship, and internship interview opportunities.",
+      "minMarks": 70,
+      "maxIncome": 300000
+    }
+  },
+  {
+    "id": 16,
+    "title": "Siemens Scholarship Program for First-Year Government Engineering Students",
+    "provider": "Siemens India",
+    "category": "Private",
+    "provider_type": "PSU / Corporate CSR",
+    "eligible_courses": [
+      "Bachelors",
+      "Engineering"
+    ],
+    "education_level": "First-Year B.Tech / B.E. (Government Engineering Colleges)",
+    "academic_years": [
+      "1st Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 60,
+    "income_limit": 200000,
+    "deadline": "2027-01-15",
+    "description": "Supports deserving first-year students at government engineering colleges across India (Mechanical, Electrical, Electronics, CS/IT, Instrumentation) with tuition reimbursement, allowances, holistic training, and Siemens internships.",
+    "apply_link": "https://www.siemens.com/in/en/company/sustainability/corporate-citizenship/siemens-scholarship-program.html",
+    "official_source_url": "https://www.siemens.com/in/en/company/sustainability/corporate-citizenship/siemens-scholarship-program.html",
+    "tags": [
+      "private",
+      "stem",
+      "merit",
+      "siemens",
+      "engineering"
+    ],
+    "amount": 85000,
+    "annual_amount_numeric": 85000,
+    "source_portal": "Siemens India Official Portal",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-02",
+    "application_status": "Open",
+    "required_documents": [
+      "Class 10 & Class 12 Mark Sheets (minimum 60% aggregate & 60% PCM)",
+      "Government Engineering College Admission Proof (First Year)",
+      "Annual Family Income Certificate (≤ ₹2.0 Lakh/year)",
+      "Age Proof (up to 20 years of age)"
+    ],
+    "application_steps": [
+      "Open the Siemens Scholarship application form on the official Siemens India website.",
+      "Fill in your Government Engineering College details, Class 10/12 PCM scores, and family income.",
+      "Shortlisted candidates undergo online assessment and personal interview with Siemens mentors."
+    ],
+    "combinable_rules": "Reimburses balance tuition fees after deducting any state government freeship/concession.",
+    "amount_label": "Tuition Reimbursement + Allowances + Siemens Internship",
+    "link": "https://www.siemens.com/in/en/company/sustainability/corporate-citizenship/siemens-scholarship-program.html",
+    "region": "All India",
+    "level": "First-Year B.Tech / B.E. (Government Engineering Colleges)",
+    "field_of_study": "Bachelors, Engineering",
+    "eligibility": {
+      "description": "Supports deserving first-year students at government engineering colleges across India (Mechanical, Electrical, Electronics, CS/IT, Instrumentation) with tuition reimbursement, allowances, holistic training, and Siemens internships.",
+      "minMarks": 60,
+      "maxIncome": 200000
+    }
+  },
+  {
+    "id": 17,
+    "title": "Kotak Kanya Scholarship 2026-27",
+    "provider": "Kotak Education Foundation",
+    "category": "Private",
+    "provider_type": "Private Foundation",
+    "eligible_courses": [
+      "Bachelors",
+      "Engineering",
+      "Medical",
+      "Law",
+      "Architecture"
+    ],
+    "education_level": "First-Year Professional Graduation (NIRF/NAAC Accredited)",
+    "academic_years": [
+      "1st Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "Female",
+    "min_marks_percent": 75,
+    "income_limit": 600000,
+    "deadline": "2026-11-30",
+    "description": "Empowers meritorious girl students (≥ 75% in Class 12, family income ≤ ₹6.0 Lakh) pursuing professional graduation courses (Engineering, MBBS, Integrated Law, Architecture, Design) at accredited institutes.",
+    "apply_link": "https://www.buddy4study.com/page/kotak-kanya-scholarship",
+    "official_source_url": "https://www.buddy4study.com/page/kotak-kanya-scholarship",
+    "tags": [
+      "private",
+      "women",
+      "merit",
+      "kotak"
+    ],
+    "amount": 150000,
+    "annual_amount_numeric": 150000,
+    "source_portal": "Kotak Education Foundation & Buddy4Study",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-03",
+    "application_status": "Open",
+    "required_documents": [
+      "Class 12 Mark Sheet (≥ 75% marks)",
+      "First-Year Professional Degree Admission Letter & Fee Structure",
+      "Family Income Certificate & ITR / Salary Slip (≤ ₹6.0 Lakh/year)",
+      "Bonafide Student Certificate"
+    ],
+    "application_steps": [
+      "Apply online via the Kotak Kanya Scholarship page on Buddy4Study.",
+      "Upload Class 12 mark sheet, entrance rank card, and family income proof.",
+      "Complete two rounds of video/telephonic interviews if shortlisted."
+    ],
+    "combinable_rules": "Covers tuition, hostel, internet, and laptop expenses against valid receipts.",
+    "amount_label": "₹1,50,000 / year",
+    "link": "https://www.buddy4study.com/page/kotak-kanya-scholarship",
+    "region": "All India",
+    "level": "First-Year Professional Graduation (NIRF/NAAC Accredited)",
+    "field_of_study": "Bachelors, Engineering, Medical, Law, Architecture",
+    "eligibility": {
+      "description": "Empowers meritorious girl students (≥ 75% in Class 12, family income ≤ ₹6.0 Lakh) pursuing professional graduation courses (Engineering, MBBS, Integrated Law, Architecture, Design) at accredited institutes.",
+      "minMarks": 75,
+      "maxIncome": 600000
+    }
+  },
+  {
+    "id": 18,
+    "title": "ONGC Foundation Scholarship for Meritorious Students",
+    "provider": "ONGC Foundation",
+    "category": "Private",
+    "provider_type": "PSU / Corporate CSR",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Engineering",
+      "Medical",
+      "MBA",
+      "Science"
+    ],
+    "education_level": "First-Year B.Tech, MBBS, MBA, or M.Sc Geology/Geophysics",
+    "academic_years": [
+      "1st Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "SC",
+      "ST",
+      "OBC",
+      "General",
+      "EWS"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 60,
+    "income_limit": 200000,
+    "deadline": "2026-12-10",
+    "description": "Awards 2,000 scholarships annually (1,000 SC/ST, 500 OBC, 500 General-EWS; 50% reserved for girls) of ₹48,000/year to first-year Engineering, MBBS, MBA, and Geology/Geophysics Master's students.",
+    "apply_link": "https://ongcscholar.org/",
+    "official_source_url": "https://ongcscholar.org/",
+    "tags": [
+      "private",
+      "welfare",
+      "merit",
+      "ongc",
+      "psu"
+    ],
+    "amount": 48000,
+    "annual_amount_numeric": 48000,
+    "source_portal": "ONGC Scholar Official Portal (ongcscholar.org)",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-04",
+    "application_status": "Open",
+    "required_documents": [
+      "Class 12 Mark Sheet (for Engineering/MBBS) or UG Mark Sheet (for MBA/M.Sc) with ≥ 60% marks",
+      "Caste / EWS Certificate",
+      "Annual Family Income Certificate (≤ ₹2.0 Lakh/year; ≤ ₹4.5 Lakh for SC/ST in select zones)",
+      "PAN Card & Bank ECS Mandate Form certified by Bank",
+      "College Undertaking & Bonafide Certificate"
+    ],
+    "application_steps": [
+      "Visit ongcscholar.org and select your category (SC/ST, OBC, or General-EWS).",
+      "Complete the online application and download the generated hard-copy summary.",
+      "Send the college-endorsed form to the designated ONGC zonal office as specified on the portal."
+    ],
+    "combinable_rules": "Students must not be availing any other scholarship or financial aid from any other source.",
+    "amount_label": "₹48,000 / year",
+    "link": "https://ongcscholar.org/",
+    "region": "All India",
+    "level": "First-Year B.Tech, MBBS, MBA, or M.Sc Geology/Geophysics",
+    "field_of_study": "Bachelors, Masters, Engineering, Medical, MBA, Science",
+    "eligibility": {
+      "description": "Awards 2,000 scholarships annually (1,000 SC/ST, 500 OBC, 500 General-EWS; 50% reserved for girls) of ₹48,000/year to first-year Engineering, MBBS, MBA, and Geology/Geophysics Master's students.",
+      "minMarks": 60,
+      "maxIncome": 200000
+    }
+  },
+  {
+    "id": 19,
+    "title": "SBI Platinum Jubilee Asha Scholarship Program 2026-27",
+    "provider": "SBI Foundation",
+    "category": "Private",
+    "provider_type": "PSU / Corporate CSR",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Engineering",
+      "Medical",
+      "MBA"
+    ],
+    "education_level": "Undergraduate, Postgraduate, IIT, IIM & Medical",
+    "academic_years": [
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "4th Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 75,
+    "income_limit": 600000,
+    "deadline": "2026-11-25",
+    "description": "Flagship education initiative by SBI Foundation providing financial grants from ₹50,000 up to ₹7,50,000 per year to meritorious students from low-income families studying at premier colleges, IITs, IIMs, and medical institutions.",
+    "apply_link": "https://www.sbifoundation.in/asha-scholarship",
+    "official_source_url": "https://www.sbifoundation.in/asha-scholarship",
+    "tags": [
+      "private",
+      "sbi",
+      "merit",
+      "welfare",
+      "new"
+    ],
+    "amount": 70000,
+    "annual_amount_numeric": 70000,
+    "source_portal": "SBI Foundation Official Portal",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-05",
+    "application_status": "Open",
+    "isNew": true,
+    "publishedAt": "2026-10-18",
+    "required_documents": [
+      "Previous Academic Year Mark Sheet (≥ 75% marks or ≥ 7.0 CGPA)",
+      "Family Income Certificate (≤ ₹3.0L for School, ≤ ₹6.0L for College/UG/PG)",
+      "Current Year Fee Receipt & Admission Letter",
+      "Student/Parent Bank Account Details & Caste Certificate (50% slots reserved for SC/ST)"
+    ],
+    "application_steps": [
+      "Visit sbifoundation.in/asha-scholarship and select your education track (UG, PG, Medical, IIT, or IIM).",
+      "Fill in academic scores, NIRF college details, and upload income and fee receipts.",
+      "Complete telephonic verification and document audit."
+    ],
+    "combinable_rules": "Up to 50% of slots are reserved for SC/ST students and 50% for female applicants.",
+    "amount_label": "₹50,000 to ₹7,50,000 / year",
+    "link": "https://www.sbifoundation.in/asha-scholarship",
+    "region": "All India",
+    "level": "Undergraduate, Postgraduate, IIT, IIM & Medical",
+    "field_of_study": "Bachelors, Masters, Engineering, Medical, MBA",
+    "eligibility": {
+      "description": "Flagship education initiative by SBI Foundation providing financial grants from ₹50,000 up to ₹7,50,000 per year to meritorious students from low-income families studying at premier colleges, IITs, IIMs, and medical institutions.",
+      "minMarks": 75,
+      "maxIncome": 600000
+    }
+  },
+  {
+    "id": 20,
+    "title": "Federal Bank Hormis Memorial Foundation Scholarship 2026-27",
+    "provider": "Federal Bank CSR",
+    "category": "Private",
+    "provider_type": "PSU / Corporate CSR",
+    "eligible_courses": [
+      "Bachelors",
+      "Engineering",
+      "Medical",
+      "Nursing",
+      "MBA",
+      "Agriculture"
+    ],
+    "education_level": "First-Year MBBS, B.Tech, B.Sc Nursing, B.Sc Agriculture, MBA",
+    "academic_years": [
+      "1st Year"
+    ],
+    "eligible_states": [
+      "Kerala",
+      "Tamil Nadu",
+      "Karnataka",
+      "Maharashtra",
+      "Gujarat",
+      "Punjab"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 70,
+    "income_limit": 300000,
+    "deadline": "2026-12-18",
+    "description": "Reimburses 100% of tuition fees and reasonable academic expenses up to ₹1,00,000/year (plus one laptop/PC allowance) for first-year students admitted on merit in MBBS, Engineering, Nursing, Agriculture, and MBA.",
+    "apply_link": "https://www.federalbank.co.in/corporate-social-responsibility",
+    "official_source_url": "https://www.federalbank.co.in/corporate-social-responsibility",
+    "tags": [
+      "private",
+      "banking",
+      "merit",
+      "stem",
+      "medical",
+      "new"
+    ],
+    "amount": 100000,
+    "annual_amount_numeric": 100000,
+    "source_portal": "Federal Bank CSR Official Portal",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-04",
+    "application_status": "Open",
+    "isNew": true,
+    "publishedAt": "2026-10-22",
+    "required_documents": [
+      "Admission Memo / Allotment Letter in Government or Aided Merit Quota",
+      "Class 12 / Qualifying Exam Mark Sheet",
+      "Family Income Certificate issued by Village Officer / Tehsildar (≤ ₹3.0 Lakh/year)",
+      "Course Fee Structure issued by College Principal"
+    ],
+    "application_steps": [
+      "Access the Hormis Memorial Scholarship portal via federalbank.co.in/corporate-social-responsibility.",
+      "Submit your merit quota allotment letter, mark sheet, and income certificate.",
+      "Attend the personal interview at the designated Federal Bank regional office."
+    ],
+    "combinable_rules": "Reimburses actual tuition and books/laptop bills not covered by other state concessions.",
+    "amount_label": "100% Tuition & Academic Fee Reimbursement (up to ₹1,00,000/yr)",
+    "link": "https://www.federalbank.co.in/corporate-social-responsibility",
+    "region": "Kerala, Tamil Nadu, Karnataka, Maharashtra, Gujarat, Punjab",
+    "level": "First-Year MBBS, B.Tech, B.Sc Nursing, B.Sc Agriculture, MBA",
+    "field_of_study": "Bachelors, Engineering, Medical, Nursing, MBA, Agriculture",
+    "eligibility": {
+      "description": "Reimburses 100% of tuition fees and reasonable academic expenses up to ₹1,00,000/year (plus one laptop/PC allowance) for first-year students admitted on merit in MBBS, Engineering, Nursing, Agriculture, and MBA.",
+      "minMarks": 70,
+      "maxIncome": 300000
+    }
+  },
+  {
+    "id": 21,
+    "title": "Sitaram Jindal Foundation Scholarship Scheme",
+    "provider": "Sitaram Jindal Foundation",
+    "category": "Private",
+    "provider_type": "Private Foundation",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Diploma",
+      "Engineering",
+      "Medical"
+    ],
+    "education_level": "Class 11-12, ITI, Diploma, UG, PG, Engineering & Medicine",
+    "academic_years": [
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "4th Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All",
+      "General",
+      "OBC",
+      "SC",
+      "ST",
+      "EWS"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 60,
+    "income_limit": 400000,
+    "deadline": "2027-02-28",
+    "description": "Year-round merit-cum-means scholarship offering monthly stipends from ₹1,000 to ₹3,200/month for students pursuing general graduation, polytechnic diploma, engineering, and medical courses.",
+    "apply_link": "https://www.sitaramjindalfoundation.org/scholarships-for-students-in-bangalore.php",
+    "official_source_url": "https://www.sitaramjindalfoundation.org/",
+    "tags": [
+      "private",
+      "merit",
+      "welfare",
+      "diploma",
+      "engineering"
+    ],
+    "amount": 38400,
+    "annual_amount_numeric": 38400,
+    "source_portal": "Sitaram Jindal Foundation Official Portal",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-01",
+    "application_status": "Open",
+    "required_documents": [
+      "Previous Examination Mark Sheet (≥ 60% for Boys, ≥ 55% for Girls)",
+      "Income Certificate / BPL Card (≤ ₹4.0 Lakh/year for salaried, ≤ ₹2.5 Lakh for others)",
+      "Certificate from College Principal regarding current fees and other scholarships",
+      "Hostel Warden Certificate (if claiming hosteller enhanced stipend)"
+    ],
+    "application_steps": [
+      "Download the prescribed Annexure application form from sitaramjindalfoundation.org.",
+      "Have the form endorsed and stamped by your College Principal.",
+      "Submit the completed application with attested documents to the Sitaram Jindal Foundation office."
+    ],
+    "combinable_rules": "Students must declare any other scholarship received on the Principal's endorsement form.",
+    "amount_label": "Up to ₹3,200 / month (₹38,400 / year)",
+    "link": "https://www.sitaramjindalfoundation.org/scholarships-for-students-in-bangalore.php",
+    "region": "All India",
+    "level": "Class 11-12, ITI, Diploma, UG, PG, Engineering & Medicine",
+    "field_of_study": "Bachelors, Masters, Diploma, Engineering, Medical",
+    "eligibility": {
+      "description": "Year-round merit-cum-means scholarship offering monthly stipends from ₹1,000 to ₹3,200/month for students pursuing general graduation, polytechnic diploma, engineering, and medical courses.",
+      "minMarks": 60,
+      "maxIncome": 400000
+    }
+  },
+  {
+    "id": 22,
+    "title": "Karnataka State Post-Matric Scholarship Portal (SSP)",
+    "provider": "Government of Karnataka",
+    "category": "Government",
+    "provider_type": "State Government",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Diploma",
+      "Engineering",
+      "Medical"
+    ],
+    "education_level": "Post-Matric (PU, Diploma, UG, PG, Engineering, Medical)",
+    "academic_years": [
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "4th Year"
+    ],
+    "eligible_states": [
+      "Karnataka"
+    ],
+    "eligible_categories": [
+      "SC",
+      "ST",
+      "OBC",
+      "Minority",
+      "EWS"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 50,
+    "income_limit": 250000,
+    "deadline": "2027-01-20",
+    "description": "Unified Karnataka State Scholarship Portal (SSP) providing fee reimbursement, Vidyasiri food & accommodation stipends, and maintenance allowances for Karnataka domicile students.",
+    "apply_link": "https://ssp.postmatric.karnataka.gov.in/",
+    "official_source_url": "https://ssp.postmatric.karnataka.gov.in/",
+    "tags": [
+      "government",
+      "state",
+      "karnataka",
+      "welfare"
+    ],
+    "amount": 40000,
+    "annual_amount_numeric": 40000,
+    "source_portal": "Karnataka SSP Official Portal (ssp.postmatric.karnataka.gov.in)",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-11-03",
+    "application_status": "Open",
+    "required_documents": [
+      "Karnataka Caste & Income Certificate (RD Number starting with RD00...)",
+      "SATS ID / University Registration Number",
+      "College Fee Receipt & Hostel Certificate (for Vidyasiri)",
+      "e-Attestation ID for UG/PG documents (where required)"
+    ],
+    "application_steps": [
+      "Create an account on ssp.postmatric.karnataka.gov.in using Aadhaar authentication.",
+      "Enter your Caste and Income Certificate RD number and college registration number.",
+      "Complete e-Attestation with your college nodal officer and submit the application."
+    ],
+    "combinable_rules": "Cannot claim duplicate maintenance allowance from both NSP and SSP concurrently.",
+    "amount_label": "Tuition Fee Reimbursement + Vidyasiri Stipend (₹15,000/yr)",
+    "link": "https://ssp.postmatric.karnataka.gov.in/",
+    "region": "Karnataka",
+    "level": "Post-Matric (PU, Diploma, UG, PG, Engineering, Medical)",
+    "field_of_study": "Bachelors, Masters, Diploma, Engineering, Medical",
+    "eligibility": {
+      "description": "Unified Karnataka State Scholarship Portal (SSP) providing fee reimbursement, Vidyasiri food & accommodation stipends, and maintenance allowances for Karnataka domicile students.",
+      "minMarks": 50,
+      "maxIncome": 250000
+    }
+  }
+]
