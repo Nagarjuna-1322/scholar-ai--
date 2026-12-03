@@ -101,6 +101,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => handleNavClick('eligibility')}
+            data-testid="check-eligibility-button"
             className={`hidden sm:inline-flex ${actionButtonBase} ${
               currentScreen === 'eligibility'
                 ? 'bg-[#1d4ed8] text-white'
@@ -113,6 +114,7 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenAuth}
+            data-testid="auth-account-button"
             className={`hidden sm:inline-flex ${actionButtonBase} bg-[#2563eb] text-white hover:bg-[#1d4ed8] max-w-[160px] truncate`}
           >
             {user ? user.name.split(' ')[0] : 'Sign In'}

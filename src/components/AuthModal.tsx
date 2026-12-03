@@ -254,6 +254,7 @@ export function AuthModal({
               <button
                 type="button"
                 onClick={handleSignOutClick}
+                data-testid="auth-signout-button"
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg cursor-pointer"
               >
                 <LogOut className="w-4 h-4" aria-hidden="true" />
@@ -442,6 +443,7 @@ export function AuthModal({
                 <button
                   type="submit"
                   disabled={submitting}
+                  data-testid="auth-submit-button"
                   className="w-full py-2.5 text-sm font-medium text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {submitting
