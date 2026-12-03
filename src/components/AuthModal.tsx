@@ -33,6 +33,10 @@ function getAuthErrorMessage(err: unknown): string {
       return 'Please enter a valid email address.';
     case 'auth/popup-closed-by-user':
       return 'Google sign-in popup was closed before completing.';
+    case 'auth/popup-blocked':
+      return 'Sign-in popup was blocked by your browser. Please allow popups and try again.';
+    case 'auth/operation-not-allowed':
+      return 'This sign-in provider is not enabled yet. Please use Continue with Google, or enable Email/Password in Firebase Console (Authentication → Sign-in method).';
     case 'auth/unauthorized-domain':
       return 'This domain is not authorized in Firebase Console (Authentication > Settings > Authorized domains).';
     default:
@@ -216,9 +220,18 @@ export function AuthModal({
         {user ? (
           <div className="space-y-5">
             <div className="bg-[#f8fafc] border border-[#e2e8f0] rounded-xl p-4 flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-full bg-[#e0e7ff] text-[#2563eb] flex items-center justify-center shrink-0">
-                <User className="w-5 h-5" aria-hidden="true" />
-              </div>
+              {user.photoURL ? (
+                <img
+                  src={user.photoURL}
+                  alt={user.name}
+                  referrerPolicy="no-referrer"
+                  className="w-10 h-10 rounded-full object-cover border border-[#e2e8f0] shrink-0"
+                />
+              ) : (
+                <div className="w-10 h-10 rounded-full bg-[#e0e7ff] text-[#2563eb] flex items-center justify-center shrink-0">
+                  <User className="w-5 h-5" aria-hidden="true" />
+                </div>
+              )}
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-[#0f172a] truncate">{user.name}</p>
                 <p className="text-xs text-[#64748b] truncate">{user.email}</p>

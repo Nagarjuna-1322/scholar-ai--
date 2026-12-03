@@ -133,6 +133,7 @@ export default function App() {
     loadFromStorage<AuthUser | null>(STORAGE_KEYS.auth, null)
   );
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authReady, setAuthReady] = useState(!isFirebaseConfigured);
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -141,9 +142,13 @@ export default function App() {
 
   // Keep auth state synchronized with Firebase Authentication
   useEffect(() => {
-    if (!isFirebaseConfigured || !auth) return;
+    if (!isFirebaseConfigured || !auth) {
+      setAuthReady(true);
+      return;
+    }
 
     const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
+      setAuthReady(true);
       if (!fbUser) {
         hydratedUidRef.current = null;
         setAuthUser(null);
@@ -181,8 +186,8 @@ export default function App() {
             feePlan,
           });
         }
-      } catch {
-        // Keep local state if Firestore is unreachable
+      } catch (err) {
+        console.error('Failed to sync user state with Firestore:', err);
       }
     });
 
@@ -192,7 +197,7 @@ export default function App() {
 
   // Debounced sync of user state to Cloud Firestore when signed in
   useEffect(() => {
-    if (!isFirebaseConfigured || !authUser?.uid) return;
+    if (!authReady || !isFirebaseConfigured || !authUser?.uid) return;
     if (hydratedUidRef.current !== authUser.uid) return;
 
     if (skipNextCloudSaveRef.current) {
@@ -206,13 +211,13 @@ export default function App() {
         savedApplications,
         compareIds,
         feePlan,
-      }).catch(() => {
-        // Silent retry on next change; localStorage remains up to date
+      }).catch((err) => {
+        console.error('Failed to save user state to Firestore:', err);
       });
     }, 600);
 
     return () => window.clearTimeout(timer);
-  }, [authUser?.uid, profile, savedApplications, compareIds, feePlan]);
+  }, [authReady, authUser?.uid, profile, savedApplications, compareIds, feePlan]);
 
   useEffect(() => {
     try {
