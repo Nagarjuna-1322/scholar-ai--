@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, X } from 'lucide-react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { AuthModal, AuthUser } from './components/AuthModal';
@@ -8,15 +8,16 @@ import {
   fetchUserCloudState,
   saveUserCloudState,
 } from './lib/userDataService';
-import { BrowseScreen } from './components/BrowseScreen';
-import { CompareScreen } from './components/CompareScreen';
-import { DetailScreen } from './components/DetailScreen';
 import { DiscoverScreen } from './components/DiscoverScreen';
-import { EligibilityScreen } from './components/EligibilityScreen';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
-import { PortalsScreen } from './components/PortalsScreen';
-import { TrackerScreen } from './components/TrackerScreen';
+
+const BrowseScreen = lazy(() => import('./components/BrowseScreen').then((module) => ({ default: module.BrowseScreen })));
+const CompareScreen = lazy(() => import('./components/CompareScreen').then((module) => ({ default: module.CompareScreen })));
+const DetailScreen = lazy(() => import('./components/DetailScreen').then((module) => ({ default: module.DetailScreen })));
+const EligibilityScreen = lazy(() => import('./components/EligibilityScreen').then((module) => ({ default: module.EligibilityScreen })));
+const PortalsScreen = lazy(() => import('./components/PortalsScreen').then((module) => ({ default: module.PortalsScreen })));
+const TrackerScreen = lazy(() => import('./components/TrackerScreen').then((module) => ({ default: module.TrackerScreen })));
 import {
   DiscoverTile,
   SCHOLARSHIPS,
@@ -592,19 +593,26 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {currentScreen === 'discover' && (
-          <DiscoverScreen
-            scholarships={scholarships}
-            savedIds={savedIds}
-            compareIds={compareIds}
-            onSearchSubmit={handleSearchSubmit}
-            onSelectTile={handleSelectTile}
-            onViewDetails={handleViewDetails}
-            onToggleSave={handleToggleSave}
-            onToggleCompare={handleToggleCompare}
-            onNavigate={handleNavigate}
-          />
-        )}
+        <Suspense
+          fallback={
+            <div className="mx-auto flex min-h-[420px] max-w-7xl items-center justify-center px-6 text-sm text-slate-500">
+              Loading ScholarAI workspace…
+            </div>
+          }
+        >
+          {currentScreen === 'discover' && (
+            <DiscoverScreen
+              scholarships={scholarships}
+              savedIds={savedIds}
+              compareIds={compareIds}
+              onSearchSubmit={handleSearchSubmit}
+              onSelectTile={handleSelectTile}
+              onViewDetails={handleViewDetails}
+              onToggleSave={handleToggleSave}
+              onToggleCompare={handleToggleCompare}
+              onNavigate={handleNavigate}
+            />
+          )}
 
         {currentScreen === 'browse' && (
           <BrowseScreen
@@ -677,7 +685,7 @@ export default function App() {
 
         {currentScreen === 'portals' && <PortalsScreen />}
 
-        {currentScreen === 'eligibility' && (
+          {currentScreen === 'eligibility' && (
           <EligibilityScreen
             scholarships={scholarships}
             profile={profile}
@@ -696,7 +704,8 @@ export default function App() {
             onToggleCompare={handleToggleCompare}
             onApplyProfileToDirectory={handleApplyProfileToDirectory}
           />
-        )}
+          )}
+        </Suspense>
       </main>
 
       <Footer onNavigate={handleNavigate} onSelectTile={handleSelectTile} />

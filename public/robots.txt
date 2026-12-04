@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://scholar-ai-bice-zeta.vercel.app/sitemap.xml
