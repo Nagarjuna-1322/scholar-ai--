@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applyVerifiedDeadlineCorrection } from '../functions/src/verifiedDeadlineCorrections.ts';
-import { indiaToday, isActiveScholarship } from '../functions/src/catalogLifecycle.ts';
+import { applyVerifiedDeadlineCorrection } from '../src/data/verifiedDeadlineCorrections.ts';
+import { indiaToday, isActiveScholarship } from '../src/data/catalogLifecycle.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 

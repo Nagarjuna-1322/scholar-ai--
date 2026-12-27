@@ -31,8 +31,8 @@ import {
   StudentProfile,
 } from './types/scholarship';
 import { formatDeadlineDisplay, formatINR } from './utils/matching';
-import { applyVerifiedDeadlineCorrection } from '../functions/src/verifiedDeadlineCorrections';
-import { indiaToday, isActiveScholarship } from '../functions/src/catalogLifecycle';
+import { applyVerifiedDeadlineCorrection } from './data/verifiedDeadlineCorrections';
+import { indiaToday, isActiveScholarship } from './data/catalogLifecycle';
 
 const STORAGE_KEYS = {
   saved: 'scholar_ai_saved_v2',

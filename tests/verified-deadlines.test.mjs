@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { applyVerifiedDeadlineCorrection } from '../functions/src/verifiedDeadlineCorrections.ts';
+import { applyVerifiedDeadlineCorrection } from '../src/data/verifiedDeadlineCorrections.ts';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const catalog = read('../src/data/scholarAiData.json');

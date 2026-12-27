@@ -4,7 +4,7 @@ import {
   Scholarship,
   StudentProfile,
 } from '../types/scholarship';
-import { indiaToday, isActiveScholarship } from '../../functions/src/catalogLifecycle';
+import { indiaToday, isActiveScholarship } from '../data/catalogLifecycle';
 
 export function getDaysUntilDeadline(isoDate: string): number {
   const todayUtc = Date.parse(indiaToday() + 'T00:00:00Z');

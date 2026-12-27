@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { indiaToday, isActiveScholarship, validIsoDate } from '../functions/src/catalogLifecycle.ts';
+import { indiaToday, isActiveScholarship, validIsoDate } from '../src/data/catalogLifecycle.ts';
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url),'utf8'));
 const catalog = read('../src/data/scholarAiData.json');
 test('India time: deadline day remains open, following day expires', () => {
@@ -29,5 +29,12 @@ test('catalog mirrors have unique stable IDs, source URLs, valid dates and both 
     assert(validIsoDate(s.deadline));
     assert(s.official_source_url.startsWith('https://'));
     assert(s.apply_link.startsWith('https://'));
+  }
+});
+
+test('Firebase and Vercel use identical lifecycle and source-correction modules', () => {
+  for (const file of ['catalogLifecycle.ts', 'verifiedDeadlineCorrections.ts']) {
+    assert.equal(readFileSync(new URL('../src/data/' + file, import.meta.url),'utf8'),
+      readFileSync(new URL('../functions/src/' + file, import.meta.url),'utf8'));
   }
 });

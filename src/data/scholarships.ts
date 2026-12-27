@@ -6,7 +6,7 @@ import {
   Scholarship,
 } from '../types/scholarship';
 
-import { indiaToday, isActiveScholarship } from '../../functions/src/catalogLifecycle';
+import { indiaToday, isActiveScholarship } from './catalogLifecycle';
 
 const todayIso = indiaToday();
 
