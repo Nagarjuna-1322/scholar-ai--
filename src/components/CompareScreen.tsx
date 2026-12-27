@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
-  ExternalLink,
   Plus,
   Scale,
   ShieldCheck,
@@ -351,15 +350,13 @@ export function CompareScreen({
                         <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         {s.verification_status}
                       </p>
-                      <a
-                        href={s.apply_link || s.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg transition-colors"
+                      <button
+                        type="button"
+                        onClick={() => onViewDetails(s.id)}
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg transition-colors cursor-pointer"
                       >
-                        <span>Open Official Portal</span>
-                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
+                        View details
+                      </button>
                     </td>
                   ))}
                 </tr>

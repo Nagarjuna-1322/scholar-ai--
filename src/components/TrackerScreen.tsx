@@ -9,7 +9,6 @@ import {
   Check,
   CheckCircle2,
   ClipboardList,
-  ExternalLink,
   Info,
   Landmark,
   Trash2,
@@ -450,18 +449,8 @@ export function TrackerScreen({
                               onClick={() => onViewDetails(scholarship.id)}
                               className="px-3.5 py-2 text-xs sm:text-sm font-medium text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                             >
-                              Dossier
+                              View details
                             </button>
-
-                            <a
-                              href={scholarship.apply_link || scholarship.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`${isActiveScholarship(scholarship) ? 'Apply on official portal' : 'Check official programme'} for ${scholarship.title}`}
-                              className="p-2 text-[#2563eb] hover:bg-[#eef2ff] border border-[#e2e8f0] rounded-lg transition-colors"
-                            >
-                              <ExternalLink className="w-4 h-4" />
-                            </a>
 
                             <button
                               type="button"

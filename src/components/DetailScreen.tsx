@@ -68,6 +68,8 @@ export function DetailScreen({
     [profile, scholarship]
   );
 
+  const applicationUrl = [scholarship.apply_link, scholarship.link]
+    .find((url) => url?.startsWith('https://'));
   const completedDocs = savedEntry?.completedDocs ?? [];
   const totalDocs = scholarship.required_documents.length;
   const completedCount = scholarship.required_documents.filter((d) =>
@@ -354,7 +356,7 @@ export function DetailScreen({
             )}
           </div>
 
-          {/* Right 4 Columns: Sticky Summary & Official Apply Card */}
+          {/* Right 4 Columns: Sticky Summary & Save Actions */}
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
             <div className="bg-white border border-[#e2e8f0] rounded-2xl p-6 shadow-ambient space-y-6">
               <div>
@@ -402,18 +404,8 @@ export function DetailScreen({
                 </div>
               </dl>
 
-              {/* Primary Official Portal CTA + Save + Compare */}
+              {/* Save + Compare */}
               <div className="space-y-2.5">
-                <a
-                  href={scholarship.apply_link || scholarship.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg transition-colors"
-                >
-                  <span>{evaluation.isWindowOpen ? 'Apply on Official Portal' : 'Check Official Programme'}</span>
-                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                </a>
-
                 <div className="grid grid-cols-2 gap-2.5">
                   <button
                     type="button"
@@ -542,6 +534,35 @@ export function DetailScreen({
             )}
           </aside>
         </div>
+
+        {/* The application action belongs after the complete scholarship dossier. */}
+        <section aria-labelledby="official-application-heading" className="mt-8 bg-white border border-[#e2e8f0] rounded-2xl p-6 sm:p-8 shadow-ambient space-y-4">
+          <p className="eyebrow-label text-[#2563eb]">Official application</p>
+          <h2 id="official-application-heading" className="font-editorial text-2xl font-semibold text-[#0f172a]">
+            {evaluation.isWindowOpen ? 'Ready to apply?' : 'Check the current application window'}
+          </h2>
+          <p className="text-sm leading-6 text-[#434655]">
+            {evaluation.isWindowOpen
+              ? 'Review the eligibility requirements, documents and submission steps above before continuing to the official application portal.'
+              : 'This listing is archived or not confirmed open. Check the official programme for the latest information before applying.'}
+          </p>
+          {scholarship.official_source_url?.startsWith('https://') && (
+            <a href={scholarship.official_source_url} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#2563eb] underline">
+              Verify official source (checked {scholarship.last_verified_at})
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          )}
+          {applicationUrl ? (
+            <a href={applicationUrl} target="_blank" rel="noopener noreferrer"
+              className="w-full flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb] focus-visible:ring-offset-2">
+              {evaluation.isWindowOpen ? 'Apply on Official Portal' : 'Check Official Programme'}
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            </a>
+          ) : (
+            <p role="status" className="text-sm text-amber-800">An official application link has not been verified for this listing.</p>
+          )}
+        </section>
       </div>
     </div>
   );

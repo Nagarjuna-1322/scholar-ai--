@@ -24,8 +24,9 @@ async function signOut(page: Page) {
 
 test('public navigation, keyword, deadline, sector and official links', async ({ page }) => {
   await page.goto('/');
-  const cards = page.getByRole('link',{name:/^Apply on official portal:/i});
+  const cards = page.getByRole('button',{name:'View details',exact:true});
   await expect(cards).toHaveCount(active.length);
+  await expect(page.getByRole('link',{name:/Apply on official portal/i})).toHaveCount(0);
   await page.getByRole('tab',{name:'Closing Soon'}).click();
   await expect(cards).toHaveCount(closeCount);
   await page.getByRole('tab',{name:'Government',exact:true}).click();
@@ -60,6 +61,11 @@ test('synthetic sign-in hydrates old saved history and isolates accounts; compar
   await signIn(page,'alice@example.test');
   await expect(page.getByRole('heading',{name:'Application Tracker & Annual Fee Planner'})).toBeVisible();
   await expect(page.getByText('Archived / not confirmed open')).toBeVisible();
+  await expect(page.getByRole('link',{name:/Apply on official portal/i})).toHaveCount(0);
+  await page.getByRole('button',{name:'View details',exact:true}).click();
+  await expect(page.getByRole('link',{name:'Check Official Programme',exact:true})).toHaveCount(1);
+  await expect(page.getByRole('link',{name:'Apply on Official Portal',exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Tracker (1)',exact:true}).click();
   await expect(page.getByRole('textbox',{name:/notes/i})).toHaveValue('Archived application note');
   await page.getByRole('textbox',{name:/notes/i}).fill('Updated fixture note');
   await page.getByRole('tab',{name:'Annual Fee Planner'}).click();
@@ -72,6 +78,9 @@ test('synthetic sign-in hydrates old saved history and isolates accounts; compar
   await page.getByRole('button',{name:'Compare (1)',exact:true}).click();
   await expect(page.getByRole('heading',{name:/Compare scholarships across/})).toBeVisible();
   await expect(page.getByRole('button',{name:'Clear comparison'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Open Official Portal',exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'View details',exact:true}).click();
+  await expect(page.getByRole('link',{name:'Apply on Official Portal',exact:true})).toHaveCount(1);
   await expect.poll(async()=>page.evaluate(()=>JSON.parse(localStorage.getItem('scholar-qa-cloud:alice') || '{}').profile?.course)).toBe('Masters');
   await page.reload();
   await expect(page.getByTestId('auth-account-button')).not.toHaveText('Sign In');
@@ -96,4 +105,36 @@ test('mobile navigation exposes the directory and account gate', async ({ page }
   await page.getByRole('button',{name:'Filters',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Refine Criteria'})).toBeVisible();
   await expect(page.getByRole('radio',{name:'Private / Corporate CSR'}).filter({visible:true})).toBeVisible();
+});
+
+
+test('every open listing exposes a single official application action only below the details', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto('/');
+  for (const scheme of active) {
+    const card = page.locator('article').filter({has:page.getByRole('button',{name:scheme.title,exact:true})});
+    await expect(card.getByRole('link',{name:/Apply on official portal/i})).toHaveCount(0);
+    await card.getByRole('button',{name:'View details',exact:true}).click();
+    await expect(page.getByRole('heading',{name:scheme.title,exact:true,level:1})).toBeVisible();
+    const apply = page.getByRole('link',{name:'Apply on Official Portal',exact:true});
+    await expect(apply).toHaveCount(1);
+    await expect(apply).toHaveAttribute('href',scheme.apply_link);
+    await expect(apply).toHaveAttribute('target','_blank');
+    await expect(apply).not.toBeInViewport();
+    await apply.scrollIntoViewIfNeeded();
+    await expect(apply).toBeInViewport();
+    await expect(page.getByRole('region',{name:'Ready to apply?'}).getByRole('link',{name:/Verify official source/})).toHaveAttribute('href',scheme.official_source_url!);
+    await page.getByRole('button',{name:'Back to Scholarship Directory'}).click();
+  }
+});
+
+test('mobile details require scrolling to reach official application link', async ({ page }) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  await page.getByRole('button',{name:'View details',exact:true}).first().click();
+  const apply = page.getByRole('link',{name:'Apply on Official Portal',exact:true});
+  await expect(apply).toHaveCount(1);
+  await expect(apply).not.toBeInViewport();
+  await apply.scrollIntoViewIfNeeded();
+  await expect(apply).toBeInViewport();
 });
