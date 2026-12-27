@@ -2,11 +2,12 @@ import { DiscoverTile, DISCOVER_TILES } from '../data/scholarships';
 import { ScreenRoute } from '../types/scholarship';
 
 interface FooterProps {
+  activeCount: number;
   onNavigate: (screen: ScreenRoute, sectionId?: string) => void;
   onSelectTile: (tile: DiscoverTile) => void;
 }
 
-export function Footer({ onNavigate, onSelectTile }: FooterProps) {
+export function Footer({ activeCount, onNavigate, onSelectTile }: FooterProps) {
   return (
     <footer className="bg-[#0f172a] text-[#eff1f3] border-t border-slate-800">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14">
@@ -51,7 +52,7 @@ export function Footer({ onNavigate, onSelectTile }: FooterProps) {
                   onClick={() => onNavigate('browse')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  Browse All 22 Schemes
+                  Browse All {activeCount} Active {activeCount === 1 ? 'Scheme' : 'Schemes'}
                 </button>
               </li>
               <li>

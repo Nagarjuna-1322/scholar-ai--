@@ -691,7 +691,7 @@ export default function App() {
         </Suspense>
       </main>
 
-      <Footer onNavigate={handleNavigate} onSelectTile={handleSelectTile} />
+      <Footer activeCount={scholarships.length} onNavigate={handleNavigate} onSelectTile={handleSelectTile} />
 
       <AuthModal
         isOpen={authModalOpen}

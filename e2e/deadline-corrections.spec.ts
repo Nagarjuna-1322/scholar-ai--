@@ -26,6 +26,7 @@ test('Discover and Browse never show the two closed calls as open after an API r
   await expect(page.getByRole('button', { name: /INSPIRE Scholarship for Higher Education/i })).toHaveCount(0);
   release();
   await expect(page.getByRole('button', { name: 'Regression control scholarship', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Browse All 1 Active Scheme', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Browse', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Regression control scholarship', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: /HDFC Bank Parivartan's ECSS Programme/i })).toHaveCount(0);
