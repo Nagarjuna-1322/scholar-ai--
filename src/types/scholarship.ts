@@ -52,7 +52,8 @@ export interface Scholarship {
   income_limit: number;
   disability_required?: boolean;
   armed_forces_ward_only?: boolean;
-  deadline: string; // YYYY-MM-DD
+  deadline: string; // YYYY-MM-DD, or empty for non-fixed date
+  deadline_mode?: 'rolling' | 'varies';
   description: string;
   apply_link: string;
   link: string;

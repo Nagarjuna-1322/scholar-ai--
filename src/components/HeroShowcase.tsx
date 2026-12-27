@@ -91,12 +91,12 @@ export function HeroShowcase({
                   {award.title}
                 </p>
                 <p className="text-xs text-[#64748b] mt-0.5 truncate tabular-nums">
-                  {award.provider_type} · Due {formatDeadlineDisplay(award.deadline)} · {award.min_marks_percent > 0 ? `${award.min_marks_percent}% min` : 'Marks: check source'}
+                  {award.provider_type} · {formatDeadlineDisplay(award.deadline, award.deadline_mode)} · {award.min_marks_percent > 0 ? `${award.min_marks_percent}% min` : 'Marks: check source'}
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <span className="text-base font-semibold text-[#2563eb] tabular-nums">
-                  {formatINR(award.amount)}
+                  {award.amount > 0 ? formatINR(award.amount) : 'Varies'}
                 </span>
                 <ArrowUpRight
                   className="w-4 h-4 text-[#94a3b8] group-hover:text-[#2563eb] transition-colors"
@@ -129,7 +129,7 @@ export function HeroShowcase({
           <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
         </span>
         <span className="text-xs font-medium text-[#0f172a] tabular-nums">
-          {formatINR(totalAnnualPool)}+ combined annual funding across verified schemes
+          {formatINR(totalAnnualPool)} in known annual award estimates
         </span>
       </div>
     </div>

@@ -4,16 +4,20 @@ import {
   Scholarship,
   StudentProfile,
 } from '../types/scholarship';
-import { indiaToday, isActiveScholarship } from '../data/catalogLifecycle';
+import { indiaToday, isActiveScholarship, validIsoDate, type DeadlineMode } from '../data/catalogLifecycle';
 
 export function getDaysUntilDeadline(isoDate: string): number {
+  if (!validIsoDate(isoDate)) return Infinity;
   const todayUtc = Date.parse(indiaToday() + 'T00:00:00Z');
   const [y, m, d] = isoDate.split('-').map(Number);
   const targetUtc = Date.UTC(y, m - 1, d);
   return Math.ceil((targetUtc - todayUtc) / (1000 * 60 * 60 * 24));
 }
 
-export function formatDeadlineDisplay(isoDate: string): string {
+export function formatDeadlineDisplay(isoDate: string, mode?: DeadlineMode): string {
+  if (mode === 'rolling') return 'Rolling applications';
+  if (mode === 'varies') return 'Varies by scheme';
+  if (!validIsoDate(isoDate)) return 'Check source';
   const [y, m, d] = isoDate.split('-').map(Number);
   const date = new Date(Date.UTC(y, m - 1, d));
   return date.toLocaleDateString('en-IN', {
@@ -24,7 +28,8 @@ export function formatDeadlineDisplay(isoDate: string): string {
   });
 }
 
-export function formatDeadlineRelative(isoDate: string): string {
+export function formatDeadlineRelative(isoDate: string, mode?: DeadlineMode): string {
+  if (mode || !validIsoDate(isoDate)) return 'Check official source';
   const days = getDaysUntilDeadline(isoDate);
   if (days < 0) return 'Cycle closed';
   if (days === 0) return 'Closes today';
@@ -60,7 +65,7 @@ export function evaluateScholarshipEligibility(
 
   if (!isWindowOpen) {
     unmetCriteria.push(
-      `Application window closed on ${formatDeadlineDisplay(scholarship.deadline)}.`
+      `Application window closed on ${formatDeadlineDisplay(scholarship.deadline, scholarship.deadline_mode)}.`
     );
   }
 

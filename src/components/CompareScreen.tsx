@@ -111,7 +111,7 @@ export function CompareScreen({
                 <option value="">+ Choose a verified scholarship...</option>
                 {availableToAdd.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.title} ({formatINR(s.amount)})
+                    {s.title} ({s.amount > 0 ? formatINR(s.amount) : 'Varies'})
                   </option>
                 ))}
               </select>
@@ -209,7 +209,7 @@ export function CompareScreen({
                   {selectedScholarships.map((s) => (
                     <td key={s.id} className="p-4 border-l border-[#e2e8f0] align-top">
                       <p className="text-lg font-semibold text-[#2563eb] tabular-nums">
-                        {formatINR(s.amount)} / yr
+                        {s.amount > 0 ? formatINR(s.amount) : 'Varies'} / yr
                       </p>
                       <p className="text-xs text-[#64748b] mt-0.5">{s.amount_label}</p>
                     </td>
@@ -304,7 +304,7 @@ export function CompareScreen({
                   {selectedScholarships.map((s) => (
                     <td key={s.id} className="p-4 border-l border-[#e2e8f0] align-top tabular-nums">
                       <p className="font-semibold text-[#0f172a]">
-                        {formatDeadlineDisplay(s.deadline)}
+                        {formatDeadlineDisplay(s.deadline, s.deadline_mode)}
                       </p>
                       <p className="text-xs text-[#64748b] mt-0.5">{s.application_status}</p>
                     </td>

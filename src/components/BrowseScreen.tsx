@@ -184,7 +184,7 @@ export function BrowseScreen({
         if (filters.sortBy === 'title') {
           return a.scholarship.title.localeCompare(b.scholarship.title);
         }
-        return a.scholarship.deadline.localeCompare(b.scholarship.deadline);
+        return (a.scholarship.deadline || '9999-12-31').localeCompare(b.scholarship.deadline || '9999-12-31');
       });
   }, [scholarships, filters, profile]);
 
@@ -510,7 +510,7 @@ export function BrowseScreen({
                   <span className="font-semibold text-[#0f172a]">
                     {filteredWithEvals.length}
                   </span>{' '}
-                  active {filteredWithEvals.length === 1 ? 'scheme' : 'schemes'}
+                  active {filteredWithEvals.length === 1 ? 'listing' : 'listings'} of {scholarships.length} total
                 </p>
               </div>
 

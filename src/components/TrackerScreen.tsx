@@ -66,7 +66,7 @@ export function TrackerScreen({
       .filter(
         (item): item is { app: SavedApplication; scholarship: Scholarship } => item !== null
       )
-      .sort((a, b) => a.scholarship.deadline.localeCompare(b.scholarship.deadline));
+      .sort((a, b) => (a.scholarship.deadline || '9999-12-31').localeCompare(b.scholarship.deadline || '9999-12-31'));
   }, [scholarships, savedApplications]);
 
   const filteredItems = useMemo(() => {
@@ -91,7 +91,7 @@ export function TrackerScreen({
       0
     );
     const nextDeadline = joinedItems[0]
-      ? formatDeadlineDisplay(joinedItems[0].scholarship.deadline)
+      ? formatDeadlineDisplay(joinedItems[0].scholarship.deadline, joinedItems[0].scholarship.deadline_mode)
       : '—';
 
     return { confirmedAwarded, totalPotential, totalDocs, readyDocs, nextDeadline };
@@ -381,8 +381,8 @@ export function TrackerScreen({
                             </span>
                             <span className="inline-flex items-center gap-1 text-xs font-medium text-[#434655] tabular-nums">
                               <Calendar className="w-3.5 h-3.5 text-[#64748b]" aria-hidden="true" />
-                              Due {formatDeadlineDisplay(scholarship.deadline)} (
-                              {formatDeadlineRelative(scholarship.deadline)})
+                              Due {formatDeadlineDisplay(scholarship.deadline, scholarship.deadline_mode)} (
+                              {formatDeadlineRelative(scholarship.deadline, scholarship.deadline_mode)})
                             </span>
                           </div>
 

@@ -2,11 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { onRequest } from 'firebase-functions/v2/https';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
-import { indiaToday, isActiveScholarship } from './catalogLifecycle';
+import { indiaToday, isActiveScholarship, deadlineOrder } from './catalogLifecycle';
 import { applyVerifiedDeadlineCorrection } from './verifiedDeadlineCorrections';
 
 type CatalogRow = { id: number; title: string; deadline: string; application_status: string;
-  isExpired?: boolean; last_verified_at?: string };
+  isExpired?: boolean; last_verified_at?: string; deadline_mode?: 'rolling' | 'varies' };
 
 function snapshot() {
   const catalog = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'data', 'scholarAiData.json'), 'utf8')) as CatalogRow[];
@@ -14,7 +14,7 @@ function snapshot() {
   return {
     activeScholarships: catalog.map(applyVerifiedDeadlineCorrection)
       .filter((item) => isActiveScholarship(item, today))
-      .sort((a, b) => a.deadline.localeCompare(b.deadline)),
+      .sort(deadlineOrder),
     lastSyncedAt: catalog.map((item) => item.last_verified_at ?? '').sort().at(-1) || null,
   };
 }

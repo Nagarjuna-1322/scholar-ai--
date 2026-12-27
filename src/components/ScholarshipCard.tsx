@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Clock,
   GraduationCap,
+  ExternalLink,
   IndianRupee,
   Scale,
 } from 'lucide-react';
@@ -122,7 +123,7 @@ export function ScholarshipCard({
         {/* Prominent Royal Blue INR Award Figure */}
         <div className="mb-3">
           <p className="text-[24px] font-semibold leading-7 tracking-[-0.015em] text-[#2563eb] tabular-nums">
-            {formatINR(scholarship.amount)}
+            {scholarship.amount > 0 ? formatINR(scholarship.amount) : 'Award varies'}
             <span className="text-xs font-normal text-[#64748b] ml-1.5">/ year est.</span>
           </p>
           <p className="text-xs text-[#434655] mt-1 truncate">{scholarship.amount_label}</p>
@@ -138,10 +139,10 @@ export function ScholarshipCard({
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-[#434655]">
               <Calendar className="w-3.5 h-3.5 text-[#64748b] shrink-0" aria-hidden="true" />
-              Due {formatDeadlineDisplay(scholarship.deadline)}
+              {scholarship.deadline_mode ? '' : 'Due '}{formatDeadlineDisplay(scholarship.deadline, scholarship.deadline_mode)}
             </span>
             <span className="text-xs font-medium text-[#64748b] tabular-nums shrink-0">
-              {formatDeadlineRelative(scholarship.deadline)}
+              {formatDeadlineRelative(scholarship.deadline, scholarship.deadline_mode)}
             </span>
           </div>
 
@@ -176,6 +177,22 @@ export function ScholarshipCard({
 
       {/* Footer Actions: Dual Primary/Secondary Buttons + Optional Compare Toggle */}
       <div className="space-y-2.5 pt-1">
+        {!isClosed && scholarship.application_status === 'Open' && scholarship.apply_link.startsWith('https://') && (
+          <a href={scholarship.apply_link} target="_blank" rel="noopener noreferrer"
+            aria-label={`Apply on official portal: ${scholarship.title}`}
+            className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-medium">
+            Apply on official portal <ExternalLink className="w-4 h-4" aria-hidden="true" />
+          </a>
+        )}
+        {scholarship.official_source_url?.startsWith('https://') && (
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs text-[#64748b]">
+            <span>Source checked {scholarship.last_verified_at}</span>
+            <a href={scholarship.official_source_url} target="_blank" rel="noopener noreferrer"
+              aria-label={`Verify source: ${scholarship.title}`} className="inline-flex items-center gap-1 text-blue-700 underline">
+              Verify source <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
+          </div>
+        )}
         <div className="grid grid-cols-2 gap-2.5">
           <button
             type="button"

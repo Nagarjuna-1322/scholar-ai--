@@ -26,7 +26,7 @@ test('catalog mirrors have unique stable IDs, source URLs, valid dates and both 
   assert(catalog.some(s=>s.id===23&&s.category==='Government'));
   assert(catalog.some(s=>s.id===24&&s.category==='Private'));
   for(const s of catalog) {
-    assert(validIsoDate(s.deadline));
+    assert(validIsoDate(s.deadline) || (['rolling','varies'].includes(s.deadline_mode) && s.deadline === ''));
     assert(s.official_source_url.startsWith('https://'));
     assert(s.apply_link.startsWith('https://'));
   }
@@ -36,5 +36,14 @@ test('Firebase and Vercel use identical lifecycle and source-correction modules'
   for (const file of ['catalogLifecycle.ts', 'verifiedDeadlineCorrections.ts']) {
     assert.equal(readFileSync(new URL('../src/data/' + file, import.meta.url),'utf8'),
       readFileSync(new URL('../functions/src/' + file, import.meta.url),'utf8'));
+  }
+});
+
+test('rolling and variable-date portals stay active only with recent verification', () => {
+  for (const mode of ['rolling','varies']) {
+    const row = { deadline:'', deadline_mode:mode, application_status:'Open', last_verified_at:'2026-12-27' };
+    assert(isActiveScholarship(row,'2027-01-03'));
+    assert(!isActiveScholarship(row,'2027-01-04'));
+    assert(!isActiveScholarship({...row, application_status:'Unverified'},'2026-12-27'));
   }
 });

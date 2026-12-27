@@ -11,7 +11,17 @@ export function validIsoDate(value: string): boolean {
   const time = Date.parse(value + 'T00:00:00Z');
   return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value;
 }
-export function isActiveScholarship(item: { deadline: string; application_status: string; isExpired?: boolean }, day = indiaToday()): boolean {
-  return validIsoDate(item.deadline) && item.application_status === 'Open' &&
-    !item.isExpired && item.deadline >= day;
+export type DeadlineMode = 'rolling' | 'varies';
+export type CatalogTiming = { deadline: string; deadline_mode?: DeadlineMode; application_status: string; isExpired?: boolean; last_verified_at?: string };
+export function isActiveScholarship(item: CatalogTiming, day = indiaToday()): boolean {
+  if (item.application_status !== 'Open' || item.isExpired) return false;
+  if (item.deadline_mode === 'rolling' || item.deadline_mode === 'varies') {
+    if (!item.last_verified_at || !validIsoDate(item.last_verified_at) || item.last_verified_at > day) return false;
+    const age = (Date.parse(day) - Date.parse(item.last_verified_at)) / 86400000;
+    return age <= 7;
+  }
+  return validIsoDate(item.deadline) && item.deadline >= day;
+}
+export function deadlineOrder(a: { deadline: string }, b: { deadline: string }): number {
+  return (a.deadline || '9999-12-31').localeCompare(b.deadline || '9999-12-31');
 }

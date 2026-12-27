@@ -361,7 +361,7 @@ export function DetailScreen({
                   Estimated Annual Value
                 </p>
                 <p className="text-3xl font-semibold text-[#2563eb] tabular-nums mt-1">
-                  {formatINR(scholarship.amount)}
+                  {scholarship.amount > 0 ? formatINR(scholarship.amount) : 'Award varies'}
                 </p>
                 <p className="text-xs text-[#434655] mt-1.5 leading-5">
                   {scholarship.amount_label}
@@ -375,9 +375,9 @@ export function DetailScreen({
                     Deadline
                   </dt>
                   <dd className="font-medium text-[#0f172a] text-right tabular-nums">
-                    {formatDeadlineDisplay(scholarship.deadline)}
+                    {formatDeadlineDisplay(scholarship.deadline, scholarship.deadline_mode)}
                     <span className="block text-xs font-normal text-[#64748b]">
-                      {formatDeadlineRelative(scholarship.deadline)}
+                      {formatDeadlineRelative(scholarship.deadline, scholarship.deadline_mode)}
                     </span>
                   </dd>
                 </div>
@@ -530,9 +530,9 @@ export function DetailScreen({
                       </p>
                       <p className="text-xs text-[#64748b] mt-0.5 tabular-nums">
                         <span className="font-semibold text-[#2563eb]">
-                          {formatINR(rel.amount)}
+                          {rel.amount > 0 ? formatINR(rel.amount) : 'Award varies'}
                         </span>{' '}
-                        · Due {formatDeadlineDisplay(rel.deadline)}
+                        · {formatDeadlineDisplay(rel.deadline, rel.deadline_mode)}
                       </p>
                     </button>
                   ))}

@@ -529,7 +529,7 @@ export default function App() {
     const lines = [
       `${scholarship.title} (${formatINR(scholarship.amount)}/yr)`,
       `Provider: ${scholarship.provider}`,
-      `Deadline: ${formatDeadlineDisplay(scholarship.deadline)} | Official Portal: ${scholarship.apply_link}`,
+      `Deadline: ${formatDeadlineDisplay(scholarship.deadline, scholarship.deadline_mode)} | Official Portal: ${scholarship.apply_link}`,
       '',
       'Required Documents:',
       ...scholarship.required_documents.map((doc) => `- [ ] ${doc}`),

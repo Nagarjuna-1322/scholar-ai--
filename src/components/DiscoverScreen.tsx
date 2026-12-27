@@ -14,6 +14,7 @@ import {
 import { DISCOVER_TILES, DiscoverTile, FAQ_ITEMS } from '../data/scholarships';
 import { Scholarship, ScreenRoute } from '../types/scholarship';
 import { formatINR } from '../utils/matching';
+import { indiaToday } from '../data/catalogLifecycle';
 import { HeroShowcase } from './HeroShowcase';
 import { ScholarshipCard } from './ScholarshipCard';
 
@@ -114,15 +115,15 @@ export function DiscoverScreen({
   const spotlightScholarships = useMemo(() => {
     const base = [...openScholarships];
     if (spotlightTab === 'closing') {
-      return base.sort((a, b) => a.deadline.localeCompare(b.deadline)).slice(0, 6);
+      return base.filter((s) => s.deadline && !s.deadline_mode).sort((a, b) => a.deadline.localeCompare(b.deadline));
     }
     if (spotlightTab === 'government') {
-      return base.filter((s) => s.category === 'Government').slice(0, 6);
+      return base.filter((s) => s.category === 'Government');
     }
     if (spotlightTab === 'csr') {
-      return base.filter((s) => s.category === 'Private').slice(0, 6);
+      return base.filter((s) => s.category === 'Private');
     }
-    return base.sort((a, b) => b.amount - a.amount).slice(0, 6);
+    return base.sort((a, b) => b.amount - a.amount);
   }, [openScholarships, spotlightTab]);
 
   const handleFormSubmit = (e: FormEvent) => {
@@ -221,7 +222,7 @@ export function DiscoverScreen({
                   <p className="text-xl font-semibold text-[#2563eb] tabular-nums">
                     {formatINR(totalAnnualPool)}
                   </p>
-                  <p className="text-xs text-[#64748b] mt-0.5">Combined annual pool</p>
+                  <p className="text-xs text-[#64748b] mt-0.5">Known annual award estimates</p>
                 </div>
                 <div>
                   <p className="text-xl font-semibold text-[#065f46] tabular-nums">₹0</p>
@@ -310,12 +311,15 @@ export function DiscoverScreen({
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9">
             <div className="space-y-2">
-              <p className="eyebrow-label text-[#2563eb]">Active 2026–27 Schemes</p>
+              <p className="eyebrow-label text-[#2563eb]">Active listings · {indiaToday()} IST</p>
               <h2 className="font-editorial text-[28px] sm:text-[32px] font-semibold leading-[38px] sm:leading-[40px] tracking-[-0.01em] text-[#0f172a]">
-                High-value scholarships open right now
+                All active scholarships and portals
               </h2>
             </div>
 
+            <p className="text-sm text-[#434655]">
+              {openScholarships.length} active listings · {openScholarships.filter(s => s.category === 'Government').length} government · {openScholarships.filter(s => s.category === 'Private').length} private
+            </p>
             {/* Interactive Segmented Control */}
             <div
               role="tablist"
@@ -324,7 +328,7 @@ export function DiscoverScreen({
             >
               {(
                 [
-                  { id: 'featured', label: 'Highest Value' },
+                  { id: 'featured', label: 'All active' },
                   { id: 'closing', label: 'Closing Soon' },
                   { id: 'government', label: 'Government' },
                   { id: 'csr', label: 'Corporate CSR' },

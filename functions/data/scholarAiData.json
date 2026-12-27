@@ -38,7 +38,7 @@
     "income_limit": 450000,
     "deadline": "2026-12-31",
     "description": "Central government scheme implemented through the National Scholarship Portal (NSP) supporting meritorious students above the 80th percentile in Class 12 pursuing regular higher education degrees.",
-    "apply_link": "https://scholarships.gov.in/",
+    "apply_link": "https://scholarships.gov.in/Students",
     "official_source_url": "https://scholarships.gov.in/All-Scholarships",
     "tags": [
       "government",
@@ -67,7 +67,7 @@
     ],
     "combinable_rules": "Students receiving this scholarship cannot hold any other Central or State Government scholarship simultaneously, though fee waivers from institutions are permitted.",
     "amount_label": "₹20,000 / year",
-    "link": "https://scholarships.gov.in/",
+    "link": "https://scholarships.gov.in/Students",
     "region": "All India",
     "level": "Undergraduate & Postgraduate",
     "field_of_study": "Bachelors, Masters, Engineering, Medical, Science, Commerce, Arts",
@@ -111,7 +111,7 @@
     "income_limit": 800000,
     "deadline": "2026-12-31",
     "description": "AICTE flagship scheme providing ₹50,000 per annum to female students admitted to 1st year or 2nd year (lateral entry) of AICTE-approved technical degree or diploma institutions (up to two girls per family).",
-    "apply_link": "https://www.aicte-india.org/schemes/students-development-schemes/Pragati",
+    "apply_link": "https://scholarships.gov.in/Students",
     "official_source_url": "https://scholarships.gov.in/All-Scholarships",
     "tags": [
       "government",
@@ -144,7 +144,7 @@
     ],
     "combinable_rules": "Cannot be combined with other NSP central scholarships. Can be used alongside institutional merit tuition waivers.",
     "amount_label": "₹50,000 / year",
-    "link": "https://www.aicte-india.org/schemes/students-development-schemes/Pragati",
+    "link": "https://scholarships.gov.in/Students",
     "region": "All India",
     "level": "Technical Degree / Diploma",
     "field_of_study": "Bachelors, Diploma, Engineering, Technology",
@@ -189,7 +189,7 @@
     "disability_required": true,
     "deadline": "2026-12-31",
     "description": "Government scheme supporting specially-abled students having not less than 40% disability who are admitted to first year or lateral entry second year of technical degree/diploma courses in AICTE-approved institutions.",
-    "apply_link": "https://www.aicte-india.org/schemes/students-development-schemes/Saksham",
+    "apply_link": "https://scholarships.gov.in/Students",
     "official_source_url": "https://scholarships.gov.in/All-Scholarships",
     "tags": [
       "government",
@@ -219,7 +219,7 @@
     ],
     "combinable_rules": "Cannot be combined with other central NSP schemes.",
     "amount_label": "₹50,000 / year",
-    "link": "https://www.aicte-india.org/schemes/students-development-schemes/Saksham",
+    "link": "https://scholarships.gov.in/Students",
     "region": "All India",
     "level": "Technical Degree / Diploma",
     "field_of_study": "Bachelors, Diploma, Engineering, Technology",
@@ -266,10 +266,10 @@
     "gender_requirement": "All",
     "min_marks_percent": 50,
     "income_limit": 200000,
-    "deadline": "2027-01-31",
+    "deadline": "2027-03-31",
     "description": "Official Telangana State ePASS Post-Matric Scholarship providing Reimbursement of Tuition Fee (RTF) and Maintenance Charges (MTF) for eligible SC, ST, BC, EBC, Minority, and Disabled students domiciled in Telangana.",
-    "apply_link": "https://telanganaepass.cgg.gov.in/",
-    "official_source_url": "https://telanganaepass.cgg.gov.in/",
+    "apply_link": "https://telanganaepass.cgg.gov.in/epassonlinelinks.do",
+    "official_source_url": "https://telanganaepass.cgg.gov.in/epassonlinelinks.do",
     "tags": [
       "government",
       "state",
@@ -281,7 +281,7 @@
     "annual_amount_numeric": 45000,
     "source_portal": "Telangana ePASS Official Portal (telanganaepass.cgg.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-11-05",
+    "last_verified_at": "2026-12-27",
     "application_status": "Open",
     "isNew": true,
     "publishedAt": "2026-10-20",
@@ -301,7 +301,7 @@
     ],
     "combinable_rules": "Students claiming Telangana ePASS RTF/MTF cannot simultaneously draw Central Sector NSP maintenance allowances, though private CSR merit grants may be held subject to foundation rules.",
     "amount_label": "100% Tuition Reimbursement + Monthly Maintenance",
-    "link": "https://telanganaepass.cgg.gov.in/",
+    "link": "https://telanganaepass.cgg.gov.in/epassonlinelinks.do",
     "region": "Telangana",
     "level": "Post-Matric (Intermediate, Diploma, UG, PG, Professional)",
     "field_of_study": "Bachelors, Masters, PhD, Diploma, Engineering, Medical, MBA, Pharmacy",
@@ -309,7 +309,8 @@
       "description": "Official Telangana State ePASS Post-Matric Scholarship providing Reimbursement of Tuition Fee (RTF) and Maintenance Charges (MTF) for eligible SC, ST, BC, EBC, Minority, and Disabled students domiciled in Telangana.",
       "minMarks": 50,
       "maxIncome": 200000
-    }
+    },
+    "manual_eligibility_notes": "Verify the department-specific fresh/renewal route and category, domicile, income and biometric requirements in ePASS."
   },
   {
     "id": 5,
@@ -424,7 +425,7 @@
     "income_limit": 450000,
     "deadline": "2026-12-31",
     "description": "Special UGC scheme awarding 10,000 fresh scholarships annually to students holding domicile of North Eastern states enrolled in general, technical, medical, or paramedical degree courses.",
-    "apply_link": "https://scholarships.gov.in/",
+    "apply_link": "https://scholarships.gov.in/Students",
     "official_source_url": "https://scholarships.gov.in/All-Scholarships",
     "tags": [
       "government",
@@ -452,7 +453,7 @@
     ],
     "combinable_rules": "Cannot be combined with any other central or state government scholarship on NSP.",
     "amount_label": "₹8,000 / month (₹96,000 / year)",
-    "link": "https://scholarships.gov.in/",
+    "link": "https://scholarships.gov.in/Students",
     "region": "Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura",
     "level": "First-Year Undergraduate Degree",
     "field_of_study": "Bachelors, Engineering, Medical, Science, Arts, Commerce",
@@ -496,23 +497,23 @@
       "Minority"
     ],
     "gender_requirement": "All",
-    "min_marks_percent": 50,
-    "income_limit": 800000,
-    "deadline": "2027-01-31",
-    "description": "Unified Maharashtra Direct Benefit Transfer (MahaDBT) scholarship covering Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti (EBC/SEBC/EWS) and Social Justice Post-Matric schemes.",
-    "apply_link": "https://mahadbt.maharashtra.gov.in/",
-    "official_source_url": "https://mahadbt.maharashtra.gov.in/",
+    "min_marks_percent": 0,
+    "income_limit": 0,
+    "deadline": "",
+    "description": "Official Maharashtra 2.0 portal for the 2026-27 post-matric scholarship and fee reimbursement schemes. Dates and rules vary by scheme.",
+    "apply_link": "https://mahadbt2.maharashtra.gov.in/",
+    "official_source_url": "https://mahadbt2.maharashtra.gov.in/",
     "tags": [
       "government",
       "state",
       "maharashtra",
       "welfare"
     ],
-    "amount": 55000,
-    "annual_amount_numeric": 55000,
+    "amount": 0,
+    "annual_amount_numeric": 0,
     "source_portal": "MahaDBT Official Portal (mahadbt.maharashtra.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-11-04",
+    "last_verified_at": "2026-12-27",
     "application_status": "Open",
     "required_documents": [
       "Maharashtra Domicile Certificate",
@@ -527,16 +528,18 @@
       "Under 'All Schemes', select your department scheme and submit with CAP letter and income proof."
     ],
     "combinable_rules": "Only one government scholarship scheme may be redeemed per academic year on MahaDBT.",
-    "amount_label": "50% to 100% Tuition & Exam Fee Waiver",
-    "link": "https://mahadbt.maharashtra.gov.in/",
+    "amount_label": "Varies by scheme",
+    "link": "https://mahadbt2.maharashtra.gov.in/",
     "region": "Maharashtra",
     "level": "Post-Matric (Diploma, UG, PG)",
     "field_of_study": "Bachelors, Masters, Diploma, Engineering, Medical, MBA",
     "eligibility": {
-      "description": "Unified Maharashtra Direct Benefit Transfer (MahaDBT) scholarship covering Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti (EBC/SEBC/EWS) and Social Justice Post-Matric schemes.",
-      "minMarks": 50,
-      "maxIncome": 800000
-    }
+      "description": "Official Maharashtra 2.0 portal for the 2026-27 post-matric scholarship and fee reimbursement schemes. Dates and rules vary by scheme.",
+      "minMarks": 0,
+      "maxIncome": 0
+    },
+    "deadline_mode": "varies",
+    "manual_eligibility_notes": "MahaDBT 2.0 hosts individual 2026-27 schemes. Check your specific scheme and institution deadlines, income rules, and benefits after signing in."
   },
   {
     "id": 8,
@@ -573,7 +576,7 @@
     "armed_forces_ward_only": true,
     "deadline": "2026-12-31",
     "description": "Encourages technical and professional education for dependent wards and widows of Central Armed Police Forces (CAPF), Assam Rifles, and State Police personnel.",
-    "apply_link": "https://scholarships.gov.in/",
+    "apply_link": "https://scholarships.gov.in/Students",
     "official_source_url": "https://scholarships.gov.in/All-Scholarships",
     "tags": [
       "government",
@@ -600,7 +603,7 @@
     ],
     "combinable_rules": "Cannot be combined with other NSP central scholarships.",
     "amount_label": "₹36,000 / year (Girls) | ₹30,000 / year (Boys)",
-    "link": "https://scholarships.gov.in/",
+    "link": "https://scholarships.gov.in/Students",
     "region": "All India",
     "level": "Professional Degree (B.Tech, MBBS, MBA, B.Ed)",
     "field_of_study": "Bachelors, Engineering, Medical, Dental, MBA, B.Ed",
@@ -1078,8 +1081,8 @@
     "income_limit": 300000,
     "deadline": "2026-12-31",
     "description": "Provides female first-year Computer Science/IT engineering students ₹50,000/year for 4 years, a laptop in the first year, technical bootcamps, Amazon engineer mentorship, and internship interview opportunities.",
-    "apply_link": "https://www.amazonfutureengineer.in/scholarship",
-    "official_source_url": "https://www.amazonfutureengineer.in/scholarship",
+    "apply_link": "https://ffe.org/amazon-future-engineer/",
+    "official_source_url": "https://ffe.org/amazon-future-engineer/",
     "tags": [
       "private",
       "amazon",
@@ -1090,9 +1093,9 @@
     "amount": 50000,
     "annual_amount_numeric": 50000,
     "source_portal": "Amazon Future Engineer India & FFE Portal",
-    "verification_status": "Verified Source",
-    "last_verified_at": "2026-11-05",
-    "application_status": "Open",
+    "verification_status": "Current window unconfirmed",
+    "last_verified_at": "2026-12-27",
+    "application_status": "Unverified",
     "required_documents": [
       "Class 12 Mark Sheet & State/JEE Engineering Entrance Rank Certificate",
       "First-Year B.Tech/B.E. (CS/IT) Admission Allotment Letter",
@@ -1107,7 +1110,7 @@
     ],
     "combinable_rules": "Managed via Foundation for Excellence (FFE); can complement state tuition waivers to cover hostel, laptop, and academic expenses.",
     "amount_label": "₹50,000 / year + Laptop + Amazon Mentorship",
-    "link": "https://www.amazonfutureengineer.in/scholarship",
+    "link": "https://ffe.org/amazon-future-engineer/",
     "region": "All India",
     "level": "First-Year B.Tech / B.E. in CS, IT, AI, or Allied Branches",
     "field_of_study": "Bachelors, Engineering, Computer Science",
@@ -1115,7 +1118,9 @@
       "description": "Provides female first-year Computer Science/IT engineering students ₹50,000/year for 4 years, a laptop in the first year, technical bootcamps, Amazon engineer mentorship, and internship interview opportunities.",
       "minMarks": 70,
       "maxIncome": 300000
-    }
+    },
+    "isExpired": false,
+    "manual_eligibility_notes": "The operator page shows conflicting cycle dates; current 2026-27 deadline not verified."
   },
   {
     "id": 16,
@@ -1147,8 +1152,8 @@
     "income_limit": 200000,
     "deadline": "2027-01-15",
     "description": "Supports deserving first-year students at government engineering colleges across India (Mechanical, Electrical, Electronics, CS/IT, Instrumentation) with tuition reimbursement, allowances, holistic training, and Siemens internships.",
-    "apply_link": "https://www.siemens.com/in/en/company/sustainability/corporate-citizenship/siemens-scholarship-program.html",
-    "official_source_url": "https://www.siemens.com/in/en/company/sustainability/corporate-citizenship/siemens-scholarship-program.html",
+    "apply_link": "https://www.siemens.com/en-gb/company/sustainability/corporate-citizenship-india/scholarship-program/",
+    "official_source_url": "https://www.siemens.com/en-gb/company/sustainability/corporate-citizenship-india/scholarship-program/",
     "tags": [
       "private",
       "stem",
@@ -1160,8 +1165,8 @@
     "annual_amount_numeric": 85000,
     "source_portal": "Siemens India Official Portal",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-11-02",
-    "application_status": "Open",
+    "last_verified_at": "2026-12-27",
+    "application_status": "Closed",
     "required_documents": [
       "Class 10 & Class 12 Mark Sheets (minimum 60% aggregate & 60% PCM)",
       "Government Engineering College Admission Proof (First Year)",
@@ -1175,7 +1180,7 @@
     ],
     "combinable_rules": "Reimburses balance tuition fees after deducting any state government freeship/concession.",
     "amount_label": "Tuition Reimbursement + Allowances + Siemens Internship",
-    "link": "https://www.siemens.com/in/en/company/sustainability/corporate-citizenship/siemens-scholarship-program.html",
+    "link": "https://www.siemens.com/en-gb/company/sustainability/corporate-citizenship-india/scholarship-program/",
     "region": "All India",
     "level": "First-Year B.Tech / B.E. (Government Engineering Colleges)",
     "field_of_study": "Bachelors, Engineering",
@@ -1183,7 +1188,9 @@
       "description": "Supports deserving first-year students at government engineering colleges across India (Mechanical, Electrical, Electronics, CS/IT, Instrumentation) with tuition reimbursement, allowances, holistic training, and Siemens internships.",
       "minMarks": 60,
       "maxIncome": 200000
-    }
+    },
+    "isExpired": true,
+    "manual_eligibility_notes": "Provider confirms the 2026-27 application window is closed; exact closing date not published in that notice."
   },
   {
     "id": 17,
@@ -1519,12 +1526,12 @@
       "EWS"
     ],
     "gender_requirement": "All",
-    "min_marks_percent": 60,
-    "income_limit": 400000,
-    "deadline": "2027-02-28",
-    "description": "Year-round merit-cum-means scholarship offering monthly stipends from ₹1,000 to ₹3,200/month for students pursuing general graduation, polytechnic diploma, engineering, and medical courses.",
-    "apply_link": "https://www.sitaramjindalfoundation.org/scholarships-for-students-in-bangalore.php",
-    "official_source_url": "https://www.sitaramjindalfoundation.org/",
+    "min_marks_percent": 0,
+    "income_limit": 0,
+    "deadline": "",
+    "description": "Foundation scholarship for eligible school, diploma, UG and PG students. Applications are accepted throughout the academic year; award depends on eligibility.",
+    "apply_link": "https://app.sitaramjindalfoundation.org/",
+    "official_source_url": "https://app.sitaramjindalfoundation.org/Student/FAQ",
     "tags": [
       "private",
       "merit",
@@ -1532,11 +1539,11 @@
       "diploma",
       "engineering"
     ],
-    "amount": 38400,
-    "annual_amount_numeric": 38400,
+    "amount": 0,
+    "annual_amount_numeric": 0,
     "source_portal": "Sitaram Jindal Foundation Official Portal",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-11-01",
+    "last_verified_at": "2026-12-27",
     "application_status": "Open",
     "required_documents": [
       "Previous Examination Mark Sheet (≥ 60% for Boys, ≥ 55% for Girls)",
@@ -1550,16 +1557,18 @@
       "Submit the completed application with attested documents to the Sitaram Jindal Foundation office."
     ],
     "combinable_rules": "Students must declare any other scholarship received on the Principal's endorsement form.",
-    "amount_label": "Up to ₹3,200 / month (₹38,400 / year)",
-    "link": "https://www.sitaramjindalfoundation.org/scholarships-for-students-in-bangalore.php",
+    "amount_label": "Award depends on eligibility",
+    "link": "https://app.sitaramjindalfoundation.org/",
     "region": "All India",
     "level": "Class 11-12, ITI, Diploma, UG, PG, Engineering & Medicine",
     "field_of_study": "Bachelors, Masters, Diploma, Engineering, Medical",
     "eligibility": {
-      "description": "Year-round merit-cum-means scholarship offering monthly stipends from ₹1,000 to ₹3,200/month for students pursuing general graduation, polytechnic diploma, engineering, and medical courses.",
-      "minMarks": 60,
-      "maxIncome": 400000
-    }
+      "description": "Foundation scholarship for eligible school, diploma, UG and PG students. Applications are accepted throughout the academic year; award depends on eligibility.",
+      "minMarks": 0,
+      "maxIncome": 0
+    },
+    "deadline_mode": "rolling",
+    "manual_eligibility_notes": "Official FAQ: no fixed deadline throughout academic year; final-year students excluded; maximum age 30; income cap ₹4 lakh for salaried families or ₹2.5 lakh for others. Check course-specific terms."
   },
   {
     "id": 22,
@@ -1592,23 +1601,23 @@
       "EWS"
     ],
     "gender_requirement": "All",
-    "min_marks_percent": 50,
-    "income_limit": 250000,
-    "deadline": "2027-01-20",
-    "description": "Unified Karnataka State Scholarship Portal (SSP) providing fee reimbursement, Vidyasiri food & accommodation stipends, and maintenance allowances for Karnataka domicile students.",
-    "apply_link": "https://ssp.postmatric.karnataka.gov.in/",
-    "official_source_url": "https://ssp.postmatric.karnataka.gov.in/",
+    "min_marks_percent": 0,
+    "income_limit": 0,
+    "deadline": "",
+    "description": "Official Karnataka Post-Matric SSP. Multiple departments have open applications, each with its own eligibility, deadline and benefit.",
+    "apply_link": "https://ssp.postmatric.karnataka.gov.in/post_sa_2627/login",
+    "official_source_url": "https://ssp.karnataka.gov.in/",
     "tags": [
       "government",
       "state",
       "karnataka",
       "welfare"
     ],
-    "amount": 40000,
-    "annual_amount_numeric": 40000,
+    "amount": 0,
+    "annual_amount_numeric": 0,
     "source_portal": "Karnataka SSP Official Portal (ssp.postmatric.karnataka.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-11-03",
+    "last_verified_at": "2026-12-27",
     "application_status": "Open",
     "required_documents": [
       "Karnataka Caste & Income Certificate (RD Number starting with RD00...)",
@@ -1622,16 +1631,18 @@
       "Complete e-Attestation with your college nodal officer and submit the application."
     ],
     "combinable_rules": "Cannot claim duplicate maintenance allowance from both NSP and SSP concurrently.",
-    "amount_label": "Tuition Fee Reimbursement + Vidyasiri Stipend (₹15,000/yr)",
-    "link": "https://ssp.postmatric.karnataka.gov.in/",
+    "amount_label": "Varies by department",
+    "link": "https://ssp.postmatric.karnataka.gov.in/post_sa_2627/login",
     "region": "Karnataka",
     "level": "Post-Matric (PU, Diploma, UG, PG, Engineering, Medical)",
     "field_of_study": "Bachelors, Masters, Diploma, Engineering, Medical",
     "eligibility": {
-      "description": "Unified Karnataka State Scholarship Portal (SSP) providing fee reimbursement, Vidyasiri food & accommodation stipends, and maintenance allowances for Karnataka domicile students.",
-      "minMarks": 50,
-      "maxIncome": 250000
-    }
+      "description": "Official Karnataka Post-Matric SSP. Multiple departments have open applications, each with its own eligibility, deadline and benefit.",
+      "minMarks": 0,
+      "maxIncome": 0
+    },
+    "deadline_mode": "varies",
+    "manual_eligibility_notes": "Karnataka SSP post-matric deadlines vary: Minority Welfare Dec 30, Tribal/Backward Classes/Technical/Collegiate Dec 31, Social Welfare Jan 31, Medical Mar 31 and AYUSH May 31 (as listed Dec 27). Confirm your exact scheme and eligibility."
   },
   {
     "id": 23,
@@ -1733,7 +1744,7 @@
     "income_limit": 600000,
     "deadline": "2026-12-31",
     "description": "₹30,000 award for daughters of eligible commercial transport vehicle drivers pursuing STEM or core engineering UG, diploma or polytechnic courses. Previous-year academic performance and family income are assessed.",
-    "apply_link": "https://www.buddy4study.com/page/sml-unnati-scholarship-2026-27",
+    "apply_link": "https://www.buddy4study.com/page/sml-mahindra-scholarship-program",
     "official_source_url": "https://www.buddy4study.com/article/sml-mahindra-scholarship",
     "tags": [
       "private",
@@ -1762,7 +1773,7 @@
     ],
     "combinable_rules": "Confirm other-award rules with the programme operator.",
     "amount_label": "₹30,000 scholarship",
-    "link": "https://www.buddy4study.com/page/sml-unnati-scholarship-2026-27",
+    "link": "https://www.buddy4study.com/page/sml-mahindra-scholarship-program",
     "region": "All India",
     "level": "UG, diploma or polytechnic in STEM or core engineering",
     "field_of_study": "Engineering, Bachelors, Diploma, Science",
@@ -1781,6 +1792,163 @@
       "description": "₹30,000 award for daughters of eligible commercial transport vehicle drivers pursuing STEM or core engineering UG, diploma or polytechnic courses. Previous-year academic performance and family income are assessed.",
       "minMarks": 60,
       "maxIncome": 600000
+    }
+  },
+  {
+    "id": 25,
+    "title": "AICTE Swanath Scholarship Scheme (Technical Degree & Diploma) 2026-27",
+    "provider": "All India Council for Technical Education",
+    "category": "Government",
+    "provider_type": "AICTE / Statutory",
+    "eligible_courses": [
+      "Engineering",
+      "Bachelors",
+      "Diploma"
+    ],
+    "education_level": "Regular AICTE-approved degree/diploma",
+    "level": "Regular AICTE-approved degree/diploma",
+    "field_of_study": "Engineering, Bachelors, Diploma",
+    "academic_years": [
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "4th Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "region": "All India",
+    "eligible_categories": [
+      "All"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 0,
+    "income_limit": 800000,
+    "deadline": "2026-12-31",
+    "description": "For eligible students facing specified family hardship, including orphans, wards who lost a parent to COVID-19 or a parent in armed forces action, or qualifying critical illness/accident circumstances. Award is merit-based.",
+    "apply_link": "https://scholarships.gov.in/Students",
+    "link": "https://scholarships.gov.in/Students",
+    "official_source_url": "https://scholarships.gov.in/All-Scholarships",
+    "source_portal": "National Scholarship Portal",
+    "tags": [
+      "government",
+      "verified"
+    ],
+    "amount": 50000,
+    "annual_amount_numeric": 50000,
+    "amount_label": "₹50,000 per year subject to scheme conditions",
+    "required_documents": [
+      "State/UT income certificate",
+      "Institution bonafide certificate",
+      "Relevant qualifying examination marksheets",
+      "Family hardship evidence applicable to the category",
+      "Aadhaar and applicable caste certificate"
+    ],
+    "application_steps": [
+      "Go to the NSP student portal.",
+      "Select AICTE Swanath for degree or diploma.",
+      "Provide documents and submit before the student deadline for institutional verification."
+    ],
+    "combinable_rules": "Other Central, State or AICTE scholarships are not permitted. The official guidelines contain additional conditions.",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-27",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "manual_eligibility_notes": "Verify qualifying hardship category, regular approved institution, merit and restrictions on other awards; no fixed marks cutoff is specified.",
+    "groundingSources": [
+      {
+        "title": "NSP student deadline",
+        "uri": "https://scholarships.gov.in/All-Scholarships"
+      },
+      {
+        "title": "AICTE guideline May 2025",
+        "uri": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf"
+      }
+    ],
+    "eligibility": {
+      "description": "For eligible students facing specified family hardship, including orphans, wards who lost a parent to COVID-19 or a parent in armed forces action, or qualifying critical illness/accident circumstances. Award is merit-based.",
+      "minMarks": 0,
+      "maxIncome": 800000
+    }
+  },
+  {
+    "id": 26,
+    "title": "TATA AIA Paras Scholarship Program 2026-27",
+    "provider": "TATA AIA Life Insurance Company Limited",
+    "category": "Private",
+    "provider_type": "PSU / Corporate CSR",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Commerce",
+      "Science",
+      "Arts",
+      "MBA"
+    ],
+    "education_level": "UG or PG in specified professional fields",
+    "level": "UG or PG in specified professional fields",
+    "field_of_study": "Bachelors, Masters, Commerce, Science, Arts, MBA",
+    "academic_years": [
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "4th Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "region": "All India",
+    "eligible_categories": [
+      "All"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 0,
+    "income_limit": 500000,
+    "deadline": "2027-01-07",
+    "description": "Merit-cum-means support for women, transgender students, persons with disabilities, and SC/ST students in specified commerce, finance, management, statistics and related professional fields.",
+    "apply_link": "https://www.buddy4study.com/page/tata-aia-paras-scholarship-programme",
+    "link": "https://www.buddy4study.com/page/tata-aia-paras-scholarship-programme",
+    "official_source_url": "https://www.buddy4study.com/article/tata-aia-paras-scholarship",
+    "source_portal": "Buddy4Study (programme operator)",
+    "tags": [
+      "private",
+      "verified"
+    ],
+    "amount": 15000,
+    "annual_amount_numeric": 15000,
+    "amount_label": "₹15,000 per year",
+    "required_documents": [
+      "Recent passport-size photo",
+      "Government ID or masked Aadhaar",
+      "Class 10 and 12 marksheets",
+      "Latest parental income proof",
+      "Recent college fee receipt, student ID and fee structure",
+      "Student bank passbook",
+      "Applicable category or disability evidence"
+    ],
+    "application_steps": [
+      "Visit the programme page on Buddy4Study.",
+      "Sign in, select the relevant UG or PG application and enter details.",
+      "Upload documents, preview, and submit before deadline."
+    ],
+    "combinable_rules": "Check the provider’s terms regarding other awards.",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-27",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "manual_eligibility_notes": "Confirm that you belong to an eligible beneficiary group and specified professional field; employees’ children are excluded. Selection is merit-cum-means and no fixed marks cutoff is stated in the operator update.",
+    "groundingSources": [
+      {
+        "title": "Programme operator update dated 26 December",
+        "uri": "https://www.buddy4study.com/article/tata-aia-paras-scholarship"
+      }
+    ],
+    "eligibility": {
+      "description": "Merit-cum-means support for women, transgender students, persons with disabilities, and SC/ST students in specified commerce, finance, management, statistics and related professional fields.",
+      "minMarks": 0,
+      "maxIncome": 500000
     }
   }
 ]

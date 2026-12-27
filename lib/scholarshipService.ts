@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyVerifiedDeadlineCorrection } from '../src/data/verifiedDeadlineCorrections.ts';
-import { indiaToday, isActiveScholarship } from '../src/data/catalogLifecycle.ts';
+import { indiaToday, isActiveScholarship, deadlineOrder } from '../src/data/catalogLifecycle.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -26,6 +26,7 @@ export interface ServerScholarship {
   disability_required?: boolean;
   armed_forces_ward_only?: boolean;
   deadline: string;
+  deadline_mode?: 'rolling' | 'varies';
   description: string;
   apply_link: string;
   link: string;
@@ -84,9 +85,9 @@ export function loadBaselineCatalog(): ServerScholarship[] {
 export function partitionExpired(items: ServerScholarship[], todayIso: string) {
   const corrected = items.map(applyVerifiedDeadlineCorrection);
   const active = corrected.filter((item) => isActiveScholarship(item, todayIso))
-    .sort((a, b) => a.deadline.localeCompare(b.deadline));
+    .sort(deadlineOrder);
   const expired = corrected.filter((item) => item.application_status === 'Closed' ||
-    item.isExpired || item.deadline < todayIso).map((item) => ({
+    item.isExpired || (!item.deadline_mode && item.deadline < todayIso)).map((item) => ({
       id: item.id, title: item.title, provider: item.provider, deadline: item.deadline,
       category: item.category, reason: 'Closed or past the verified deadline.',
     }));
