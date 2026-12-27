@@ -32,6 +32,7 @@ import {
   StudentProfile,
 } from './types/scholarship';
 import { formatDeadlineDisplay, formatINR } from './utils/matching';
+import { applyVerifiedDeadlineCorrection } from '../functions/src/verifiedDeadlineCorrections';
 
 const STORAGE_KEYS = {
   saved: 'scholar_ai_saved_v2',
@@ -356,7 +357,7 @@ export default function App() {
         const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
           now.getDate()
         ).padStart(2, '0')}`;
-        const openOnly = fetchedScholarships.filter(
+        const openOnly = fetchedScholarships.map(applyVerifiedDeadlineCorrection).filter(
           (s) => s.deadline >= todayIso && s.application_status !== 'Closed' && !s.isExpired
         );
         if (openOnly.length === 0) return;

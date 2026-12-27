@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI } from '@google/genai';
+import { applyVerifiedDeadlineCorrection } from '../functions/src/verifiedDeadlineCorrections.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -131,7 +132,8 @@ export function partitionExpired(
   const active: ServerScholarship[] = [];
   const expired: ExpiredArchiveItem[] = [];
 
-  for (const item of items) {
+  for (const rawItem of items) {
+    const item = applyVerifiedDeadlineCorrection(rawItem);
     const isPast = !item.deadline || item.deadline < todayIso || item.application_status === 'Closed';
     if (isPast) {
       expired.push({
@@ -456,7 +458,7 @@ export async function performLiveScholarshipSync(forceRefresh: boolean): Promise
       },
     });
 
-    const existingTitles = currentMerged.active.map((s) => s.title).join('; ');
+    const existingTitles = [...baseline, ...persisted.addedScholarships].map((s) => s.title).join('; ');
     const prompt = `Today's date is ${todayIso}. Search the web for currently OPEN, real-world Indian scholarships (National Scholarship Portal NSP, AICTE, State portals, or Corporate CSR foundations like Tata, HDFC, SBI, Kotak, L'Oreal, Reliance, Infosys, Aditya Birla, Mahindra, Google, Microsoft, Colgate Keep India Smiling, Vidyasaarathi, Buddy4Study) whose official application deadline is STRICTLY ON OR AFTER ${todayIso} (late 2026 or 2027 cycle).
 
 Do NOT duplicate any of these existing scholarships: ${existingTitles}.
@@ -524,7 +526,7 @@ Return ONLY a valid JSON array (no markdown fences, no commentary) of 5 real-wor
         todayIso,
         groundingSources
       );
-      if (!sanitized) continue;
+      if (!sanitized || applyVerifiedDeadlineCorrection(sanitized).isExpired) continue;
 
       const key = normalizeTitleKey(sanitized.title);
       if (existingTitleKeys.has(key)) continue;

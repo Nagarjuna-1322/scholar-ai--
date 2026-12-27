@@ -5,6 +5,7 @@ import { getApps, initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { onRequest } from 'firebase-functions/v2/https';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
+import { applyVerifiedDeadlineCorrection } from './verifiedDeadlineCorrections';
 
 if (getApps().length === 0) {
   initializeApp();
@@ -96,7 +97,7 @@ async function ensureSeededAndLoadAll(): Promise<FirestoreScholarship[]> {
   if (!snap.empty) {
     const items: FirestoreScholarship[] = [];
     snap.forEach((doc) => items.push(doc.data() as FirestoreScholarship));
-    return items;
+    return items.map(applyVerifiedDeadlineCorrection);
   }
 
   const baseline = loadBaselineCatalog();
@@ -353,7 +354,6 @@ async function syncScholarshipsWithFirestore(forceRefresh: boolean): Promise<{
 
   const ai = new GoogleGenAI({ apiKey });
   const existingTitles = allScholarships
-    .filter((s) => s.deadline >= todayIso)
     .map((s) => s.title)
     .join('; ');
 
@@ -418,7 +418,7 @@ Return ONLY a valid JSON array (no markdown fences, no commentary) of 5 real-wor
       todayIso,
       groundingSources
     );
-    if (!sanitized) continue;
+    if (!sanitized || applyVerifiedDeadlineCorrection(sanitized).isExpired) continue;
 
     const key = normalizeTitleKey(sanitized.title);
     if (existingKeys.has(key)) continue;
