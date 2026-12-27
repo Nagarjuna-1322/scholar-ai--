@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
-import catalog from '../src/data/scholarAiData.json';
+import { readFileSync } from 'node:fs';
+import type { Scholarship } from '../src/types/scholarship';
+
+const catalog = JSON.parse(readFileSync(new URL('../src/data/scholarAiData.json', import.meta.url), 'utf8')) as Scholarship[];
 
 test('Discover and Browse never show the two closed calls as open after an API refresh', async ({ page }) => {
   const committed = catalog.find((s) => s.id === 14)!;
