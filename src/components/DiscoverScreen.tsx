@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { DISCOVER_TILES, DiscoverTile, FAQ_ITEMS } from '../data/scholarships';
 import { Scholarship, ScreenRoute } from '../types/scholarship';
-import { formatINR } from '../utils/matching';
+import { formatINR, getDaysUntilDeadline } from '../utils/matching';
 import { indiaToday } from '../data/catalogLifecycle';
 import { HeroShowcase } from './HeroShowcase';
 import { ScholarshipCard } from './ScholarshipCard';
@@ -115,7 +115,7 @@ export function DiscoverScreen({
   const spotlightScholarships = useMemo(() => {
     const base = [...openScholarships];
     if (spotlightTab === 'closing') {
-      return base.filter((s) => s.deadline && !s.deadline_mode).sort((a, b) => a.deadline.localeCompare(b.deadline));
+      return base.filter((s) => !s.deadline_mode && getDaysUntilDeadline(s.deadline) >= 0 && getDaysUntilDeadline(s.deadline) <= 30).sort((a, b) => a.deadline.localeCompare(b.deadline));
     }
     if (spotlightTab === 'government') {
       return base.filter((s) => s.category === 'Government');
@@ -226,7 +226,7 @@ export function DiscoverScreen({
                 </div>
                 <div>
                   <p className="text-xl font-semibold text-[#065f46] tabular-nums">₹0</p>
-                  <p className="text-xs text-[#64748b] mt-0.5">Zero-fee guarantee</p>
+                  <p className="text-xs text-[#64748b] mt-0.5">ScholarAI fee</p>
                 </div>
               </div>
             </div>
@@ -463,7 +463,7 @@ export function DiscoverScreen({
               </h2>
               <p className="text-sm leading-6 text-[#434655]">
                 Key rules on NSP and State portal verification, combinability of CSR awards,
-                Aadhaar DBT seeding, and our Zero-Fee Guarantee.
+                Aadhaar DBT seeding, and avoiding application scams.
               </p>
             </div>
 

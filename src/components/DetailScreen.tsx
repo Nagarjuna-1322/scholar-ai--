@@ -89,6 +89,7 @@ export function DetailScreen({
             Back to Scholarship Directory
           </button>
 
+          {!evaluation.isWindowOpen && <p role="status" className="text-sm text-amber-800 bg-amber-50 rounded-lg p-3 mb-3">This listing is archived or its current application window is not confirmed.</p>}
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d1fae5] text-[#065f46] text-xs font-medium">
               <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
@@ -409,7 +410,7 @@ export function DetailScreen({
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded-lg transition-colors"
                 >
-                  <span>Apply on Official Portal</span>
+                  <span>{evaluation.isWindowOpen ? 'Apply on Official Portal' : 'Check Official Programme'}</span>
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
                 </a>
 
@@ -438,6 +439,7 @@ export function DetailScreen({
 
                   <button
                     type="button"
+                    disabled={!evaluation.isWindowOpen}
                     onClick={() => onToggleCompare(scholarship.id)}
                     className={`inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
                       isCompared
@@ -462,8 +464,7 @@ export function DetailScreen({
 
               {/* Zero-Fee Notice */}
               <p className="text-[11px] leading-4 text-[#065f46] bg-[#ecfdf5] border border-[#a7f3d0] rounded-lg p-3">
-                Zero-Fee Guarantee: Official portals never charge registration fees or ask for
-                banking OTPs.
+                ScholarAI is free. Use the issuing portal and check any permitted service charges. Never share banking OTPs or pay unofficial agents.
               </p>
 
               {/* Status & Notes when saved */}

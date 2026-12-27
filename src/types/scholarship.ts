@@ -17,7 +17,7 @@ export type ProviderType =
   | 'PSU / Corporate CSR'
   | 'Private Foundation';
 
-export type SocialCategory = 'General' | 'OBC' | 'SC' | 'ST' | 'EWS' | 'Minority';
+export type SocialCategory = 'Unspecified' | 'General' | 'OBC' | 'SC' | 'ST' | 'EWS' | 'Minority';
 
 export type GenderOption = 'All' | 'Female' | 'Male' | 'Prefer not to say';
 

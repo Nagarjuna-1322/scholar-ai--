@@ -29,6 +29,7 @@ interface EligibilityScreenProps {
 }
 
 const SOCIAL_CATEGORIES: SocialCategory[] = [
+  'Unspecified',
   'General',
   'OBC',
   'SC',
@@ -109,7 +110,7 @@ export function EligibilityScreen({
               </h1>
               <p className="text-sm sm:text-base text-[#434655] mt-2 max-w-2xl">
                 Enter your course, previous marks (%), annual family income, domicile state, and
-                category to see transparent rule-by-rule eligibility across all 22 schemes.
+                category to see transparent rule-by-rule eligibility across all {scholarships.length} current listings.
               </p>
             </div>
 
@@ -122,7 +123,7 @@ export function EligibilityScreen({
               </div>
               <div className="h-9 w-px bg-[#e2e8f0]" aria-hidden="true" />
               <div>
-                <p className="text-xs font-medium text-[#64748b]">Eligible Pool</p>
+                <p className="text-xs font-medium text-[#64748b]">Estimated eligible awards</p>
                 <p className="text-2xl font-semibold text-[#2563eb] tabular-nums">
                   {formatINR(matchedFundingTotal)}
                 </p>
@@ -164,6 +165,7 @@ export function EligibilityScreen({
                   onChange={(e) => onUpdateProfile({ ...profile, course: e.target.value })}
                   className="w-full text-sm text-[#0f172a] bg-[#f8fafc] border border-[#e2e8f0] rounded-lg px-3 py-2 focus:outline-none focus:border-[#2563eb] cursor-pointer"
                 >
+                  <option value="">Select course</option>
                   {COURSE_OPTIONS.map((c) => (
                     <option key={c} value={c}>
                       {c}
@@ -187,6 +189,7 @@ export function EligibilityScreen({
                   }
                   className="w-full text-sm text-[#0f172a] bg-[#f8fafc] border border-[#e2e8f0] rounded-lg px-3 py-2 focus:outline-none focus:border-[#2563eb] cursor-pointer"
                 >
+                  <option value="">Select year</option>
                   {ACADEMIC_YEARS.map((y) => (
                     <option key={y} value={y}>
                       {y}
@@ -212,7 +215,7 @@ export function EligibilityScreen({
               <input
                 id="marks-slider"
                 type="range"
-                min="40"
+                min="0"
                 max="100"
                 step="1"
                 value={profile.marks_percent}

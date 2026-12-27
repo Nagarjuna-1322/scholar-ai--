@@ -1,8 +1,9 @@
 import { FormEvent, useState } from 'react';
-import { Check, LogOut, ShieldCheck, User, X } from 'lucide-react';
+import { LogOut, ShieldCheck, User, X } from 'lucide-react';
 import {
   createUserWithEmailAndPassword,
   sendPasswordResetEmail,
+  sendEmailVerification,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
@@ -12,6 +13,7 @@ import { auth, googleProvider, isFirebaseConfigured } from '../lib/firebase';
 
 export interface AuthUser {
   uid?: string;
+  emailVerified?: boolean;
   name: string;
   email: string;
   photoURL?: string | null;
@@ -47,8 +49,9 @@ function getAuthErrorMessage(err: unknown): string {
 interface AuthModalProps {
   isOpen: boolean;
   user: AuthUser | null;
-  onClose: () => void;
-  onSignIn: (user: AuthUser, syncLocalData: boolean) => void;
+  onClose: (signedIn?: boolean) => void;
+  syncStatus: 'local-only' | 'pending' | 'synced';
+  onSignIn: (user: AuthUser) => void;
   onSignOut: () => void;
 }
 
@@ -58,12 +61,13 @@ export function AuthModal({
   onClose,
   onSignIn,
   onSignOut,
+  syncStatus,
 }: AuthModalProps) {
   const [mode, setMode] = useState<'login' | 'register' | 'reset'>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [syncLocal, setSyncLocal] = useState(true);
+  const [verificationSent, setVerificationSent] = useState(false);
   const [resetSent, setResetSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -105,8 +109,7 @@ export function AuthModal({
             email: credential.user.email ?? email.trim(),
             photoURL: credential.user.photoURL,
             signedInAt: new Date().toISOString(),
-          },
-          syncLocal
+          }
         );
       } else {
         const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
@@ -121,13 +124,12 @@ export function AuthModal({
             email: credential.user.email ?? email.trim(),
             photoURL: credential.user.photoURL,
             signedInAt: new Date().toISOString(),
-          },
-          syncLocal
+          }
         );
       }
 
       setPassword('');
-      onClose();
+      onClose(true);
     } catch (err) {
       setErrorMessage(getAuthErrorMessage(err));
     } finally {
@@ -155,10 +157,9 @@ export function AuthModal({
           email: fbUser.email ?? '',
           photoURL: fbUser.photoURL,
           signedInAt: new Date().toISOString(),
-        },
-        syncLocal
+        }
       );
-      onClose();
+      onClose(true);
     } catch (err) {
       setErrorMessage(getAuthErrorMessage(err));
     } finally {
@@ -167,15 +168,25 @@ export function AuthModal({
   };
 
   const handleSignOutClick = async () => {
-    if (auth) {
-      try {
-        await signOut(auth);
-      } catch {
-        // Proceed with local sign-out state cleanup
-      }
+    setErrorMessage(null);
+    try {
+      if (auth) await signOut(auth);
+      onSignOut();
+      setVerificationSent(false);
+      onClose();
+    } catch (err) {
+      setErrorMessage(getAuthErrorMessage(err));
     }
-    onSignOut();
-    onClose();
+  };
+  const handleVerifyEmail = async () => {
+    setErrorMessage(null);
+    if (!auth?.currentUser) return;
+    try {
+      await sendEmailVerification(auth.currentUser);
+      setVerificationSent(true);
+    } catch (err) {
+      setErrorMessage(getAuthErrorMessage(err));
+    }
   };
 
   return (
@@ -187,7 +198,7 @@ export function AuthModal({
     >
       <div
         className="fixed inset-0 bg-[#0f172a]/45 backdrop-blur-[1px]"
-        onClick={onClose}
+        onClick={() => onClose()}
       />
 
       <div className="relative w-full max-w-md bg-white border border-[#e2e8f0] rounded-2xl p-6 sm:p-7 shadow-xl space-y-5">
@@ -209,7 +220,7 @@ export function AuthModal({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => onClose()}
             aria-label="Close sign in dialog"
             className="p-1.5 text-[#64748b] hover:text-[#0f172a] rounded-lg cursor-pointer"
           >
@@ -240,13 +251,23 @@ export function AuthModal({
 
             <div className="flex items-center gap-2 text-xs text-[#065f46] bg-[#ecfdf5] border border-[#a7f3d0] rounded-lg px-3.5 py-2.5">
               <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Your saved schemes, eligibility profile, and fee plan are synced.</span>
+              <span>{syncStatus === 'synced' ? 'Your workspace changes are synced.' :
+                syncStatus === 'pending' ? 'Saving workspace changes…' : 'Your workspace is currently saved only on this device.'}</span>
             </div>
 
+            {!user.emailVerified && (
+              <div className="text-xs bg-amber-50 border border-amber-200 p-3 rounded-lg space-y-2">
+                <p>Verify your email to enable cloud saving. After verification, sign out and sign back in.</p>
+                <button type="button" onClick={handleVerifyEmail} disabled={verificationSent} className="underline text-blue-700">
+                  {verificationSent ? 'Verification email sent' : 'Send verification email'}
+                </button>
+              </div>
+            )}
+            {errorMessage && <p role="alert" className="text-xs text-red-700">{errorMessage}</p>}
             <div className="flex items-center justify-end gap-3 pt-1">
               <button
                 type="button"
-                onClick={onClose}
+                onClick={() => onClose()}
                 className="px-4 py-2 text-sm font-medium text-[#0f172a] bg-white border border-[#e2e8f0] hover:bg-[#f8fafc] rounded-lg cursor-pointer"
               >
                 Close
@@ -416,29 +437,7 @@ export function AuthModal({
                   </div>
                 )}
 
-                {mode !== 'reset' && (
-                  <label className="flex items-start gap-2.5 text-xs text-[#434655] cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={syncLocal}
-                      onChange={(e) => setSyncLocal(e.target.checked)}
-                      className="sr-only"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className={`mt-0.5 w-4 h-4 rounded-[4px] border flex items-center justify-center shrink-0 ${
-                        syncLocal
-                          ? 'border-[#2563eb] bg-[#2563eb] text-white'
-                          : 'border-[#cbd5e1] bg-white'
-                      }`}
-                    >
-                      {syncLocal && <Check className="w-3 h-3 stroke-[3]" />}
-                    </span>
-                    <span>
-                      Keep my existing local student profile and saved scholarships synced
-                    </span>
-                  </label>
-                )}
+                {mode !== 'reset' && <p className="text-xs text-[#64748b]">Your own saved workspace will load after sign-in. Guest data is never uploaded automatically.</p>}
 
                 <button
                   type="submit"

@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, getDocs, query, setDoc, where } from 'firebase/firestore';
+import { collection, doc, getDocFromServer, getDocs, query, setDoc, where } from 'firebase/firestore';
 import { auth, db } from './firebase';
 import {
   ApplicationStatus,
@@ -90,22 +90,23 @@ function clampNonNegativeNumber(value: unknown, fallback = 0): number {
 }
 
 export function sanitizeUserCloudState(state: UserCloudState): UserCloudState {
-  const marksRaw = Number(state.profile.marks_percent);
+  const sourceProfile = state.profile ?? {} as StudentProfile;
+  const marksRaw = Number(sourceProfile.marks_percent);
   const marks = Number.isFinite(marksRaw) ? Math.min(100, Math.max(0, marksRaw)) : 0;
 
   const profile: StudentProfile = {
-    name: clampString(state.profile.name, 120, 'Student Applicant'),
-    course: clampString(state.profile.course, 100),
-    academic_year: clampString(state.profile.academic_year, 60),
+    name: clampString(sourceProfile.name, 120, 'Student Applicant'),
+    course: clampString(sourceProfile.course, 100),
+    academic_year: clampString(sourceProfile.academic_year, 60),
     marks_percent: marks,
-    income: clampNonNegativeNumber(state.profile.income, 0),
-    state: clampString(state.profile.state, 100),
-    category: clampString(state.profile.category, 40, 'General') as StudentProfile['category'],
-    gender: clampString(state.profile.gender, 40, 'All') as StudentProfile['gender'],
-    is_specially_abled: Boolean(state.profile.is_specially_abled),
-    is_armed_forces_ward: Boolean(state.profile.is_armed_forces_ward),
-    completed_documents: Array.isArray(state.profile.completed_documents)
-      ? state.profile.completed_documents
+    income: clampNonNegativeNumber(sourceProfile.income, 0),
+    state: clampString(sourceProfile.state, 100, 'All India'),
+    category: clampString(sourceProfile.category, 40, 'Unspecified') as StudentProfile['category'],
+    gender: clampString(sourceProfile.gender, 40, 'Prefer not to say') as StudentProfile['gender'],
+    is_specially_abled: Boolean(sourceProfile.is_specially_abled),
+    is_armed_forces_ward: Boolean(sourceProfile.is_armed_forces_ward),
+    completed_documents: Array.isArray(sourceProfile.completed_documents)
+      ? sourceProfile.completed_documents
           .filter((d): d is string => typeof d === 'string')
           .map((d) => d.slice(0, 150))
           .slice(0, 50)
@@ -131,7 +132,7 @@ export function sanitizeUserCloudState(state: UserCloudState): UserCloudState {
     : [];
 
   const compareIds: number[] = Array.isArray(state.compareIds)
-    ? state.compareIds.filter((id): id is number => typeof id === 'number' && Number.isFinite(id)).slice(0, 20)
+    ? [...new Set(state.compareIds.filter((id): id is number => typeof id === 'number' && Number.isSafeInteger(id) && id > 0))].slice(0, 3)
     : [];
 
   const feePlan: FeePlanState = {
@@ -156,15 +157,15 @@ export function sanitizeUserCloudState(state: UserCloudState): UserCloudState {
 }
 
 export async function fetchUserCloudState(uid: string): Promise<UserCloudState | null> {
-  if (!db) return null;
+  if (!db || auth?.currentUser?.uid !== uid) throw new Error('Workspace identity unavailable');
   const path = `${USERS_COLLECTION}/${uid}`;
   try {
     const userRef = doc(db, USERS_COLLECTION, uid);
-    const snap = await getDoc(userRef);
+    const snap = await getDocFromServer(userRef);
     if (!snap.exists()) return null;
 
     const data = snap.data() as Partial<UserCloudState>;
-    if (!data.profile) return null;
+    if (!data.profile) throw new Error('Existing cloud workspace requires review');
 
     return {
       profile: data.profile,
@@ -185,7 +186,7 @@ export async function fetchUserCloudState(uid: string): Promise<UserCloudState |
 }
 
 export async function saveUserCloudState(uid: string, state: UserCloudState): Promise<void> {
-  if (!db) return;
+  if (!db || auth?.currentUser?.uid !== uid || !auth.currentUser.emailVerified) throw new Error('Verified workspace identity required');
   const path = `${USERS_COLLECTION}/${uid}`;
   try {
     const userRef = doc(db, USERS_COLLECTION, uid);

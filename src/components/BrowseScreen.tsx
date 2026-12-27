@@ -18,6 +18,7 @@ import {
 } from '../types/scholarship';
 import { evaluateScholarshipEligibility, getDaysUntilDeadline } from '../utils/matching';
 import { ScholarshipCard } from './ScholarshipCard';
+import { matchesScholarshipQuery } from '../utils/catalogSearch';
 
 interface BrowseScreenProps {
   scholarships: Scholarship[];
@@ -124,10 +125,7 @@ export function BrowseScreen({
 
         if (!filters.includeClosed && isClosed) return false;
 
-        if (q) {
-          const haystack = `${scholarship.title} ${scholarship.provider} ${scholarship.provider_type} ${scholarship.category} ${scholarship.description} ${scholarship.eligible_courses.join(' ')} ${scholarship.eligible_states.join(' ')} ${scholarship.tags.join(' ')}`.toLowerCase();
-          if (!haystack.includes(q)) return false;
-        }
+        if (q && !matchesScholarshipQuery(scholarship, q)) return false;
 
         if (filters.category !== 'All' && scholarship.category !== filters.category) {
           return false;

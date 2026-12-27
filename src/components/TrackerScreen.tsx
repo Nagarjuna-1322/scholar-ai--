@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { isActiveScholarship } from '../data/catalogLifecycle';
 import {
   ArrowRight,
   Bookmark,
@@ -78,7 +79,7 @@ export function TrackerScreen({
     const confirmedAwarded = joinedItems
       .filter((i) => i.app.status === 'Awarded')
       .reduce((sum, i) => sum + i.scholarship.amount, 0);
-    const totalPotential = joinedItems.reduce((sum, i) => sum + i.scholarship.amount, 0);
+    const totalPotential = joinedItems.filter(i => isActiveScholarship(i.scholarship) || i.app.status === 'Awarded').reduce((sum, i) => sum + i.scholarship.amount, 0);
     const totalDocs = joinedItems.reduce(
       (sum, i) => sum + i.scholarship.required_documents.length,
       0
@@ -90,8 +91,9 @@ export function TrackerScreen({
           .length,
       0
     );
-    const nextDeadline = joinedItems[0]
-      ? formatDeadlineDisplay(joinedItems[0].scholarship.deadline, joinedItems[0].scholarship.deadline_mode)
+    const next = joinedItems.find(i => isActiveScholarship(i.scholarship) && i.scholarship.deadline);
+    const nextDeadline = next
+      ? formatDeadlineDisplay(next.scholarship.deadline, next.scholarship.deadline_mode)
       : '—';
 
     return { confirmedAwarded, totalPotential, totalDocs, readyDocs, nextDeadline };
@@ -106,7 +108,7 @@ export function TrackerScreen({
 
   const plannerCandidates = useMemo(() => {
     return scholarships
-      .filter((s) => !s.isExpired && s.application_status !== 'Closed')
+      .filter((s) => isActiveScholarship(s))
       .map((scholarship) => ({
         scholarship,
         evaluation: evaluateScholarshipEligibility(profile, scholarship),
@@ -123,7 +125,7 @@ export function TrackerScreen({
     () =>
       scholarships.filter(
         (s) =>
-          feePlan.selectedPlanIds.includes(s.id) || statusById.get(s.id) === 'Awarded'
+          (feePlan.selectedPlanIds.includes(s.id) && isActiveScholarship(s)) || statusById.get(s.id) === 'Awarded'
       ),
     [scholarships, feePlan.selectedPlanIds, statusById]
   );
@@ -376,12 +378,13 @@ export function TrackerScreen({
                             <span className="text-xs text-[#64748b]">
                               {scholarship.provider_type}
                             </span>
+                            {!isActiveScholarship(scholarship) && <span className="text-xs font-medium text-amber-800">Archived / not confirmed open</span>}
                             <span className="text-xs text-[#cbd5e1]" aria-hidden="true">
                               ·
                             </span>
                             <span className="inline-flex items-center gap-1 text-xs font-medium text-[#434655] tabular-nums">
                               <Calendar className="w-3.5 h-3.5 text-[#64748b]" aria-hidden="true" />
-                              Due {formatDeadlineDisplay(scholarship.deadline, scholarship.deadline_mode)} (
+                              {isActiveScholarship(scholarship) ? 'Deadline: ' : 'Former/unchecked date: '}{formatDeadlineDisplay(scholarship.deadline, scholarship.deadline_mode)} (
                               {formatDeadlineRelative(scholarship.deadline, scholarship.deadline_mode)})
                             </span>
                           </div>
@@ -401,7 +404,7 @@ export function TrackerScreen({
 
                           <div className="flex flex-wrap items-center gap-4 pt-1">
                             <span className="text-xl font-semibold text-[#2563eb] tabular-nums">
-                              {formatINR(scholarship.amount)}
+                              {scholarship.amount > 0 ? formatINR(scholarship.amount) : 'Varies'}
                             </span>
                             <div className="flex-1 min-w-[180px] max-w-xs space-y-1">
                               <div className="flex items-center justify-between text-xs text-[#64748b] tabular-nums">
@@ -454,7 +457,7 @@ export function TrackerScreen({
                               href={scholarship.apply_link || scholarship.link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`Apply on official portal for ${scholarship.title}`}
+                              aria-label={`${isActiveScholarship(scholarship) ? 'Apply on official portal' : 'Check official programme'} for ${scholarship.title}`}
                               className="p-2 text-[#2563eb] hover:bg-[#eef2ff] border border-[#e2e8f0] rounded-lg transition-colors"
                             >
                               <ExternalLink className="w-4 h-4" />

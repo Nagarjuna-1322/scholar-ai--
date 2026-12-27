@@ -24,10 +24,10 @@ export function Footer({ activeCount, onNavigate, onSelectTile }: FooterProps) {
             <p className="text-sm leading-6 text-slate-300 max-w-sm">
               Helping Indian students discover, compare, and track verified Central Government
               (NSP), AICTE, State Portal, and Corporate CSR scholarships with transparent
-              eligibility matching and zero application fees.
+              eligibility matching and free access to ScholarAI.
             </p>
             <p className="text-xs text-[#6ee7b7] font-medium">
-              Zero-Fee Guarantee · Verified NSP, AICTE &amp; State Portals Never Charge Fees
+              ScholarAI is free to use · Check official charges, avoid unofficial payments
             </p>
           </div>
 

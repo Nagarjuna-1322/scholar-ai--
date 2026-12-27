@@ -124,7 +124,7 @@ export function ScholarshipCard({
         <div className="mb-3">
           <p className="text-[24px] font-semibold leading-7 tracking-[-0.015em] text-[#2563eb] tabular-nums">
             {scholarship.amount > 0 ? formatINR(scholarship.amount) : 'Award varies'}
-            <span className="text-xs font-normal text-[#64748b] ml-1.5">/ year est.</span>
+            {scholarship.amount > 0 && <span className="text-xs font-normal text-[#64748b] ml-1.5">/ year est.</span>}
           </p>
           <p className="text-xs text-[#434655] mt-1 truncate">{scholarship.amount_label}</p>
         </div>

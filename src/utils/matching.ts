@@ -1,10 +1,10 @@
-import {
+import type {
   EligibilityEvaluation,
   EligibilityStatus,
   Scholarship,
   StudentProfile,
 } from '../types/scholarship';
-import { indiaToday, isActiveScholarship, validIsoDate, type DeadlineMode } from '../data/catalogLifecycle';
+import { indiaToday, isActiveScholarship, validIsoDate, type DeadlineMode } from '../data/catalogLifecycle.ts';
 
 export function getDaysUntilDeadline(isoDate: string): number {
   if (!validIsoDate(isoDate)) return Infinity;
@@ -65,7 +65,7 @@ export function evaluateScholarshipEligibility(
 
   if (!isWindowOpen) {
     unmetCriteria.push(
-      `Application window closed on ${formatDeadlineDisplay(scholarship.deadline, scholarship.deadline_mode)}.`
+      'Application window is closed or not currently verified.'
     );
   }
 
@@ -175,7 +175,9 @@ export function evaluateScholarshipEligibility(
     const catMatch = scholarship.eligible_categories.some(
       (c) => c.toLowerCase() === profile.category.toLowerCase()
     );
-    if (catMatch) {
+    if (profile.category === 'Unspecified') {
+      missingInformation.push('Select your social category to confirm eligibility.');
+    } else if (catMatch) {
       matchedCriteria.push(`Category match: Open to ${profile.category} applicants.`);
     } else {
       unmetCriteria.push(
@@ -206,14 +208,15 @@ export function evaluateScholarshipEligibility(
   }
 
   // 8. Academic Year Check
-  if (scholarship.academic_years && scholarship.academic_years.length > 0 && profile.academic_year) {
-    const yearMatch = scholarship.academic_years.some((y) =>
+  if (scholarship.academic_years && scholarship.academic_years.length > 0) {
+    if (!profile.academic_year) missingInformation.push('Select your academic year to verify eligibility.');
+    const yearMatch = !!profile.academic_year && scholarship.academic_years.some((y) =>
       profile.academic_year.toLowerCase().includes(y.toLowerCase()) ||
       y.toLowerCase().includes(profile.academic_year.toLowerCase())
     );
     if (yearMatch) {
       matchedCriteria.push(`Academic year match: Open to ${profile.academic_year} students.`);
-    } else {
+    } else if (profile.academic_year) {
       missingInformation.push(
         `Primarily targets ${scholarship.academic_years.join(', ')} (profile lists ${profile.academic_year}).`
       );

@@ -10,7 +10,7 @@ import { indiaToday, isActiveScholarship, deadlineOrder } from './catalogLifecyc
 
 const todayIso = indiaToday();
 
-const NORMALIZED_CATALOG: Scholarship[] = (rawData as Scholarship[]).map((item) => {
+export const ALL_SCHOLARSHIPS: Scholarship[] = (rawData as Scholarship[]).map((item) => {
   const isPastDeadline = !item.deadline_mode && item.deadline < todayIso;
   const closed = isPastDeadline || item.application_status === 'Closed';
   return {
@@ -25,7 +25,7 @@ const NORMALIZED_CATALOG: Scholarship[] = (rawData as Scholarship[]).map((item) 
   };
 });
 
-export const INITIAL_EXPIRED_SCHOLARSHIPS: ExpiredScholarshipRecord[] = NORMALIZED_CATALOG.filter(
+export const INITIAL_EXPIRED_SCHOLARSHIPS: ExpiredScholarshipRecord[] = ALL_SCHOLARSHIPS.filter(
   (item) => item.isExpired
 ).map((item) => ({
   id: item.id,
@@ -36,7 +36,7 @@ export const INITIAL_EXPIRED_SCHOLARSHIPS: ExpiredScholarshipRecord[] = NORMALIZ
   reason: `Removed automatically: deadline (${item.deadline}) passed prior to ${todayIso}.`,
 }));
 
-export const SCHOLARSHIPS: Scholarship[] = NORMALIZED_CATALOG.filter(
+export const SCHOLARSHIPS: Scholarship[] = ALL_SCHOLARSHIPS.filter(
   (item) => isActiveScholarship(item, todayIso)
 ).sort(deadlineOrder);
 
@@ -195,7 +195,7 @@ export const OFFICIAL_PORTALS: OfficialPortal[] = [
   {
     name: 'Telangana ePASS Portal',
     org: 'Government of Telangana',
-    url: 'https://telanganaepass.cgg.gov.in/',
+    url: 'https://telanganaepass.cgg.gov.in/epassonlinelinks.do',
     description:
       'Post-Matric Reimbursement of Tuition Fee (RTF) and Maintenance Fee (MTF) for SC, ST, BC, EBC, and Minority students in Telangana.',
     tag: 'State Portal',
@@ -213,7 +213,7 @@ export const OFFICIAL_PORTALS: OfficialPortal[] = [
   {
     name: 'MahaDBT Scholarship Portal',
     org: 'Government of Maharashtra',
-    url: 'https://mahadbt.maharashtra.gov.in/',
+    url: 'https://mahadbt2.maharashtra.gov.in/',
     description:
       'Unified direct benefit transfer portal for post-matric, Rajarshi Shahu Maharaj, and technical education fee waivers in Maharashtra.',
     tag: 'State Portal',
@@ -222,7 +222,7 @@ export const OFFICIAL_PORTALS: OfficialPortal[] = [
   {
     name: 'Karnataka State Scholarship Portal (SSP)',
     org: 'Government of Karnataka',
-    url: 'https://ssp.postmatric.karnataka.gov.in/',
+    url: 'https://ssp.karnataka.gov.in/',
     description:
       'Post-matric scholarship portal for Karnataka e-Attestation, Vidyasiri hostel stipends, and direct bank transfers.',
     tag: 'State Portal',
@@ -258,7 +258,7 @@ export const OFFICIAL_PORTALS: OfficialPortal[] = [
   {
     name: 'Amazon Future Engineer India',
     org: 'Amazon India (with FFE)',
-    url: 'https://www.amazonfutureengineer.in/scholarship',
+    url: 'https://ffe.org/amazon-future-engineer/',
     description:
       'Four-year ₹50,000/yr grants, laptops, and Amazon mentorship for female computer science and engineering students.',
     tag: 'Women in Tech',
@@ -267,7 +267,7 @@ export const OFFICIAL_PORTALS: OfficialPortal[] = [
   {
     name: 'Siemens India Scholarship Program',
     org: 'Siemens Limited India',
-    url: 'https://www.siemens.com/in/en/company/sustainability/corporate-citizenship/siemens-scholarship-program.html',
+    url: 'https://www.siemens.com/en-gb/company/sustainability/corporate-citizenship-india/scholarship-program/',
     description:
       'Full tuition reimbursement, living allowances, and internships for first-year government engineering college students.',
     tag: 'Engineering CSR',
@@ -289,7 +289,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-1',
     question: 'Do verified NSP, AICTE, State, or Corporate CSR portals ever charge an application fee?',
     answer:
-      'Never. Under ScholarAI’s Zero-Fee Guarantee, every official government portal (scholarships.gov.in, telanganaepass.cgg.gov.in, mahadbt.maharashtra.gov.in, ssp.postmatric.karnataka.gov.in) and legitimate corporate CSR foundation accepts student applications completely free of charge. Never pay registration fees or share bank OTPs.',
+      'ScholarAI does not charge for its directory. Many scholarship applications are free, but some government-approved assisted services can have stated fees. Verify any charge on the official portal and never pay unofficial agents or share bank OTPs.',
   },
   {
     id: 'faq-2',

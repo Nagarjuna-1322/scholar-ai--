@@ -6,6 +6,7 @@ import { auth, isFirebaseConfigured } from './lib/firebase';
 import {
   fetchUserCloudState,
   saveUserCloudState,
+  sanitizeUserCloudState,
 } from './lib/userDataService';
 import { DiscoverScreen } from './components/DiscoverScreen';
 import { Footer } from './components/Footer';
@@ -20,6 +21,7 @@ const TrackerScreen = lazy(() => import('./components/TrackerScreen').then((modu
 import {
   DiscoverTile,
   SCHOLARSHIPS,
+  ALL_SCHOLARSHIPS,
 } from './data/scholarships';
 import {
   ApplicationStatus,
@@ -33,6 +35,8 @@ import {
 import { formatDeadlineDisplay, formatINR } from './utils/matching';
 import { applyVerifiedDeadlineCorrection } from './data/verifiedDeadlineCorrections';
 import { indiaToday, isActiveScholarship } from './data/catalogLifecycle';
+import { mergeWorkspaceCatalog } from './utils/catalogSearch';
+import { emptyProfile, emptyFeePlan, emptyWorkspace, createSessionFence } from './lib/workspaceDefaults';
 
 const STORAGE_KEYS = {
   saved: 'scholar_ai_saved_v2',
@@ -57,49 +61,10 @@ const DEFAULT_FILTERS: FilterState = {
   sortBy: 'deadline',
 };
 
-const DEFAULT_PROFILE: StudentProfile = {
-  name: 'Student Applicant',
-  course: 'Engineering',
-  academic_year: '1st Year',
-  marks_percent: 82,
-  income: 350000,
-  state: 'Telangana',
-  category: 'OBC',
-  gender: 'Female',
-  is_specially_abled: false,
-  is_armed_forces_ward: false,
-  completed_documents: ['Aadhaar Card', 'Class 12 Mark Sheet', 'Income Certificate'],
-};
-
-const INITIAL_SAVED: SavedApplication[] = [
-  {
-    scholarshipId: 2, // AICTE Pragati
-    savedAt: '2026-11-18',
-    status: 'In Progress',
-    completedDocs: [
-      'Class 10th & 12th Mark Sheets',
-      'Family Income Certificate (< ₹8 Lakh) issued by Tehsildar/SDM',
-    ],
-    notes: 'NSP OTR registration done; awaiting college nodal officer bonafide stamp.',
-  },
-  {
-    scholarshipId: 15, // Amazon Future Engineer India
-    savedAt: '2026-11-20',
-    status: 'Not Started',
-    completedDocs: ['Class 12 Mark Sheet'],
-    notes: 'Combinable Corporate CSR award — prepare FFE mentorship form.',
-  },
-];
-
-const INITIAL_COMPARE_IDS = [2, 15]; // AICTE Pragati & Amazon Future Engineer India
-
-const INITIAL_FEE_PLAN: FeePlanState = {
-  tuitionFee: 110000,
-  hostelExpense: 60000,
-  booksAndLaptop: 15000,
-  transportAndLiving: 10000,
-  selectedPlanIds: [2, 15],
-};
+const DEFAULT_PROFILE = emptyProfile();
+const INITIAL_SAVED: SavedApplication[] = [];
+const INITIAL_COMPARE_IDS: number[] = [];
+const INITIAL_FEE_PLAN = emptyFeePlan();
 
 function loadFromStorage<T>(key: string, fallback: T): T {
   try {
@@ -137,172 +102,129 @@ export default function App() {
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
 
   const [savedApplications, setSavedApplications] = useState<SavedApplication[]>(() =>
-    loadWorkspaceValue(STORAGE_KEYS.saved, INITIAL_SAVED)
+    INITIAL_SAVED
   );
   const [profile, setProfile] = useState<StudentProfile>(() =>
-    loadWorkspaceValue(STORAGE_KEYS.profile, DEFAULT_PROFILE)
+    DEFAULT_PROFILE
   );
   const [compareIds, setCompareIds] = useState<number[]>(() =>
-    loadWorkspaceValue(STORAGE_KEYS.compare, INITIAL_COMPARE_IDS)
+    INITIAL_COMPARE_IDS
   );
   const [feePlan, setFeePlan] = useState<FeePlanState>(() =>
-    loadWorkspaceValue(STORAGE_KEYS.feePlan, INITIAL_FEE_PLAN)
+    INITIAL_FEE_PLAN
   );
-  const [authUser, setAuthUser] = useState<AuthUser | null>(() =>
-    loadFromStorage<AuthUser | null>(STORAGE_KEYS.auth, null)
-  );
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [authReady, setAuthReady] = useState(!isFirebaseConfigured);
+  const [workspaceReady, setWorkspaceReady] = useState(!isFirebaseConfigured);
+  const [cloudWritable, setCloudWritable] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<'local-only' | 'pending' | 'synced'>('local-only');
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
-  const hydratedUidRef = useRef<string | null>(null);
-  const skipNextCloudSaveRef = useRef(false);
+  const sessionFence = useRef(createSessionFence());
   const pendingRouteRef = useRef<{ screen: ScreenRoute; sectionId?: string } | null>(null);
 
-  // Keep auth state synchronized with Firebase Authentication
+  // Firebase is the only authority for identity. A stale asynchronous read can
+  // neither hydrate another account nor start a write before the initial read.
   useEffect(() => {
+    try { window.localStorage.removeItem(STORAGE_KEYS.auth); } catch {}
     if (!isFirebaseConfigured || !auth) {
-      setAuthReady(true);
+      setWorkspaceReady(true);
       return;
     }
+    const unsub = onAuthStateChanged(auth, async (fbUser) => {
+      const uid = fbUser?.uid ?? null;
+      const token = sessionFence.current.begin(uid);
+      setWorkspaceReady(false);
+      setCloudWritable(false);
+      setSyncStatus('local-only');
+      setAuthUser(null);
+      setProfile(emptyProfile());
+      setSavedApplications([]);
+      setCompareIds([]);
+      setFeePlan(emptyFeePlan());
+      setCurrentScreen('discover');
 
-    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
-      setAuthReady(true);
       if (!fbUser) {
-        hydratedUidRef.current = null;
-        setAuthUser(null);
-        setCurrentScreen('discover');
-        setProfile(loadWorkspaceValue(STORAGE_KEYS.profile, DEFAULT_PROFILE));
-        setSavedApplications(loadWorkspaceValue(STORAGE_KEYS.saved, INITIAL_SAVED));
-        setCompareIds(loadWorkspaceValue(STORAGE_KEYS.compare, INITIAL_COMPARE_IDS));
-        setFeePlan(loadWorkspaceValue(STORAGE_KEYS.feePlan, INITIAL_FEE_PLAN));
+        setProfile(emptyProfile());
+        setSavedApplications([]);
+        setCompareIds([]);
+        setFeePlan(emptyFeePlan());
+        sessionFence.current.finish(token, null);
+        setWorkspaceReady(true);
         return;
       }
 
       const nextUser: AuthUser = {
         uid: fbUser.uid,
-        name:
-          fbUser.displayName ||
-          fbUser.email?.split('@')[0]?.replace(/[._-]/g, ' ') ||
-          'Student Applicant',
+        name: fbUser.displayName || fbUser.email?.split('@')[0]?.replace(/[._-]/g, ' ') || 'Student Applicant',
         email: fbUser.email ?? '',
+        emailVerified: fbUser.emailVerified,
         photoURL: fbUser.photoURL,
         signedInAt: fbUser.metadata.lastSignInTime ?? new Date().toISOString(),
       };
-      setAuthUser(nextUser);
-      setProfile(loadWorkspaceValue(STORAGE_KEYS.profile, DEFAULT_PROFILE, fbUser.uid));
-      setSavedApplications(loadWorkspaceValue(STORAGE_KEYS.saved, INITIAL_SAVED, fbUser.uid));
-      setCompareIds(loadWorkspaceValue(STORAGE_KEYS.compare, INITIAL_COMPARE_IDS, fbUser.uid));
-      setFeePlan(loadWorkspaceValue(STORAGE_KEYS.feePlan, INITIAL_FEE_PLAN, fbUser.uid));
-
-      if (hydratedUidRef.current === fbUser.uid) return;
-      hydratedUidRef.current = fbUser.uid;
-
+      const fresh = emptyWorkspace(nextUser.name);
+      // Only the same authenticated account's local data is a fallback.
+      let next = sanitizeUserCloudState({
+        profile: loadWorkspaceValue(STORAGE_KEYS.profile, fresh.profile, uid!),
+        savedApplications: loadWorkspaceValue(STORAGE_KEYS.saved, fresh.savedApplications, uid!),
+        compareIds: loadWorkspaceValue(STORAGE_KEYS.compare, fresh.compareIds, uid!),
+        feePlan: loadWorkspaceValue(STORAGE_KEYS.feePlan, fresh.feePlan, uid!),
+      });
+      let confirmedRead = false;
       try {
-        const cloudState = await fetchUserCloudState(fbUser.uid);
-        if (cloudState) {
-          skipNextCloudSaveRef.current = true;
-          setProfile(cloudState.profile);
-          setSavedApplications(cloudState.savedApplications);
-          setCompareIds(cloudState.compareIds);
-          setFeePlan(cloudState.feePlan);
-        } else {
-          await saveUserCloudState(fbUser.uid, {
-            profile,
-            savedApplications,
-            compareIds,
-            feePlan,
-          });
-        }
-      } catch (err) {
-        console.error('Failed to sync user state with Firestore:', err);
+        const cloud = await fetchUserCloudState(uid!);
+        if (cloud) next = sanitizeUserCloudState(cloud);
+        confirmedRead = true;
+      } catch {
+        // Keep local-only state; never overwrite a remote workspace that could
+        // not be read successfully.
+      }
+      if (!sessionFence.current.finish(token, uid)) return;
+      setProfile(next.profile);
+      setSavedApplications(next.savedApplications);
+      setCompareIds(next.compareIds);
+      setFeePlan(next.feePlan);
+      setAuthUser(nextUser);
+      setCloudWritable(confirmedRead && fbUser.emailVerified);
+      setWorkspaceReady(true);
+      const pending = pendingRouteRef.current;
+      pendingRouteRef.current = null;
+      if (pending) {
+        setCurrentScreen(pending.screen);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
-
-    return () => unsubscribe();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    return () => { sessionFence.current.invalidate(); unsub(); };
   }, []);
 
-  // Debounced sync of user state to Cloud Firestore when signed in
   useEffect(() => {
-    if (!authReady || !isFirebaseConfigured || !authUser?.uid) return;
-    if (hydratedUidRef.current !== authUser.uid) return;
-
-    if (skipNextCloudSaveRef.current) {
-      skipNextCloudSaveRef.current = false;
-      return;
-    }
-
-    const timer = window.setTimeout(() => {
-      void saveUserCloudState(authUser.uid!, {
-        profile,
-        savedApplications,
-        compareIds,
-        feePlan,
-      }).catch((err) => {
-        console.error('Failed to save user state to Firestore:', err);
-      });
-    }, 600);
-
-    return () => window.clearTimeout(timer);
-  }, [authReady, authUser?.uid, profile, savedApplications, compareIds, feePlan]);
-
-  useEffect(() => {
+    const uid = authUser?.uid;
+    if (!workspaceReady || !uid || !sessionFence.current.canUse(uid)) return;
+    // Local writes are also account-scoped and cannot inherit guest/demo data.
     try {
-      if (authUser) {
-        window.localStorage.setItem(STORAGE_KEYS.auth, JSON.stringify(authUser));
-      } else {
-        window.localStorage.removeItem(STORAGE_KEYS.auth);
+      for (const [key, value] of [[STORAGE_KEYS.profile, profile], [STORAGE_KEYS.saved, savedApplications],
+        [STORAGE_KEYS.compare, compareIds], [STORAGE_KEYS.feePlan, feePlan]] as const) {
+        window.localStorage.setItem(workspaceStorageKey(key, uid), JSON.stringify(value));
       }
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [authUser]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(
-        workspaceStorageKey(STORAGE_KEYS.saved, authUser?.uid),
-        JSON.stringify(savedApplications)
-      );
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [authUser?.uid, savedApplications]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(
-        workspaceStorageKey(STORAGE_KEYS.profile, authUser?.uid),
-        JSON.stringify(profile)
-      );
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [authUser?.uid, profile]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(
-        workspaceStorageKey(STORAGE_KEYS.compare, authUser?.uid),
-        JSON.stringify(compareIds)
-      );
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [authUser?.uid, compareIds]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(
-        workspaceStorageKey(STORAGE_KEYS.feePlan, authUser?.uid),
-        JSON.stringify(feePlan)
-      );
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [authUser?.uid, feePlan]);
+    } catch { /* Storage unavailable; keep in-memory workspace. */ }
+    if (!cloudWritable || auth?.currentUser?.uid !== uid) return;
+    setSyncStatus('pending');
+    let active = true;
+    const timer = window.setTimeout(async () => {
+      if (!active || !sessionFence.current.canUse(uid) || auth?.currentUser?.uid !== uid) return;
+      try {
+        await saveUserCloudState(uid, { profile, savedApplications, compareIds, feePlan });
+        if (active && sessionFence.current.canUse(uid)) setSyncStatus('synced');
+      } catch {
+        if (active && sessionFence.current.canUse(uid)) {
+          setCloudWritable(false);
+          setSyncStatus('local-only');
+        }
+      }
+    }, 600);
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [workspaceReady, cloudWritable, authUser?.uid, profile, savedApplications, compareIds, feePlan]);
 
   const showToast = useCallback((message: string) => {
     setToastMessage(message);
@@ -315,11 +237,15 @@ export default function App() {
   }, []);
 
   const requireWorkspaceAccess = useCallback(() => {
-    if (authUser?.uid) return true;
+    if (workspaceReady && authUser?.uid && sessionFence.current.canUse(authUser.uid) && auth?.currentUser?.uid === authUser.uid) return true;
+    if (auth?.currentUser && !workspaceReady) {
+      showToast('Loading your personal workspace…');
+      return false;
+    }
     setAuthModalOpen(true);
     showToast('Sign in to use your personal ScholarAI workspace');
     return false;
-  }, [authUser?.uid, showToast]);
+  }, [workspaceReady, authUser?.uid, showToast]);
 
   useEffect(() => {
     let active = true;
@@ -338,10 +264,8 @@ export default function App() {
         const today = indiaToday();
         const openOnly = payload.activeScholarships.map(applyVerifiedDeadlineCorrection)
           .filter((item) => isActiveScholarship(item, today));
-        const activeIds = new Set(openOnly.map((item) => item.id));
         setScholarships(openOnly);
-        setCompareIds((prev) => prev.filter((id) => activeIds.has(id)));
-        setSelectedScholarshipId((prev) => activeIds.has(prev) ? prev : openOnly[0]?.id ?? 0);
+        // Keep archived selection and saved history available for the tracker.
       } catch {
         // Keep last known records, but still expire them at the Indian date boundary.
         if (active) setScholarships((prev) => prev.filter((item) => isActiveScholarship(item)));
@@ -364,11 +288,14 @@ export default function App() {
     [savedApplications]
   );
 
+  const workspaceCatalog = useMemo(() => {
+    return mergeWorkspaceCatalog(scholarships, ALL_SCHOLARSHIPS);
+  }, [scholarships]);
+  const activeCompareIds = useMemo(() => compareIds.filter(id => scholarships.some(s => s.id === id)), [scholarships, compareIds]);
+
   const selectedScholarship = useMemo(
-    () =>
-      scholarships.find((s) => s.id === selectedScholarshipId) ??
-      scholarships[0],
-    [scholarships, selectedScholarshipId]
+    () => workspaceCatalog.find((s) => s.id === selectedScholarshipId),
+    [workspaceCatalog, selectedScholarshipId]
   );
 
   const relatedScholarships = useMemo(() => {
@@ -389,6 +316,7 @@ export default function App() {
       pendingRouteRef.current = { screen, sectionId };
       return;
     }
+    pendingRouteRef.current = null;
     setCurrentScreen(screen);
     if (sectionId) {
       window.setTimeout(() => {
@@ -451,7 +379,7 @@ export default function App() {
   };
 
   const handleToggleCompare = (scholarshipId: number) => {
-    if (!requireWorkspaceAccess()) return;
+    if (!requireWorkspaceAccess() || !scholarships.some(s => s.id === scholarshipId)) return;
     const scheme = scholarships.find((s) => s.id === scholarshipId);
     setCompareIds((prev) => {
       if (prev.includes(scholarshipId)) {
@@ -460,14 +388,14 @@ export default function App() {
         );
         return prev.filter((id) => id !== scholarshipId);
       }
-      if (prev.length >= 3) {
+      if (prev.filter(id => scholarships.some(s => s.id === id)).length >= 3) {
         showToast('You can compare up to 3 scholarships side-by-side');
         return prev;
       }
       showToast(
         scheme ? `Added “${scheme.title}” to Compare (${prev.length + 1}/3)` : 'Added to Compare'
       );
-      return [...prev, scholarshipId];
+      return [...prev.filter(id => scholarships.some(s => s.id === id)), scholarshipId];
     });
   };
 
@@ -547,7 +475,7 @@ export default function App() {
     setFilters({
       ...DEFAULT_FILTERS,
       state: profile.state,
-      socialCategory: profile.category,
+      socialCategory: profile.category === 'Unspecified' ? 'All' : profile.category,
       sortBy: 'match',
     });
     setCurrentScreen('browse');
@@ -563,10 +491,10 @@ export default function App() {
       <Navbar
         currentScreen={currentScreen}
         savedCount={savedApplications.length}
-        compareCount={compareIds.length}
+        compareCount={activeCompareIds.length}
         user={authUser}
         onNavigate={handleNavigate}
-        onOpenAuth={() => setAuthModalOpen(true)}
+        onOpenAuth={() => { pendingRouteRef.current = null; setAuthModalOpen(true); }}
       />
 
       <main className="flex-1">
@@ -581,7 +509,7 @@ export default function App() {
             <DiscoverScreen
               scholarships={scholarships}
               savedIds={savedIds}
-              compareIds={compareIds}
+              compareIds={activeCompareIds}
               onSearchSubmit={handleSearchSubmit}
               onSelectTile={handleSelectTile}
               onViewDetails={handleViewDetails}
@@ -597,7 +525,7 @@ export default function App() {
             filters={filters}
             profile={profile}
             savedIds={savedIds}
-            compareIds={compareIds}
+            compareIds={activeCompareIds}
             onUpdateFilters={setFilters}
             onResetFilters={() => setFilters(DEFAULT_FILTERS)}
             onViewDetails={handleViewDetails}
@@ -634,10 +562,10 @@ export default function App() {
           />
         )}
 
-        {currentScreen === 'compare' && (
+        {currentScreen === 'compare' && workspaceReady && authUser && (
           <CompareScreen
             scholarships={scholarships}
-            compareIds={compareIds}
+            compareIds={activeCompareIds}
             profile={profile}
             onToggleCompare={handleToggleCompare}
             onClearCompare={() => {
@@ -649,9 +577,9 @@ export default function App() {
           />
         )}
 
-        {currentScreen === 'tracker' && (
+        {currentScreen === 'tracker' && workspaceReady && authUser && (
           <TrackerScreen
-            scholarships={scholarships}
+            scholarships={workspaceCatalog}
             savedApplications={savedApplications}
             profile={profile}
             feePlan={feePlan}
@@ -668,18 +596,18 @@ export default function App() {
 
         {currentScreen === 'portals' && <PortalsScreen />}
 
-          {currentScreen === 'eligibility' && (
+          {currentScreen === 'eligibility' && workspaceReady && authUser && (
           <EligibilityScreen
             scholarships={scholarships}
             profile={profile}
             savedIds={savedIds}
-            compareIds={compareIds}
+            compareIds={activeCompareIds}
             onUpdateProfile={(nextProfile) => {
               if (requireWorkspaceAccess()) setProfile(nextProfile);
             }}
             onResetProfile={() => {
               if (!requireWorkspaceAccess()) return;
-              setProfile(DEFAULT_PROFILE);
+              setProfile(emptyProfile(authUser?.name));
               showToast('Reset student profile to defaults');
             }}
             onViewDetails={handleViewDetails}
@@ -696,59 +624,10 @@ export default function App() {
       <AuthModal
         isOpen={authModalOpen}
         user={authUser}
-        onClose={() => setAuthModalOpen(false)}
-        onSignIn={async (user, syncLocalData) => {
-          setAuthUser(user);
-          if (user.uid) {
-            hydratedUidRef.current = user.uid;
-            const nextProfile = syncLocalData ? { ...profile, name: user.name } : profile;
-            if (syncLocalData) {
-              setProfile(nextProfile);
-              try {
-                await saveUserCloudState(user.uid, {
-                  profile: nextProfile,
-                  savedApplications,
-                  compareIds,
-                  feePlan,
-                });
-              } catch {
-                // Silent fallback to local state
-              }
-            } else {
-              try {
-                const cloudState = await fetchUserCloudState(user.uid);
-                if (cloudState) {
-                  skipNextCloudSaveRef.current = true;
-                  setProfile(cloudState.profile);
-                  setSavedApplications(cloudState.savedApplications);
-                  setCompareIds(cloudState.compareIds);
-                  setFeePlan(cloudState.feePlan);
-                }
-              } catch {
-                // Silent fallback to local state
-              }
-            }
-          } else if (syncLocalData) {
-            setProfile((prev) => ({ ...prev, name: user.name }));
-          }
-          showToast(`Signed in as ${user.name}`);
-          const pendingRoute = pendingRouteRef.current;
-          pendingRouteRef.current = null;
-          if (pendingRoute) {
-            setCurrentScreen(pendingRoute.screen);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }}
-        onSignOut={() => {
-          hydratedUidRef.current = null;
-          setCurrentScreen('discover');
-          setProfile(loadWorkspaceValue(STORAGE_KEYS.profile, DEFAULT_PROFILE));
-          setSavedApplications(loadWorkspaceValue(STORAGE_KEYS.saved, INITIAL_SAVED));
-          setCompareIds(loadWorkspaceValue(STORAGE_KEYS.compare, INITIAL_COMPARE_IDS));
-          setFeePlan(loadWorkspaceValue(STORAGE_KEYS.feePlan, INITIAL_FEE_PLAN));
-          setAuthUser(null);
-          showToast('Signed out of ScholarAI');
-        }}
+        onClose={(signedIn) => { setAuthModalOpen(false); if (!signedIn) pendingRouteRef.current = null; }}
+        syncStatus={syncStatus}
+        onSignIn={(user) => showToast(`Signed in as ${user.name}`)}
+        onSignOut={() => showToast('Signed out of ScholarAI')}
       />
 
       {/* Accessible Non-Blocking Toast Notification */}

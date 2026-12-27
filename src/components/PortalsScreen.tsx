@@ -13,10 +13,10 @@ export function PortalsScreen() {
           <div className="flex flex-wrap items-center gap-3 mb-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d1fae5] text-[#065f46] text-xs font-medium">
               <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-              100% Verified Official Domains
+              Official and authorized provider portals
             </span>
             <span className="text-xs font-medium text-[#64748b]">
-              Zero Application Fees · Direct Registration Only
+              Check current application windows and official fees
             </span>
           </div>
 

@@ -12,11 +12,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return;
   }
 
-  const body =
-    typeof req.body === 'string'
-      ? (JSON.parse(req.body || '{}') as { forceRefresh?: boolean })
-      : ((req.body ?? {}) as { forceRefresh?: boolean });
-  const forceRefresh = Boolean(body.forceRefresh);
+  // The refresh endpoint is read-only; it does not use caller-provided parameters.
+  const forceRefresh = false;
 
   try {
     const result = await performLiveScholarshipSync(forceRefresh);

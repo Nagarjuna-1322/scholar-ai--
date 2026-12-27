@@ -53,3 +53,9 @@ npm run e2e:report
 ```
 
 Failed tests retain traces, screenshots, and videos under `test-results/` for diagnosis. These files are ignored by Git.
+
+## Local full regression with synthetic accounts
+
+Run `npm run test:regression`, `npm run lint`, `npm run build`, and `npm run e2e:qa` after installing dependencies and Playwright Chromium. If an independently installed compatible Chromium is available, set `QA_CHROMIUM_PATH` to its executable for the QA run. The separate QA Vite config binds only to localhost and substitutes an in-browser Firebase fixture; it is not the default production build, contains no real credentials, and never signs in to or writes real Firebase. It tests an API refresh with stale rows, search/filter/navigation, archived tracker records, profile/fee plan, compare, sign-in/out and two account boundaries, and mobile navigation. The existing credential-based E2E remains separate and is not run without a dedicated test account.
+
+December 27 audit: fixed keyword substring false positives (NSP vs transport), missing portal search metadata, inconsistent closing-soon filter, stale portal links and counts, guest/demo data, duplicate sign-in hydration and potential saved-workspace overwrite, archive history visibility, and misleading fee/sync assurances. Actual Firebase provider sign-in and email delivery require a dedicated real test account; these were not exercised by the synthetic test. Do not use an ordinary user's account to test destructive workflows.
