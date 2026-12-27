@@ -6,14 +6,9 @@ import {
   Scholarship,
 } from '../types/scholarship';
 
-function getTodayIso(): string {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
-    now.getDate()
-  ).padStart(2, '0')}`;
-}
+import { indiaToday, isActiveScholarship } from '../../functions/src/catalogLifecycle';
 
-const todayIso = getTodayIso();
+const todayIso = indiaToday();
 
 const NORMALIZED_CATALOG: Scholarship[] = (rawData as Scholarship[]).map((item) => {
   const isPastDeadline = item.deadline < todayIso;
@@ -42,7 +37,7 @@ export const INITIAL_EXPIRED_SCHOLARSHIPS: ExpiredScholarshipRecord[] = NORMALIZ
 }));
 
 export const SCHOLARSHIPS: Scholarship[] = NORMALIZED_CATALOG.filter(
-  (item) => !item.isExpired
+  (item) => isActiveScholarship(item, todayIso)
 ).sort((a, b) => a.deadline.localeCompare(b.deadline));
 
 export interface DiscoverTile {

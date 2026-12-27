@@ -274,7 +274,7 @@ export function CompareScreen({
                       key={s.id}
                       className="p-4 border-l border-[#e2e8f0] align-top font-semibold text-[#0f172a] tabular-nums"
                     >
-                      {formatIncomeLakhs(s.income_limit)}
+                      {s.income_limit > 0 ? formatIncomeLakhs(s.income_limit) : 'Check source'}
                     </td>
                   ))}
                 </tr>
@@ -287,7 +287,7 @@ export function CompareScreen({
                   {selectedScholarships.map((s) => (
                     <td key={s.id} className="p-4 border-l border-[#e2e8f0] align-top">
                       <p className="font-semibold text-[#0f172a] tabular-nums">
-                        {s.min_marks_percent}% minimum
+                        {s.min_marks_percent > 0 ? `${s.min_marks_percent}% minimum` : 'Check source'}
                       </p>
                       <p className="text-xs text-[#64748b] mt-1">
                         Categories: {s.eligible_categories.join(', ')}

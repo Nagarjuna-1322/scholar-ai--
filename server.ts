@@ -6,8 +6,6 @@ import {
   formatSyncErrorMessage,
   getCurrentScholarshipsSnapshot,
   performLiveScholarshipSync,
-  startAutomaticBackendScheduler,
-  triggerBackgroundSyncIfStale,
 } from './lib/scholarshipService.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -17,11 +15,7 @@ async function startServer() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
 
-  // Automatically prune expired scholarships and fetch newly launched schemes in the background
-  startAutomaticBackendScheduler();
-
   app.get('/api/scholarships', (_req, res) => {
-    triggerBackgroundSyncIfStale();
     const snapshot = getCurrentScholarshipsSnapshot();
     res.setHeader('Cache-Control', 'no-store');
     res.json({

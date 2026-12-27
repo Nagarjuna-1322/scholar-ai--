@@ -91,7 +91,7 @@ export function HeroShowcase({
                   {award.title}
                 </p>
                 <p className="text-xs text-[#64748b] mt-0.5 truncate tabular-nums">
-                  {award.provider_type} · Due {formatDeadlineDisplay(award.deadline)} · {award.min_marks_percent}% min
+                  {award.provider_type} · Due {formatDeadlineDisplay(award.deadline)} · {award.min_marks_percent > 0 ? `${award.min_marks_percent}% min` : 'Marks: check source'}
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">

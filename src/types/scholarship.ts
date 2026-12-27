@@ -47,6 +47,7 @@ export interface Scholarship {
   region: string;
   eligible_categories: string[];
   gender_requirement?: 'All' | 'Female' | string;
+  manual_eligibility_notes?: string;
   min_marks_percent: number;
   income_limit: number;
   disability_required?: boolean;

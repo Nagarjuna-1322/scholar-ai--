@@ -4,7 +4,6 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { AuthModal, AuthUser } from './components/AuthModal';
 import { auth, isFirebaseConfigured } from './lib/firebase';
 import {
-  fetchActiveScholarshipsFromFirestore,
   fetchUserCloudState,
   saveUserCloudState,
 } from './lib/userDataService';
@@ -32,6 +31,8 @@ import {
   StudentProfile,
 } from './types/scholarship';
 import { formatDeadlineDisplay, formatINR } from './utils/matching';
+import { applyVerifiedDeadlineCorrection } from '../functions/src/verifiedDeadlineCorrections';
+import { indiaToday, isActiveScholarship } from '../functions/src/catalogLifecycle';
 
 const STORAGE_KEYS = {
   saved: 'scholar_ai_saved_v2',
@@ -325,48 +326,25 @@ export default function App() {
 
     const loadActiveCatalog = async () => {
       try {
-        let fetchedScholarships: Scholarship[] = [];
-
-        try {
-          const res = await fetch('/api/scholarships', {
-            headers: { Accept: 'application/json' },
-            cache: 'no-store',
-          });
-          const contentType = res.headers.get('content-type') ?? '';
-          if (res.ok && contentType.includes('application/json')) {
-            const payload = (await res.json()) as {
-              activeScholarships?: Scholarship[];
-            };
-            if (Array.isArray(payload.activeScholarships)) {
-              fetchedScholarships = payload.activeScholarships;
-            }
-          }
-        } catch {
-          // Fall back to direct Firestore query if API endpoint is unavailable
+        const res = await fetch('/api/scholarships', {
+          headers: { Accept: 'application/json' }, cache: 'no-store',
+        });
+        if (!res.ok || !(res.headers.get('content-type') ?? '').includes('application/json')) {
+          throw new Error('Catalog temporarily unavailable');
         }
-
-        if (fetchedScholarships.length === 0 && isFirebaseConfigured) {
-          fetchedScholarships = await fetchActiveScholarshipsFromFirestore();
-        }
-
-        if (!active || fetchedScholarships.length === 0) {
-          return;
-        }
-        const now = new Date();
-        const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
-          now.getDate()
-        ).padStart(2, '0')}`;
-        const openOnly = fetchedScholarships.filter(
-          (s) => s.deadline >= todayIso && s.application_status !== 'Closed' && !s.isExpired
-        );
-        if (openOnly.length === 0) return;
-
-        const activeIds = new Set(openOnly.map((s) => s.id));
+        const payload = await res.json() as { activeScholarships?: Scholarship[] };
+        if (!Array.isArray(payload.activeScholarships)) throw new Error('Invalid catalog response');
+        if (!active) return;
+        const today = indiaToday();
+        const openOnly = payload.activeScholarships.map(applyVerifiedDeadlineCorrection)
+          .filter((item) => isActiveScholarship(item, today));
+        const activeIds = new Set(openOnly.map((item) => item.id));
         setScholarships(openOnly);
         setCompareIds((prev) => prev.filter((id) => activeIds.has(id)));
-        setSelectedScholarshipId((prev) => (activeIds.has(prev) ? prev : openOnly[0].id));
+        setSelectedScholarshipId((prev) => activeIds.has(prev) ? prev : openOnly[0]?.id ?? 0);
       } catch {
-        // Backend refresh happens silently; keep current active catalog
+        // Keep last known records, but still expire them at the Indian date boundary.
+        if (active) setScholarships((prev) => prev.filter((item) => isActiveScholarship(item)));
       }
     };
 
@@ -389,8 +367,7 @@ export default function App() {
   const selectedScholarship = useMemo(
     () =>
       scholarships.find((s) => s.id === selectedScholarshipId) ??
-      scholarships[0] ??
-      SCHOLARSHIPS[0],
+      scholarships[0],
     [scholarships, selectedScholarshipId]
   );
 
@@ -578,7 +555,7 @@ export default function App() {
   };
 
   const savedEntryForDetail = savedApplications.find(
-    (a) => a.scholarshipId === selectedScholarship.id
+    (a) => a.scholarshipId === selectedScholarship?.id
   );
 
   return (
@@ -630,6 +607,12 @@ export default function App() {
           />
         )}
 
+        {currentScreen === 'detail' && !selectedScholarship && (
+          <div className="mx-auto max-w-4xl p-8 text-center">
+            <p>No verified applications are currently open.</p>
+            <button onClick={() => handleNavigate('browse')} className="mt-3 text-blue-700 underline">Browse scholarships</button>
+          </div>
+        )}
         {currentScreen === 'detail' && selectedScholarship && (
           <DetailScreen
             scholarship={selectedScholarship}

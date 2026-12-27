@@ -149,11 +149,11 @@ export function ScholarshipCard({
             <span className="inline-flex items-center gap-1.5 truncate">
               <IndianRupee className="w-3.5 h-3.5 text-[#64748b] shrink-0" aria-hidden="true" />
               <span className="truncate tabular-nums">
-                Income ≤ {formatIncomeLakhs(scholarship.income_limit)}
+                {scholarship.income_limit > 0 ? `Income ≤ ${formatIncomeLakhs(scholarship.income_limit)}` : 'Income: check source'}
               </span>
             </span>
             <span className="text-xs font-medium text-[#434655] tabular-nums shrink-0">
-              {scholarship.min_marks_percent}%+ marks
+              {scholarship.min_marks_percent > 0 ? `${scholarship.min_marks_percent}%+ marks` : 'Marks: check source'}
             </span>
           </div>
 

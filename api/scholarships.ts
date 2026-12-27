@@ -1,7 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import {
   getCurrentScholarshipsSnapshot,
-  triggerBackgroundSyncIfStale,
 } from '../lib/scholarshipService.ts';
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
@@ -11,7 +10,6 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
     return;
   }
 
-  triggerBackgroundSyncIfStale();
   const snapshot = getCurrentScholarshipsSnapshot();
   res.setHeader('Cache-Control', 'no-store');
   res.status(200).json({

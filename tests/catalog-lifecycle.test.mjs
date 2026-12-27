@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { indiaToday, isActiveScholarship, validIsoDate } from '../functions/src/catalogLifecycle.ts';
+const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url),'utf8'));
+const catalog = read('../src/data/scholarAiData.json');
+test('India time: deadline day remains open, following day expires', () => {
+  const row = { deadline:'2026-12-31', application_status:'Open' };
+  const end = indiaToday(new Date('2026-12-31T18:29:59Z'));
+  const next = indiaToday(new Date('2026-12-31T18:30:00Z'));
+  assert.equal(end,'2026-12-31'); assert.equal(next,'2027-01-01');
+  assert.equal(isActiveScholarship(row,end),true); assert.equal(isActiveScholarship(row,next),false);
+});
+test('upcoming, closed, marked-expired and malformed dates never appear as open', () => {
+  for(const row of [
+    {deadline:'2027-01-01',application_status:'Upcoming'},
+    {deadline:'2027-01-01',application_status:'Closed'},
+    {deadline:'2027-01-01',application_status:'Open',isExpired:true},
+    {deadline:'2027-02-30',application_status:'Open'},
+  ]) assert.equal(isActiveScholarship(row,'2026-12-27'),false);
+  assert.equal(validIsoDate('2027-02-30'),false);
+});
+test('catalog mirrors have unique stable IDs, source URLs, valid dates and both funding sectors', () => {
+  assert.deepEqual(catalog,read('../functions/data/scholarAiData.json'));
+  assert.equal(new Set(catalog.map(s=>s.id)).size,catalog.length);
+  assert(catalog.some(s=>s.id===23&&s.category==='Government'));
+  assert(catalog.some(s=>s.id===24&&s.category==='Private'));
+  for(const s of catalog) {
+    assert(validIsoDate(s.deadline));
+    assert(s.official_source_url.startsWith('https://'));
+    assert(s.apply_link.startsWith('https://'));
+  }
+});

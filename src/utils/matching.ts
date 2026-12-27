@@ -4,10 +4,10 @@ import {
   Scholarship,
   StudentProfile,
 } from '../types/scholarship';
+import { indiaToday, isActiveScholarship } from '../../functions/src/catalogLifecycle';
 
 export function getDaysUntilDeadline(isoDate: string): number {
-  const now = new Date();
-  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const todayUtc = Date.parse(indiaToday() + 'T00:00:00Z');
   const [y, m, d] = isoDate.split('-').map(Number);
   const targetUtc = Date.UTC(y, m - 1, d);
   return Math.ceil((targetUtc - todayUtc) / (1000 * 60 * 60 * 24));
@@ -56,10 +56,7 @@ export function evaluateScholarshipEligibility(
   const missingInformation: string[] = [];
 
   const daysLeft = getDaysUntilDeadline(scholarship.deadline);
-  const isWindowOpen =
-    !scholarship.isExpired &&
-    scholarship.application_status !== 'Closed' &&
-    daysLeft >= 0;
+  const isWindowOpen = isActiveScholarship(scholarship);
 
   if (!isWindowOpen) {
     unmetCriteria.push(
@@ -97,7 +94,9 @@ export function evaluateScholarshipEligibility(
   }
 
   // 2. Family Income Limit
-  if (profile.income <= 0) {
+  if (scholarship.income_limit <= 0) {
+    missingInformation.push('Check the source for income requirements.');
+  } else if (profile.income <= 0) {
     missingInformation.push(
       `Annual family income needed to verify the ${formatIncomeLakhs(scholarship.income_limit)} ceiling.`
     );
@@ -112,8 +111,10 @@ export function evaluateScholarshipEligibility(
   }
 
   // 3. Minimum Marks (%)
-  const requiredMarks = scholarship.min_marks_percent ?? 50;
-  if (profile.marks_percent <= 0) {
+  const requiredMarks = scholarship.min_marks_percent ?? 0;
+  if (requiredMarks <= 0) {
+    missingInformation.push('Check the source for academic selection requirements.');
+  } else if (profile.marks_percent <= 0) {
     missingInformation.push(`Previous marks (%) needed to verify ${requiredMarks}% cutoff.`);
   } else if (profile.marks_percent >= requiredMarks) {
     matchedCriteria.push(
@@ -213,6 +214,8 @@ export function evaluateScholarshipEligibility(
       );
     }
   }
+
+  if (scholarship.manual_eligibility_notes) missingInformation.push(scholarship.manual_eligibility_notes);
 
   // 9. Document Readiness
   const userDocsLower = profile.completed_documents.map((d) => d.toLowerCase());

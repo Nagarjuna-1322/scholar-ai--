@@ -387,7 +387,7 @@ export function DetailScreen({
                     Income Limit
                   </dt>
                   <dd className="font-semibold text-[#0f172a] tabular-nums">
-                    {formatIncomeLakhs(scholarship.income_limit)}
+                    {scholarship.income_limit > 0 ? formatIncomeLakhs(scholarship.income_limit) : 'Check source'}
                   </dd>
                 </div>
                 <div className="py-3 flex items-center justify-between gap-2">
@@ -396,7 +396,7 @@ export function DetailScreen({
                     Min Marks
                   </dt>
                   <dd className="font-semibold text-[#0f172a] tabular-nums">
-                    {scholarship.min_marks_percent}%
+                    {scholarship.min_marks_percent > 0 ? `${scholarship.min_marks_percent}%` : 'Check source'}
                   </dd>
                 </div>
               </dl>

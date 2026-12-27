@@ -36,10 +36,10 @@
     "gender_requirement": "All",
     "min_marks_percent": 80,
     "income_limit": 450000,
-    "deadline": "2026-11-30",
+    "deadline": "2026-12-31",
     "description": "Central government scheme implemented through the National Scholarship Portal (NSP) supporting meritorious students above the 80th percentile in Class 12 pursuing regular higher education degrees.",
     "apply_link": "https://scholarships.gov.in/",
-    "official_source_url": "https://scholarships.gov.in/",
+    "official_source_url": "https://scholarships.gov.in/All-Scholarships",
     "tags": [
       "government",
       "merit",
@@ -50,7 +50,7 @@
     "annual_amount_numeric": 20000,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-11-01",
+    "last_verified_at": "2026-12-27",
     "application_status": "Open",
     "required_documents": [
       "Class 12 Mark Sheet (minimum 80th percentile)",
@@ -75,7 +75,8 @@
       "description": "Central government scheme implemented through the National Scholarship Portal (NSP) supporting meritorious students above the 80th percentile in Class 12 pursuing regular higher education degrees.",
       "minMarks": 80,
       "maxIncome": 450000
-    }
+    },
+    "isExpired": false
   },
   {
     "id": 2,
@@ -108,10 +109,10 @@
     "gender_requirement": "Female",
     "min_marks_percent": 60,
     "income_limit": 800000,
-    "deadline": "2026-12-15",
+    "deadline": "2026-12-31",
     "description": "AICTE flagship scheme providing ₹50,000 per annum to female students admitted to 1st year or 2nd year (lateral entry) of AICTE-approved technical degree or diploma institutions (up to two girls per family).",
     "apply_link": "https://www.aicte-india.org/schemes/students-development-schemes/Pragati",
-    "official_source_url": "https://scholarships.gov.in/",
+    "official_source_url": "https://scholarships.gov.in/All-Scholarships",
     "tags": [
       "government",
       "women",
@@ -123,7 +124,7 @@
     "annual_amount_numeric": 50000,
     "source_portal": "AICTE & National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-11-02",
+    "last_verified_at": "2026-12-27",
     "application_status": "Open",
     "isNew": true,
     "publishedAt": "2026-10-15",
@@ -151,7 +152,8 @@
       "description": "AICTE flagship scheme providing ₹50,000 per annum to female students admitted to 1st year or 2nd year (lateral entry) of AICTE-approved technical degree or diploma institutions (up to two girls per family).",
       "minMarks": 60,
       "maxIncome": 800000
-    }
+    },
+    "isExpired": false
   },
   {
     "id": 3,
@@ -185,10 +187,10 @@
     "min_marks_percent": 50,
     "income_limit": 800000,
     "disability_required": true,
-    "deadline": "2026-12-15",
+    "deadline": "2026-12-31",
     "description": "Government scheme supporting specially-abled students having not less than 40% disability who are admitted to first year or lateral entry second year of technical degree/diploma courses in AICTE-approved institutions.",
     "apply_link": "https://www.aicte-india.org/schemes/students-development-schemes/Saksham",
-    "official_source_url": "https://scholarships.gov.in/",
+    "official_source_url": "https://scholarships.gov.in/All-Scholarships",
     "tags": [
       "government",
       "welfare",
@@ -200,7 +202,7 @@
     "annual_amount_numeric": 50000,
     "source_portal": "National Scholarship Portal & AICTE",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-11-02",
+    "last_verified_at": "2026-12-27",
     "application_status": "Open",
     "required_documents": [
       "UDID / Disability Certificate (≥ 40% disability issued by competent medical authority)",
@@ -225,7 +227,8 @@
       "description": "Government scheme supporting specially-abled students having not less than 40% disability who are admitted to first year or lateral entry second year of technical degree/diploma courses in AICTE-approved institutions.",
       "minMarks": 50,
       "maxIncome": 800000
-    }
+    },
+    "isExpired": false
   },
   {
     "id": 4,
@@ -338,7 +341,7 @@
     "gender_requirement": "All",
     "min_marks_percent": 88,
     "income_limit": 1500000,
-    "deadline": "2026-12-31",
+    "deadline": "2026-12-14",
     "description": "Premier DST fellowship for students within the top 1% of their Class 12 Board examination (or JEE/NEET top 10,000 rankers) pursuing Basic and Natural Sciences at B.Sc., B.S., or Integrated M.Sc. levels.",
     "apply_link": "https://online-inspire.gov.in/",
     "official_source_url": "https://online-inspire.gov.in/",
@@ -353,8 +356,8 @@
     "annual_amount_numeric": 80000,
     "source_portal": "DST INSPIRE Portal (online-inspire.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-11-01",
-    "application_status": "Open",
+    "last_verified_at": "2026-12-27",
+    "application_status": "Closed",
     "required_documents": [
       "Class 12 Mark Sheet & State/Central Board Top 1% Eligibility Advisory Note",
       "Class 10 Mark Sheet / Date of Birth Proof",
@@ -377,7 +380,8 @@
       "description": "Premier DST fellowship for students within the top 1% of their Class 12 Board examination (or JEE/NEET top 10,000 rankers) pursuing Basic and Natural Sciences at B.Sc., B.S., or Integrated M.Sc. levels.",
       "minMarks": 88,
       "maxIncome": 1500000
-    }
+    },
+    "isExpired": true
   },
   {
     "id": 6,
@@ -418,10 +422,10 @@
     "gender_requirement": "All",
     "min_marks_percent": 60,
     "income_limit": 450000,
-    "deadline": "2026-11-30",
+    "deadline": "2026-12-31",
     "description": "Special UGC scheme awarding 10,000 fresh scholarships annually to students holding domicile of North Eastern states enrolled in general, technical, medical, or paramedical degree courses.",
     "apply_link": "https://scholarships.gov.in/",
-    "official_source_url": "https://scholarships.gov.in/",
+    "official_source_url": "https://scholarships.gov.in/All-Scholarships",
     "tags": [
       "government",
       "regional",
@@ -433,7 +437,7 @@
     "annual_amount_numeric": 96000,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-10-28",
+    "last_verified_at": "2026-12-27",
     "application_status": "Open",
     "required_documents": [
       "Domicile Certificate of a North Eastern State (Assam, Meghalaya, Manipur, Mizoram, Tripura, Nagaland, Arunachal, Sikkim)",
@@ -456,7 +460,8 @@
       "description": "Special UGC scheme awarding 10,000 fresh scholarships annually to students holding domicile of North Eastern states enrolled in general, technical, medical, or paramedical degree courses.",
       "minMarks": 60,
       "maxIncome": 450000
-    }
+    },
+    "isExpired": false
   },
   {
     "id": 7,
@@ -566,10 +571,10 @@
     "min_marks_percent": 60,
     "income_limit": 1200000,
     "armed_forces_ward_only": true,
-    "deadline": "2026-12-20",
+    "deadline": "2026-12-31",
     "description": "Encourages technical and professional education for dependent wards and widows of Central Armed Police Forces (CAPF), Assam Rifles, and State Police personnel.",
     "apply_link": "https://scholarships.gov.in/",
-    "official_source_url": "https://scholarships.gov.in/",
+    "official_source_url": "https://scholarships.gov.in/All-Scholarships",
     "tags": [
       "government",
       "defence",
@@ -580,7 +585,7 @@
     "annual_amount_numeric": 36000,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-11-01",
+    "last_verified_at": "2026-12-27",
     "application_status": "Open",
     "required_documents": [
       "Service Certificate / Ex-Serviceman Discharge Book of CAPF/Assam Rifles Personnel",
@@ -603,7 +608,8 @@
       "description": "Encourages technical and professional education for dependent wards and widows of Central Armed Police Forces (CAPF), Assam Rifles, and State Police personnel.",
       "minMarks": 60,
       "maxIncome": 1200000
-    }
+    },
+    "isExpired": false
   },
   {
     "id": 9,
@@ -650,7 +656,7 @@
     "source_portal": "LIC India Official Portal (licindia.in)",
     "verification_status": "Verified Source",
     "last_verified_at": "2026-11-03",
-    "application_status": "Open",
+    "application_status": "Closed",
     "required_documents": [
       "Class 10 / Class 12 Mark Sheet (minimum 60% marks)",
       "Family Income Certificate (≤ ₹2.5 Lakh/year)",
@@ -672,7 +678,8 @@
       "description": "Awarded to economically weaker students who passed Class 10 or Class 12 with at least 60% marks and are pursuing higher education in Medicine, Engineering, Graduation, or Diploma courses.",
       "minMarks": 60,
       "maxIncome": 250000
-    }
+    },
+    "isExpired": true
   },
   {
     "id": 10,
@@ -868,7 +875,7 @@
     "source_portal": "Tata Capital & Buddy4Study",
     "verification_status": "Verified Source",
     "last_verified_at": "2026-11-04",
-    "application_status": "Open",
+    "application_status": "Closed",
     "isNew": true,
     "publishedAt": "2026-10-12",
     "required_documents": [
@@ -892,7 +899,8 @@
       "description": "CSR initiative of Tata Capital supporting economically weaker students who scored at least 60% in their preceding exam, covering up to 80% of tuition fees (from ₹10,000 to ₹1,00,000 depending on degree stream).",
       "minMarks": 60,
       "maxIncome": 250000
-    }
+    },
+    "isExpired": true
   },
   {
     "id": 13,
@@ -998,10 +1006,10 @@
     "gender_requirement": "All",
     "min_marks_percent": 55,
     "income_limit": 250000,
-    "deadline": "2026-12-30",
+    "deadline": "2026-12-15",
     "description": "Educational Crisis Support Scholarship (ECSS) by HDFC Bank supporting meritorious and needy students (≥ 55% marks, income ≤ ₹2.5L) or families facing personal/economic crises to prevent dropouts.",
     "apply_link": "https://www.buddy4study.com/page/hdfc-bank-parivartan-ecss-programme",
-    "official_source_url": "https://www.buddy4study.com/page/hdfc-bank-parivartan-ecss-programme",
+    "official_source_url": "https://www.parivartanecss.com/#scholarships",
     "tags": [
       "private",
       "hdfc",
@@ -1013,8 +1021,8 @@
     "annual_amount_numeric": 75000,
     "source_portal": "HDFC Bank Parivartan & Buddy4Study",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-11-05",
-    "application_status": "Open",
+    "last_verified_at": "2026-12-27",
+    "application_status": "Closed",
     "required_documents": [
       "Previous Year Mark Sheet (minimum 55% marks)",
       "Income Proof (≤ ₹2.5 Lakh/year) & Crisis Proof (if applicable)",
@@ -1036,7 +1044,8 @@
       "description": "Educational Crisis Support Scholarship (ECSS) by HDFC Bank supporting meritorious and needy students (≥ 55% marks, income ≤ ₹2.5L) or families facing personal/economic crises to prevent dropouts.",
       "minMarks": 55,
       "maxIncome": 250000
-    }
+    },
+    "isExpired": true
   },
   {
     "id": 15,
@@ -1222,7 +1231,7 @@
     "source_portal": "Kotak Education Foundation & Buddy4Study",
     "verification_status": "Verified Source",
     "last_verified_at": "2026-11-03",
-    "application_status": "Open",
+    "application_status": "Closed",
     "required_documents": [
       "Class 12 Mark Sheet (≥ 75% marks)",
       "First-Year Professional Degree Admission Letter & Fee Structure",
@@ -1244,7 +1253,8 @@
       "description": "Empowers meritorious girl students (≥ 75% in Class 12, family income ≤ ₹6.0 Lakh) pursuing professional graduation courses (Engineering, MBBS, Integrated Law, Architecture, Design) at accredited institutes.",
       "minMarks": 75,
       "maxIncome": 600000
-    }
+    },
+    "isExpired": true
   },
   {
     "id": 18,
@@ -1293,7 +1303,7 @@
     "source_portal": "ONGC Scholar Official Portal (ongcscholar.org)",
     "verification_status": "Verified Source",
     "last_verified_at": "2026-11-04",
-    "application_status": "Open",
+    "application_status": "Closed",
     "required_documents": [
       "Class 12 Mark Sheet (for Engineering/MBBS) or UG Mark Sheet (for MBA/M.Sc) with ≥ 60% marks",
       "Caste / EWS Certificate",
@@ -1316,7 +1326,8 @@
       "description": "Awards 2,000 scholarships annually (1,000 SC/ST, 500 OBC, 500 General-EWS; 50% reserved for girls) of ₹48,000/year to first-year Engineering, MBBS, MBA, and Geology/Geophysics Master's students.",
       "minMarks": 60,
       "maxIncome": 200000
-    }
+    },
+    "isExpired": true
   },
   {
     "id": 19,
@@ -1368,7 +1379,7 @@
     "source_portal": "SBI Foundation Official Portal",
     "verification_status": "Verified Source",
     "last_verified_at": "2026-11-05",
-    "application_status": "Open",
+    "application_status": "Closed",
     "isNew": true,
     "publishedAt": "2026-10-18",
     "required_documents": [
@@ -1392,7 +1403,8 @@
       "description": "Flagship education initiative by SBI Foundation providing financial grants from ₹50,000 up to ₹7,50,000 per year to meritorious students from low-income families studying at premier colleges, IITs, IIMs, and medical institutions.",
       "minMarks": 75,
       "maxIncome": 600000
-    }
+    },
+    "isExpired": true
   },
   {
     "id": 20,
@@ -1448,7 +1460,7 @@
     "source_portal": "Federal Bank CSR Official Portal",
     "verification_status": "Verified Source",
     "last_verified_at": "2026-11-04",
-    "application_status": "Open",
+    "application_status": "Closed",
     "isNew": true,
     "publishedAt": "2026-10-22",
     "required_documents": [
@@ -1472,7 +1484,8 @@
       "description": "Reimburses 100% of tuition fees and reasonable academic expenses up to ₹1,00,000/year (plus one laptop/PC allowance) for first-year students admitted on merit in MBBS, Engineering, Nursing, Agriculture, and MBA.",
       "minMarks": 70,
       "maxIncome": 300000
-    }
+    },
+    "isExpired": true
   },
   {
     "id": 21,
@@ -1618,6 +1631,156 @@
       "description": "Unified Karnataka State Scholarship Portal (SSP) providing fee reimbursement, Vidyasiri food & accommodation stipends, and maintenance allowances for Karnataka domicile students.",
       "minMarks": 50,
       "maxIncome": 250000
+    }
+  },
+  {
+    "id": 23,
+    "title": "UGC National Scholarship for Post Graduate Studies 2026-27",
+    "provider": "University Grants Commission",
+    "category": "Government",
+    "provider_type": "UGC / Research",
+    "eligible_courses": [
+      "Masters"
+    ],
+    "education_level": "First full-time PG degree",
+    "academic_years": [
+      "1st Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 0,
+    "income_limit": 0,
+    "deadline": "2026-12-31",
+    "description": "Merit-based support for Indian students under age 30 at admission to the first year of a recognized full-time postgraduate degree at an eligible institution. Verify institutional eligibility and merit selection in the guidelines.",
+    "apply_link": "https://scholarships.gov.in/Students",
+    "official_source_url": "https://scholarships.gov.in/All-Scholarships",
+    "tags": [
+      "government",
+      "verified"
+    ],
+    "amount": 150000,
+    "annual_amount_numeric": 150000,
+    "source_portal": "National Scholarship Portal",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-27",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "required_documents": [
+      "Documents required by the eligible institution for NSP verification",
+      "Aadhaar-linked KYC compliant bank account"
+    ],
+    "application_steps": [
+      "Register or sign in to NSP.",
+      "Select National Scholarship for Post Graduate Studies and complete the application.",
+      "Provide documents to your institution for verification and retain the reference."
+    ],
+    "combinable_rules": "Only one scholarship or monetary benefit at a time under the guidelines.",
+    "amount_label": "₹15,000/month for 10 months/year",
+    "link": "https://scholarships.gov.in/Students",
+    "region": "All India",
+    "level": "First full-time PG degree",
+    "field_of_study": "Masters",
+    "manual_eligibility_notes": "Confirm age below 30, first full-time PG degree, recognized institution and merit selection. The cited guideline does not list a fixed marks or income cutoff.",
+    "groundingSources": [
+      {
+        "title": "NSP scheme deadline",
+        "uri": "https://scholarships.gov.in/All-Scholarships"
+      },
+      {
+        "title": "UGC guidelines",
+        "uri": "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_NATIONAL_SCHOLARSHIP_FOR_POSTGRADUATE_STUDIES_UGC_2324.pdf"
+      }
+    ],
+    "eligibility": {
+      "description": "Merit-based support for Indian students under age 30 at admission to the first year of a recognized full-time postgraduate degree at an eligible institution. Verify institutional eligibility and merit selection in the guidelines.",
+      "minMarks": 0,
+      "maxIncome": 0
+    }
+  },
+  {
+    "id": 24,
+    "title": "SML Unnati Scholarship 2026-27",
+    "provider": "SML Mahindra Limited",
+    "category": "Private",
+    "provider_type": "PSU / Corporate CSR",
+    "eligible_courses": [
+      "Engineering",
+      "Bachelors",
+      "Diploma",
+      "Science"
+    ],
+    "education_level": "UG, diploma or polytechnic in STEM or core engineering",
+    "academic_years": [
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "4th Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All"
+    ],
+    "gender_requirement": "Female",
+    "min_marks_percent": 60,
+    "income_limit": 600000,
+    "deadline": "2026-12-31",
+    "description": "₹30,000 award for daughters of eligible commercial transport vehicle drivers pursuing STEM or core engineering UG, diploma or polytechnic courses. Previous-year academic performance and family income are assessed.",
+    "apply_link": "https://www.buddy4study.com/page/sml-unnati-scholarship-2026-27",
+    "official_source_url": "https://www.buddy4study.com/article/sml-mahindra-scholarship",
+    "tags": [
+      "private",
+      "verified"
+    ],
+    "amount": 30000,
+    "annual_amount_numeric": 30000,
+    "source_portal": "Buddy4Study (programme operator)",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-27",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "required_documents": [
+      "Recent photograph and government ID or masked Aadhaar",
+      "Current admission proof and fee receipt",
+      "Previous-year marksheet",
+      "Parent commercial vehicle driving licence",
+      "Parent income proof or ITR",
+      "Applicant bank details"
+    ],
+    "application_steps": [
+      "Open the SML Unnati programme on Buddy4Study.",
+      "Sign in and complete the application for the correct track.",
+      "Upload applicable documents, review, and submit before closing."
+    ],
+    "combinable_rules": "Confirm other-award rules with the programme operator.",
+    "amount_label": "₹30,000 scholarship",
+    "link": "https://www.buddy4study.com/page/sml-unnati-scholarship-2026-27",
+    "region": "All India",
+    "level": "UG, diploma or polytechnic in STEM or core engineering",
+    "field_of_study": "Engineering, Bachelors, Diploma, Science",
+    "manual_eligibility_notes": "Confirm eligible parent occupation, STEM/core engineering course, prior-year pass and employee-child exclusion.",
+    "groundingSources": [
+      {
+        "title": "Programme operator dated notice",
+        "uri": "https://www.buddy4study.com/article/sml-mahindra-scholarship"
+      },
+      {
+        "title": "Programme application page",
+        "uri": "https://www.buddy4study.com/page/sml-unnati-scholarship-2026-27"
+      }
+    ],
+    "eligibility": {
+      "description": "₹30,000 award for daughters of eligible commercial transport vehicle drivers pursuing STEM or core engineering UG, diploma or polytechnic courses. Previous-year academic performance and family income are assessed.",
+      "minMarks": 60,
+      "maxIncome": 600000
     }
   }
 ]
