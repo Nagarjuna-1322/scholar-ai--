@@ -50,7 +50,7 @@
     "annual_amount_numeric": 20000,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-27",
+    "last_verified_at": "2026-12-28",
     "application_status": "Open",
     "required_documents": [
       "Class 12 Mark Sheet (minimum 80th percentile)",
@@ -124,7 +124,7 @@
     "annual_amount_numeric": 50000,
     "source_portal": "AICTE & National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-27",
+    "last_verified_at": "2026-12-28",
     "application_status": "Open",
     "isNew": true,
     "publishedAt": "2026-10-15",
@@ -202,7 +202,7 @@
     "annual_amount_numeric": 50000,
     "source_portal": "National Scholarship Portal & AICTE",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-27",
+    "last_verified_at": "2026-12-28",
     "application_status": "Open",
     "required_documents": [
       "UDID / Disability Certificate (≥ 40% disability issued by competent medical authority)",
@@ -438,7 +438,7 @@
     "annual_amount_numeric": 96000,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-27",
+    "last_verified_at": "2026-12-28",
     "application_status": "Open",
     "required_documents": [
       "Domicile Certificate of a North Eastern State (Assam, Meghalaya, Manipur, Mizoram, Tripura, Nagaland, Arunachal, Sikkim)",
@@ -588,7 +588,7 @@
     "annual_amount_numeric": 36000,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-27",
+    "last_verified_at": "2026-12-28",
     "application_status": "Open",
     "required_documents": [
       "Service Certificate / Ex-Serviceman Discharge Book of CAPF/Assam Rifles Personnel",
@@ -836,36 +836,30 @@
     "eligible_courses": [
       "Bachelors",
       "Diploma",
-      "Engineering",
-      "Medical",
       "Commerce",
       "Arts",
       "Science"
     ],
-    "education_level": "Class 11-12, Diploma, General & Professional UG",
+    "education_level": "Class 11–12, general UG, diploma or ITI",
     "academic_years": [
       "1st Year",
       "2nd Year",
-      "3rd Year"
+      "3rd Year",
+      "4th Year"
     ],
     "eligible_states": [
       "All India"
     ],
     "eligible_categories": [
-      "All",
-      "General",
-      "OBC",
-      "SC",
-      "ST",
-      "EWS"
+      "All"
     ],
     "gender_requirement": "All",
     "min_marks_percent": 60,
-    "income_limit": 250000,
-    "deadline": "2026-12-20",
-    "description": "CSR initiative of Tata Capital supporting economically weaker students who scored at least 60% in their preceding exam, covering up to 80% of tuition fees (from ₹10,000 to ₹1,00,000 depending on degree stream).",
-    "apply_link": "https://www.buddy4study.com/page/tata-capital-pankh-scholarship-programme",
-    "official_source_url": "https://www.buddy4study.com/page/tata-capital-pankh-scholarship-programme",
+    "income_limit": 400000,
+    "deadline": "2026-12-31",
+    "description": "Tata Capital CSR support for Classes 11–12 and eligible general undergraduate, diploma and ITI students in recognized institutions. At least 60% in the preceding class, semester or academic year; parental income at most ₹4 lakh. Awards depend on actual tuition and marks.",
+    "apply_link": "https://www.buddy4study.com/page/the-tata-capital-pankh-scholarship-programme",
+    "official_source_url": "https://www.buddy4study.com/article/the-tata-capital-pankh-scholarship",
     "tags": [
       "private",
       "tata",
@@ -873,37 +867,50 @@
       "need-based",
       "new"
     ],
-    "amount": 50000,
-    "annual_amount_numeric": 50000,
-    "source_portal": "Tata Capital & Buddy4Study",
+    "amount": 18000,
+    "annual_amount_numeric": 18000,
+    "source_portal": "Buddy4Study (programme operator)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-11-04",
-    "application_status": "Closed",
+    "last_verified_at": "2026-12-28",
+    "application_status": "Open",
     "isNew": true,
     "publishedAt": "2026-10-12",
     "required_documents": [
-      "Previous Academic Year Mark Sheet (minimum 60% marks)",
-      "Government-issued Income Certificate (≤ ₹2.5 Lakh/year)",
-      "Current Year Admission Proof & College Fee Receipt",
-      "Student Bank Account Passbook & Photograph"
+      "Government identity proof and recent photograph",
+      "Preceding marksheet or grade card",
+      "Parental income proof",
+      "Admission proof and current academic year fee receipt",
+      "Applicant or parent's bank account proof",
+      "Applicable disability or caste certificate"
     ],
     "application_steps": [
-      "Visit the official Tata Capital Pankh Scholarship page on Buddy4Study.",
-      "Select your category (General Graduation / Professional Engineering & Medical / Diploma).",
-      "Fill in the online form, upload mark sheets and fee receipts, and complete the telephonic interview if shortlisted."
+      "Open the programme on Buddy4Study and select the appropriate track.",
+      "Sign in, complete the application and upload the relevant documents.",
+      "Review the application and submit by the confirmed deadline."
     ],
-    "combinable_rules": "Can be used alongside partial state fee concessions provided total reimbursement does not exceed 100% of annual tuition fees.",
-    "amount_label": "Up to 80% of Tuition Fees (₹10,000 to ₹1,00,000)",
-    "link": "https://www.buddy4study.com/page/tata-capital-pankh-scholarship-programme",
+    "combinable_rules": "Check programme terms regarding other awards.",
+    "amount_label": "Up to ₹18,000 (UG/diploma/ITI); up to ₹15,000 (Class 11–12), subject to fee and marks",
+    "link": "https://www.buddy4study.com/page/the-tata-capital-pankh-scholarship-programme",
     "region": "All India",
-    "level": "Class 11-12, Diploma, General & Professional UG",
-    "field_of_study": "Bachelors, Diploma, Engineering, Medical, Commerce, Arts, Science",
+    "level": "Class 11–12, general UG, diploma or ITI",
+    "field_of_study": "General graduation, diploma, ITI (check exact track)",
     "eligibility": {
-      "description": "CSR initiative of Tata Capital supporting economically weaker students who scored at least 60% in their preceding exam, covering up to 80% of tuition fees (from ₹10,000 to ₹1,00,000 depending on degree stream).",
+      "description": "Tata Capital CSR support for Classes 11–12 and eligible general undergraduate, diploma and ITI students in recognized institutions. At least 60% in the preceding class, semester or academic year; parental income at most ₹4 lakh. Awards depend on actual tuition and marks.",
       "minMarks": 60,
-      "maxIncome": 250000
+      "maxIncome": 400000
     },
-    "isExpired": true
+    "isExpired": false,
+    "manual_eligibility_notes": "General graduation, diploma or ITI tracks; verify the exact institution/course, score-dependent fee reimbursement and employee-child exclusion. Do not assume professional engineering or medicine degree eligibility.",
+    "groundingSources": [
+      {
+        "title": "Programme operator update (26 December 2026)",
+        "uri": "https://www.buddy4study.com/article/the-tata-capital-pankh-scholarship"
+      },
+      {
+        "title": "Programme application page",
+        "uri": "https://www.buddy4study.com/page/the-tata-capital-pankh-scholarship-programme"
+      }
+    ]
   },
   {
     "id": 13,
@@ -1678,7 +1685,7 @@
     "annual_amount_numeric": 150000,
     "source_portal": "National Scholarship Portal",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-27",
+    "last_verified_at": "2026-12-28",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -1754,7 +1761,7 @@
     "annual_amount_numeric": 30000,
     "source_portal": "Buddy4Study (programme operator)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-27",
+    "last_verified_at": "2026-12-28",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -1785,7 +1792,7 @@
       },
       {
         "title": "Programme application page",
-        "uri": "https://www.buddy4study.com/page/sml-unnati-scholarship-2026-27"
+        "uri": "https://www.buddy4study.com/page/sml-mahindra-scholarship-program"
       }
     ],
     "eligibility": {
@@ -1851,7 +1858,7 @@
     ],
     "combinable_rules": "Other Central, State or AICTE scholarships are not permitted. The official guidelines contain additional conditions.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-27",
+    "last_verified_at": "2026-12-28",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -1934,7 +1941,7 @@
     ],
     "combinable_rules": "Check the provider’s terms regarding other awards.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-27",
+    "last_verified_at": "2026-12-28",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -1949,6 +1956,309 @@
       "description": "Merit-cum-means support for women, transgender students, persons with disabilities, and SC/ST students in specified commerce, finance, management, statistics and related professional fields.",
       "minMarks": 0,
       "maxIncome": 500000
+    }
+  },
+  {
+    "id": 27,
+    "title": "Nagaland State Technical Scholarship 2026-27",
+    "provider": "Government of Nagaland, Directorate of Technical Education",
+    "category": "Government",
+    "provider_type": "State Government",
+    "eligible_courses": [
+      "Diploma",
+      "Engineering",
+      "Masters"
+    ],
+    "education_level": "Diploma, UG or PG in recognized engineering courses",
+    "level": "Diploma, UG or PG in recognized engineering courses",
+    "field_of_study": "Diploma, Engineering, Masters",
+    "eligible_states": [
+      "Nagaland"
+    ],
+    "region": "Nagaland",
+    "eligible_categories": [
+      "ST"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 0,
+    "income_limit": 0,
+    "deadline": "2027-01-30",
+    "description": "Fresh and renewal support for Scheduled Tribe students from Nagaland studying engineering diploma, undergraduate or postgraduate courses in recognized institutions in India. The Directorate's 4 December notice extends both online and hard-copy submission to 30 January 2027.",
+    "apply_link": "https://scholarship.nagaland.gov.in/login",
+    "link": "https://scholarship.nagaland.gov.in/login",
+    "official_source_url": "https://scholarship.nagaland.gov.in/posts/10/download",
+    "source_portal": "Government of Nagaland Common Scholarship Portal",
+    "tags": [
+      "government",
+      "verified",
+      "nagaland",
+      "technical",
+      "engineering"
+    ],
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "amount_label": "Check official guidelines for award amount",
+    "required_documents": [
+      "Aadhaar/DigiLocker identity verification",
+      "Applicant's Aadhaar-seeded bank account",
+      "Hard copy of completed application and scheme-specific documents"
+    ],
+    "application_steps": [
+      "Visit the Nagaland Common Scholarship Portal, register or sign in.",
+      "Select State Technical Scholarship and confirm fresh or renewal eligibility.",
+      "Complete the online application and submit its hard copy to the Directorate by 30 January 2027."
+    ],
+    "combinable_rules": "The common portal permits one scholarship application at a time; confirm current scheme-specific award restrictions.",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-28",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "manual_eligibility_notes": "Check ST status, Nagaland domicile, AICTE/Council of Architecture recognition and the Directorate's document list; the extension notice does not state a fixed amount, marks or income threshold.",
+    "groundingSources": [
+      {
+        "title": "Current-cycle official notice",
+        "uri": "https://scholarship.nagaland.gov.in/posts/10/download"
+      },
+      {
+        "title": "Active scholarship listing",
+        "uri": "https://scholarship.nagaland.gov.in/"
+      },
+      {
+        "title": "Directorate eligibility announcement",
+        "uri": "https://ipr.nagaland.gov.in/index.php/dote-informs-on-state-technical-scholarship"
+      }
+    ],
+    "eligibility": {
+      "description": "Fresh and renewal support for Scheduled Tribe students from Nagaland studying engineering diploma, undergraduate or postgraduate courses in recognized institutions in India. The Directorate's 4 December notice extends both online and hard-copy submission to 30 January 2027.",
+      "minMarks": 0,
+      "maxIncome": 0
+    }
+  },
+  {
+    "id": 28,
+    "title": "Nagaland State Agriculture Scholarship 2026-27",
+    "provider": "Government of Nagaland, Directorate of Agriculture",
+    "category": "Government",
+    "provider_type": "State Government",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Science"
+    ],
+    "education_level": "B.Sc. or M.Sc. Agriculture",
+    "level": "B.Sc. or M.Sc. Agriculture",
+    "field_of_study": "Bachelors, Masters, Science",
+    "eligible_states": [
+      "Nagaland"
+    ],
+    "region": "Nagaland",
+    "eligible_categories": [
+      "All"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 0,
+    "income_limit": 0,
+    "deadline": "2027-01-31",
+    "description": "For inhabitants of Nagaland studying B.Sc. or M.Sc. Agriculture at eligible institutions with a valid AISHE/UDISE code, provided they passed their last examination and do not receive another scholarship.",
+    "apply_link": "https://scholarship.nagaland.gov.in/login",
+    "link": "https://scholarship.nagaland.gov.in/login",
+    "official_source_url": "https://scholarship.nagaland.gov.in/uploaded-documents/66722/view",
+    "source_portal": "Government of Nagaland Common Scholarship Portal",
+    "tags": [
+      "government",
+      "verified",
+      "nagaland",
+      "agriculture"
+    ],
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "amount_label": "Award amount not specified in the current guideline",
+    "required_documents": [
+      "Class X admit card (fresh applicants)",
+      "Prior semester progress report",
+      "Institution admission receipt",
+      "Scheduled Tribe and Indigenous Inhabitant certificates (fresh applications, check guideline)",
+      "Applicant's Aadhaar-seeded bank passbook or statement",
+      "Institution verification form, Annexure I"
+    ],
+    "application_steps": [
+      "Register/sign into the Nagaland Common Scholarship Portal.",
+      "Choose State Agriculture Scholarship and the appropriate fresh/renewal category.",
+      "Upload applicable documents, review carefully, and submit by 31 January 2027."
+    ],
+    "combinable_rules": "Applicants must not be receiving another scholarship.",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-28",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "manual_eligibility_notes": "Confirm exact agriculture course, local inhabitant status, institution code, non-repeater status and the fresh/renewal document list. The guidelines list ST and indigenous certificates for fresh applicants; check with the Directorate if applicable. No numerical mark or income threshold is stated.",
+    "groundingSources": [
+      {
+        "title": "Current-cycle official notice",
+        "uri": "https://scholarship.nagaland.gov.in/uploaded-documents/66722/view"
+      },
+      {
+        "title": "Open scheme and student application portal",
+        "uri": "https://scholarship.nagaland.gov.in/"
+      }
+    ],
+    "eligibility": {
+      "description": "For inhabitants of Nagaland studying B.Sc. or M.Sc. Agriculture at eligible institutions with a valid AISHE/UDISE code, provided they passed their last examination and do not receive another scholarship.",
+      "minMarks": 0,
+      "maxIncome": 0
+    }
+  },
+  {
+    "id": 29,
+    "title": "Nagaland State Horticulture Scholarship 2026-27",
+    "provider": "Government of Nagaland, Directorate of Horticulture",
+    "category": "Government",
+    "provider_type": "State Government",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Science",
+      "PhD"
+    ],
+    "education_level": "B.Sc., M.Sc. or Ph.D. Horticulture",
+    "level": "B.Sc., M.Sc. or Ph.D. Horticulture",
+    "field_of_study": "Bachelors, Masters, Science, PhD",
+    "eligible_states": [
+      "Nagaland"
+    ],
+    "region": "Nagaland",
+    "eligible_categories": [
+      "All"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 0,
+    "income_limit": 0,
+    "deadline": "2027-01-31",
+    "description": "For indigenous inhabitants of Nagaland pursuing horticulture studies at recognized institutions. The official 2026-27 notice requires both online submission and hard copy by 31 January 2027, with an SBI bank account.",
+    "apply_link": "https://scholarship.nagaland.gov.in/login",
+    "link": "https://scholarship.nagaland.gov.in/login",
+    "official_source_url": "https://scholarship.nagaland.gov.in/uploaded-documents/56712/view",
+    "source_portal": "Government of Nagaland Common Scholarship Portal",
+    "tags": [
+      "government",
+      "verified",
+      "nagaland",
+      "horticulture"
+    ],
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "amount_label": "Course-dependent: ₹24,400 B.Sc., ₹26,900 M.Sc., ₹32,400 Ph.D. per annum in the published guideline",
+    "required_documents": [
+      "Applicable Class X admit card and academic marksheets",
+      "Current admission receipt and bonafide/institutional verification form",
+      "Indigenous, residence and ST certificate for fresh applicants as listed",
+      "Aadhaar copy and SBI bank passbook first-page copy"
+    ],
+    "application_steps": [
+      "Sign into the Common Scholarship Portal and select State Horticulture Scholarship.",
+      "Submit the online application with required fresh or renewal documents.",
+      "Submit the completed hard copy to the Directorate by 31 January 2027."
+    ],
+    "combinable_rules": "Cannot receive other scholarship or stipend financial assistance under the guideline.",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-28",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "manual_eligibility_notes": "Verify indigenous domicile, exact horticulture course, UGC-recognized institution and current approved rate. The guideline gives different course rates and lists ST/indigenous documents for fresh applicants; confirm the applicable category. No fixed income or marks threshold stated.",
+    "groundingSources": [
+      {
+        "title": "Current-cycle official notice",
+        "uri": "https://scholarship.nagaland.gov.in/uploaded-documents/56712/view"
+      },
+      {
+        "title": "Active schemes listing",
+        "uri": "https://scholarship.nagaland.gov.in/"
+      }
+    ],
+    "eligibility": {
+      "description": "For indigenous inhabitants of Nagaland pursuing horticulture studies at recognized institutions. The official 2026-27 notice requires both online submission and hard copy by 31 January 2027, with an SBI bank account.",
+      "minMarks": 0,
+      "maxIncome": 0
+    }
+  },
+  {
+    "id": 30,
+    "title": "GSK Scholars Programme 2026-27",
+    "provider": "GlaxoSmithKline Pharmaceuticals Ltd.",
+    "category": "Private",
+    "provider_type": "PSU / Corporate CSR",
+    "eligible_courses": [
+      "Medical"
+    ],
+    "education_level": "First-year MBBS at government medical colleges",
+    "level": "First-year MBBS at government medical colleges",
+    "field_of_study": "Medical",
+    "academic_years": [
+      "1st Year"
+    ],
+    "eligible_states": [
+      "All India"
+    ],
+    "region": "All India",
+    "eligible_categories": [
+      "All"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 65,
+    "income_limit": 599999,
+    "deadline": "2027-01-10",
+    "description": "CSR scholarship for Indian first-year MBBS students at government medical colleges who scored at least 65% in Class 12 and whose annual parental income is strictly below ₹6 lakh. Assistance up to ₹1 lakh per year for up to 4.5 years, subject to programme selection.",
+    "apply_link": "https://www.buddy4study.com/page/gsk-scholars-programme",
+    "link": "https://www.buddy4study.com/page/gsk-scholars-programme",
+    "official_source_url": "https://www.buddy4study.com/article/gsk-scholars-programme",
+    "source_portal": "Buddy4Study (programme operator)",
+    "tags": [
+      "private",
+      "verified",
+      "medical",
+      "mbbs"
+    ],
+    "amount": 100000,
+    "annual_amount_numeric": 100000,
+    "amount_label": "Up to ₹1,00,000/year, for up to 4.5 years",
+    "required_documents": [
+      "Government identity proof",
+      "Current-year college enrolment proof",
+      "First-year MBBS fee receipts",
+      "Parental income proof",
+      "Class 10 and Class 12 marksheets",
+      "Applicant bank details and recent photograph",
+      "Applicable parent death or disability certificate"
+    ],
+    "application_steps": [
+      "Open the GSK programme on Buddy4Study and sign in.",
+      "Complete the first-year MBBS application and upload documents.",
+      "Review the form and submit by 10 January 2027."
+    ],
+    "combinable_rules": "Check programme terms for other awards.",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-28",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "manual_eligibility_notes": "Income must be strictly below ₹6,00,000, not equal to it. Confirm Indian nationality, first-year MBBS at a government medical college, Class 12 marks (not current-semester marks), and employee-child exclusion.",
+    "groundingSources": [
+      {
+        "title": "Current-cycle official notice",
+        "uri": "https://www.buddy4study.com/article/gsk-scholars-programme"
+      },
+      {
+        "title": "Programme application page",
+        "uri": "https://www.buddy4study.com/page/gsk-scholars-programme"
+      }
+    ],
+    "eligibility": {
+      "description": "CSR scholarship for Indian first-year MBBS students at government medical colleges who scored at least 65% in Class 12 and whose annual parental income is strictly below ₹6 lakh. Assistance up to ₹1 lakh per year for up to 4.5 years, subject to programme selection.",
+      "minMarks": 65,
+      "maxIncome": 599999
     }
   }
 ]
