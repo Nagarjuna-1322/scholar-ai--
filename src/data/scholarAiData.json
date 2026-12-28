@@ -2208,7 +2208,7 @@
     ],
     "gender_requirement": "All",
     "min_marks_percent": 65,
-    "income_limit": 599999,
+    "income_limit": 0,
     "deadline": "2027-01-10",
     "description": "CSR scholarship for Indian first-year MBBS students at government medical colleges who scored at least 65% in Class 12 and whose annual parental income is strictly below ₹6 lakh. Assistance up to ₹1 lakh per year for up to 4.5 years, subject to programme selection.",
     "apply_link": "https://www.buddy4study.com/page/gsk-scholars-programme",
@@ -2244,7 +2244,7 @@
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
-    "manual_eligibility_notes": "Income must be strictly below ₹6,00,000, not equal to it. Confirm Indian nationality, first-year MBBS at a government medical college, Class 12 marks (not current-semester marks), and employee-child exclusion.",
+    "manual_eligibility_notes": "Verify annual parental income strictly below ₹6,00,000 (not equal). The profile only supports inclusive ceilings, so this requirement is checked manually. Confirm Indian nationality, first-year MBBS at a government medical college, Class 12 marks (not current-semester marks), and employee-child exclusion.",
     "groundingSources": [
       {
         "title": "Current-cycle official notice",
@@ -2258,7 +2258,7 @@
     "eligibility": {
       "description": "CSR scholarship for Indian first-year MBBS students at government medical colleges who scored at least 65% in Class 12 and whose annual parental income is strictly below ₹6 lakh. Assistance up to ₹1 lakh per year for up to 4.5 years, subject to programme selection.",
       "minMarks": 65,
-      "maxIncome": 599999
+      "maxIncome": 0
     }
   }
 ]
