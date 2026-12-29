@@ -2506,7 +2506,7 @@
       "need-based",
       "verified"
     ],
-    "amount": 30000,
+    "amount": 0,
     "annual_amount_numeric": 0,
     "amount_label": "Up to ₹30,000 one-time",
     "required_documents": [
@@ -2527,7 +2527,7 @@
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
-    "manual_eligibility_notes": "Confirm board exam year (Class 10 passed in 2026 or Class 12 in 2025/2026), current admission, previous class marks, and source-specific terms. Preference for government school graduates, persons with disabilities, students from Northeast or aspirational districts.",
+    "manual_eligibility_notes": "Confirm board exam year (Class 10 passed in 2026 or Class 12 in 2025/2026), current admission, previous class marks, and source-specific terms. Preference for government school graduates, persons with disabilities, students from Northeast or aspirational districts. The award is one-time, not recurring; excluded from annual award estimates.",
     "groundingSources": [
       {
         "title": "Provider's current programme information",
