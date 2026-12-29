@@ -34,7 +34,7 @@
       "Minority"
     ],
     "gender_requirement": "All",
-    "min_marks_percent": 80,
+    "min_marks_percent": 0,
     "income_limit": 450000,
     "deadline": "2026-12-31",
     "description": "Central government scheme implemented through the National Scholarship Portal (NSP) supporting meritorious students above the 80th percentile in Class 12 pursuing regular higher education degrees.",
@@ -46,14 +46,14 @@
       "central",
       "nsp"
     ],
-    "amount": 20000,
-    "annual_amount_numeric": 20000,
+    "amount": 0,
+    "annual_amount_numeric": 0,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-28",
+    "last_verified_at": "2026-12-29",
     "application_status": "Open",
     "required_documents": [
-      "Class 12 Mark Sheet (minimum 80th percentile)",
+      "Class 12 marksheet and board-percentile eligibility (fresh applicants)",
       "Family Income Certificate (≤ ₹4.5 Lakh/year)",
       "Bonafide Student Certificate from Institution",
       "Aadhaar-seeded Bank Account Passbook",
@@ -65,18 +65,29 @@
       "Enter academic details from Class 12 board examination and current college AISHE code.",
       "Upload income certificate and bonafide certificate, then submit for Institute Nodal Officer (INO) verification."
     ],
-    "combinable_rules": "Students receiving this scholarship cannot hold any other Central or State Government scholarship simultaneously, though fee waivers from institutions are permitted.",
-    "amount_label": "₹20,000 / year",
+    "combinable_rules": "Guidelines exclude applicants receiving other merit or state scholarships, fee waiver or reimbursement schemes. Confirm applicable scheme restrictions.",
+    "amount_label": "₹12,000–₹20,000/year by course and year",
     "link": "https://scholarships.gov.in/Students",
     "region": "All India",
     "level": "Undergraduate & Postgraduate",
     "field_of_study": "Bachelors, Masters, Engineering, Medical, Science, Commerce, Arts",
     "eligibility": {
       "description": "Central government scheme implemented through the National Scholarship Portal (NSP) supporting meritorious students above the 80th percentile in Class 12 pursuing regular higher education degrees.",
-      "minMarks": 80,
+      "minMarks": 0,
       "maxIncome": 450000
     },
-    "isExpired": false
+    "isExpired": false,
+    "manual_eligibility_notes": "Fresh: above the 80th percentile of successful Class XII board candidates in the relevant stream, NOT a fixed 80% marks cutoff; regular recognized degree, no diploma/distance course. Renewal: at least 50% annual examination marks and 75% attendance; check renewal-specific application window. NSP student page lists an earlier renewal deadline. Award ₹12,000/year for first 3 UG years; ₹20,000 at PG level and years 4–5 of eligible five-year professional courses; B.Tech/B.Engg year 4 ₹20,000. Income certificate for fresh applicants.",
+    "groundingSources": [
+      {
+        "title": "Current scheme windows",
+        "uri": "https://scholarships.gov.in/All-Scholarships"
+      },
+      {
+        "title": "PM-USP CSSS guidelines",
+        "uri": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf"
+      }
+    ]
   },
   {
     "id": 2,
@@ -107,7 +118,7 @@
       "EWS"
     ],
     "gender_requirement": "Female",
-    "min_marks_percent": 60,
+    "min_marks_percent": 0,
     "income_limit": 800000,
     "deadline": "2026-12-31",
     "description": "AICTE flagship scheme providing ₹50,000 per annum to female students admitted to 1st year or 2nd year (lateral entry) of AICTE-approved technical degree or diploma institutions (up to two girls per family).",
@@ -124,7 +135,7 @@
     "annual_amount_numeric": 50000,
     "source_portal": "AICTE & National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-28",
+    "last_verified_at": "2026-12-29",
     "application_status": "Open",
     "isNew": true,
     "publishedAt": "2026-10-15",
@@ -142,7 +153,7 @@
       "Upload scanned copies of admission letter, income certificate, and parent declaration.",
       "Submit the online form and provide hard copies to your college AICTE nodal officer for Level-1 verification."
     ],
-    "combinable_rules": "Cannot be combined with other NSP central scholarships. Can be used alongside institutional merit tuition waivers.",
+    "combinable_rules": "The AICTE guidelines restrict other scholarships or financial assistance during the course; confirm the scheme-specific terms before accepting awards.",
     "amount_label": "₹50,000 / year",
     "link": "https://scholarships.gov.in/Students",
     "region": "All India",
@@ -150,10 +161,25 @@
     "field_of_study": "Bachelors, Diploma, Engineering, Technology",
     "eligibility": {
       "description": "AICTE flagship scheme providing ₹50,000 per annum to female students admitted to 1st year or 2nd year (lateral entry) of AICTE-approved technical degree or diploma institutions (up to two girls per family).",
-      "minMarks": 60,
+      "minMarks": 0,
       "maxIncome": 800000
     },
-    "isExpired": false
+    "isExpired": false,
+    "manual_eligibility_notes": "Fresh applicants: first year or lateral entry to second year of an AICTE-approved technical degree/diploma, maximum two girls per family. Guidelines do not prescribe a fixed minimum marks percentage. Renewal requires promotion and passing certificate; confirm admission-gap, award restrictions and selection rules in the linked programme guidelines.",
+    "groundingSources": [
+      {
+        "title": "Current NSP scheme windows",
+        "uri": "https://scholarships.gov.in/All-Scholarships"
+      },
+      {
+        "title": "Pragati degree guidelines",
+        "uri": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf"
+      },
+      {
+        "title": "Pragati diploma guidelines",
+        "uri": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf"
+      }
+    ]
   },
   {
     "id": 3,
@@ -184,7 +210,7 @@
       "EWS"
     ],
     "gender_requirement": "All",
-    "min_marks_percent": 50,
+    "min_marks_percent": 0,
     "income_limit": 800000,
     "disability_required": true,
     "deadline": "2026-12-31",
@@ -202,7 +228,7 @@
     "annual_amount_numeric": 50000,
     "source_portal": "National Scholarship Portal & AICTE",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-28",
+    "last_verified_at": "2026-12-29",
     "application_status": "Open",
     "required_documents": [
       "UDID / Disability Certificate (≥ 40% disability issued by competent medical authority)",
@@ -217,7 +243,7 @@
       "Upload required academic, disability, and income certificates.",
       "Submit and track Institute Nodal Officer verification on NSP."
     ],
-    "combinable_rules": "Cannot be combined with other central NSP schemes.",
+    "combinable_rules": "The AICTE guidelines restrict other scholarships or financial assistance during the course; confirm the scheme-specific terms before accepting awards.",
     "amount_label": "₹50,000 / year",
     "link": "https://scholarships.gov.in/Students",
     "region": "All India",
@@ -225,10 +251,25 @@
     "field_of_study": "Bachelors, Diploma, Engineering, Technology",
     "eligibility": {
       "description": "Government scheme supporting specially-abled students having not less than 40% disability who are admitted to first year or lateral entry second year of technical degree/diploma courses in AICTE-approved institutions.",
-      "minMarks": 50,
+      "minMarks": 0,
       "maxIncome": 800000
     },
-    "isExpired": false
+    "isExpired": false,
+    "manual_eligibility_notes": "Fresh applicants: first year or lateral entry to second year of an AICTE-approved technical degree/diploma, disability at least 40%. Guidelines do not prescribe a fixed minimum marks percentage. Renewal requires promotion and passing certificate; confirm admission-gap, award restrictions and selection rules in the linked programme guidelines.",
+    "groundingSources": [
+      {
+        "title": "Current NSP scheme windows",
+        "uri": "https://scholarships.gov.in/All-Scholarships"
+      },
+      {
+        "title": "Saksham degree guidelines",
+        "uri": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf"
+      },
+      {
+        "title": "Saksham diploma guidelines",
+        "uri": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf"
+      }
+    ]
   },
   {
     "id": 4,
@@ -438,7 +479,7 @@
     "annual_amount_numeric": 96000,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-28",
+    "last_verified_at": "2026-12-29",
     "application_status": "Open",
     "required_documents": [
       "Domicile Certificate of a North Eastern State (Assam, Meghalaya, Manipur, Mizoram, Tripura, Nagaland, Arunachal, Sikkim)",
@@ -588,7 +629,7 @@
     "annual_amount_numeric": 36000,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-28",
+    "last_verified_at": "2026-12-29",
     "application_status": "Open",
     "required_documents": [
       "Service Certificate / Ex-Serviceman Discharge Book of CAPF/Assam Rifles Personnel",
@@ -1550,20 +1591,21 @@
     "annual_amount_numeric": 0,
     "source_portal": "Sitaram Jindal Foundation Official Portal",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-27",
+    "last_verified_at": "2026-12-29",
     "application_status": "Open",
     "required_documents": [
-      "Previous Examination Mark Sheet (≥ 60% for Boys, ≥ 55% for Girls)",
-      "Income Certificate / BPL Card (≤ ₹4.0 Lakh/year for salaried, ≤ ₹2.5 Lakh for others)",
-      "Certificate from College Principal regarding current fees and other scholarships",
-      "Hostel Warden Certificate (if claiming hosteller enhanced stipend)"
+      "Latest exam result and Class X marksheet, signed and sealed by institution; separate date-of-birth proof if needed",
+      "Income certificate or applicable salary certificate; BPL card permitted for PUC/ITI; parental death certificates for orphans",
+      "Admission and annual fees certificate, applicable hostel/accommodation certificates",
+      "Declaration of no other scholarship or fee reimbursement",
+      "Student bank passbook and disability certificate if applicable"
     ],
     "application_steps": [
-      "Download the prescribed Annexure application form from sitaramjindalfoundation.org.",
-      "Have the form endorsed and stamped by your College Principal.",
-      "Submit the completed application with attested documents to the Sitaram Jindal Foundation office."
+      "Open the foundation's official online portal and register or sign in.",
+      "Review the FAQ and programme-specific eligibility, gather documents endorsed by the institution.",
+      "Complete the online application with documents once during your course; review before submitting."
     ],
-    "combinable_rules": "Students must declare any other scholarship received on the Principal's endorsement form.",
+    "combinable_rules": "The official terms require a declaration that the student is not receiving other scholarships or fee reimbursement.",
     "amount_label": "Award depends on eligibility",
     "link": "https://app.sitaramjindalfoundation.org/",
     "region": "All India",
@@ -1575,7 +1617,7 @@
       "maxIncome": 0
     },
     "deadline_mode": "rolling",
-    "manual_eligibility_notes": "Official FAQ: no fixed deadline throughout academic year; final-year students excluded; maximum age 30; income cap ₹4 lakh for salaried families or ₹2.5 lakh for others. Check course-specific terms."
+    "manual_eligibility_notes": "Rolling throughout academic year; final-year students excluded; maximum age 30; family income cap ₹4 lakh for salaried employees or ₹2.5 lakh for others; one application per course. Check course-specific selection criteria."
   },
   {
     "id": 22,
@@ -1685,7 +1727,7 @@
     "annual_amount_numeric": 150000,
     "source_portal": "National Scholarship Portal",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-28",
+    "last_verified_at": "2026-12-29",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -1858,7 +1900,7 @@
     ],
     "combinable_rules": "Other Central, State or AICTE scholarships are not permitted. The official guidelines contain additional conditions.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-28",
+    "last_verified_at": "2026-12-29",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -1981,9 +2023,9 @@
     ],
     "gender_requirement": "All",
     "min_marks_percent": 0,
-    "income_limit": 0,
+    "income_limit": 800000,
     "deadline": "2027-01-30",
-    "description": "Fresh and renewal support for Scheduled Tribe students from Nagaland studying engineering diploma, undergraduate or postgraduate courses in recognized institutions in India. The Directorate's 4 December notice extends both online and hard-copy submission to 30 January 2027.",
+    "description": "Fresh and renewal support for indigenous Scheduled Tribe students of Nagaland pursuing AICTE- or Council of Architecture-recognized technical diploma, degree or master's courses. Annual family income must not exceed ₹8 lakh, certified by the district authority. Both online and hard-copy submissions are due by 30 January 2027.",
     "apply_link": "https://scholarship.nagaland.gov.in/login",
     "link": "https://scholarship.nagaland.gov.in/login",
     "official_source_url": "https://scholarship.nagaland.gov.in/posts/10/download",
@@ -2000,6 +2042,7 @@
     "amount_label": "Check official guidelines for award amount",
     "required_documents": [
       "Aadhaar/DigiLocker identity verification",
+      "Annual family income certificate issued by competent district authority (≤ ₹8 lakh)",
       "Applicant's Aadhaar-seeded bank account",
       "Hard copy of completed application and scheme-specific documents"
     ],
@@ -2010,11 +2053,11 @@
     ],
     "combinable_rules": "The common portal permits one scholarship application at a time; confirm current scheme-specific award restrictions.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-28",
+    "last_verified_at": "2026-12-29",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
-    "manual_eligibility_notes": "Check ST status, Nagaland domicile, AICTE/Council of Architecture recognition and the Directorate's document list; the extension notice does not state a fixed amount, marks or income threshold.",
+    "manual_eligibility_notes": "Confirm indigenous ST status, Nagaland domicile, AICTE/COA recognition, district-certified annual family income up to ₹8 lakh, DigiLocker registration and Aadhaar-seeded bank account. The notices do not state a fixed amount or marks cutoff.",
     "groundingSources": [
       {
         "title": "Current-cycle official notice",
@@ -2025,14 +2068,14 @@
         "uri": "https://scholarship.nagaland.gov.in/"
       },
       {
-        "title": "Directorate eligibility announcement",
-        "uri": "https://ipr.nagaland.gov.in/index.php/dote-informs-on-state-technical-scholarship"
+        "title": "Directorate eligibility notice (1 October 2026)",
+        "uri": "https://ipr.nagaland.gov.in/directorate-of-technical-education-informs-on-state-technical-scholarship-welfare-based-scheme"
       }
     ],
     "eligibility": {
-      "description": "Fresh and renewal support for Scheduled Tribe students from Nagaland studying engineering diploma, undergraduate or postgraduate courses in recognized institutions in India. The Directorate's 4 December notice extends both online and hard-copy submission to 30 January 2027.",
+      "description": "Fresh and renewal support for indigenous Scheduled Tribe students of Nagaland pursuing AICTE- or Council of Architecture-recognized technical diploma, degree or master's courses. Annual family income must not exceed ₹8 lakh, certified by the district authority. Both online and hard-copy submissions are due by 30 January 2027.",
       "minMarks": 0,
-      "maxIncome": 0
+      "maxIncome": 800000
     }
   },
   {
@@ -2259,6 +2302,246 @@
       "description": "CSR scholarship for Indian first-year MBBS students at government medical colleges who scored at least 65% in Class 12 and whose annual parental income is strictly below ₹6 lakh. Assistance up to ₹1 lakh per year for up to 4.5 years, subject to programme selection.",
       "minMarks": 65,
       "maxIncome": 0
+    }
+  },
+  {
+    "id": 31,
+    "title": "Post-Matric Scholarship for Students with Benchmark Disabilities 2026-27",
+    "provider": "Department of Empowerment of Persons with Disabilities (Government of India)",
+    "category": "Government",
+    "provider_type": "Central Government",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Diploma",
+      "Engineering",
+      "Medical",
+      "Science",
+      "Commerce",
+      "Arts"
+    ],
+    "education_level": "Class XI to recognized postgraduate degree/diploma",
+    "level": "Class XI to recognized postgraduate degree/diploma",
+    "field_of_study": "Bachelors, Masters, Diploma, Engineering, Medical, Science, Commerce, Arts",
+    "eligible_states": [
+      "All India"
+    ],
+    "region": "All India",
+    "eligible_categories": [
+      "All"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 0,
+    "income_limit": 250000,
+    "deadline": "2026-12-31",
+    "description": "For Indian students with benchmark disability of 40% or more studying recognized post-secondary courses up to master's level; parental income ceiling ₹2.5 lakh. Actual admission/tuition reimbursement up to ₹1.40 lakh per year, plus eligible fee and living allowances.",
+    "apply_link": "https://scholarships.gov.in/Students",
+    "link": "https://scholarships.gov.in/Students",
+    "official_source_url": "https://scholarships.gov.in/All-Scholarships",
+    "source_portal": "National Scholarship Portal (DEPwD)",
+    "tags": [
+      "government",
+      "disability",
+      "nsp",
+      "verified"
+    ],
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "amount_label": "Tuition up to ₹1.40 lakh/year + eligible allowances",
+    "required_documents": [
+      "Competent-authority disability certificate (at least 40%) and UDID/UDID enrolment",
+      "Aadhaar biometric authentication; NSP OTR",
+      "Parent/guardian income certificate",
+      "Photograph, age proof, previous academic qualification",
+      "Tuition fee receipt and admission details"
+    ],
+    "application_steps": [
+      "Complete NSP One-Time Registration and sign in to the student portal.",
+      "Choose the matching DEPwD scholarship, confirm course and institution eligibility, and upload required documents.",
+      "Submit online by 31 December 2026 and track institute/nodal verification."
+    ],
+    "combinable_rules": "No concurrent scholarship or stipend under the scheme guidelines.",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-29",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "manual_eligibility_notes": "Check recognized course, disability/UDID, at most two children with disabilities per family (twin exception), no repeat year, and detailed course exclusions. Employed applicants receive eligible fee reimbursement only if combined income meets cap. Award subject to available slots. No fixed academic marks cutoff in listed eligibility.",
+    "groundingSources": [
+      {
+        "title": "Student application timelines",
+        "uri": "https://scholarships.gov.in/All-Scholarships"
+      },
+      {
+        "title": "Official DEPwD guidelines dated 25 September 2024",
+        "uri": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf"
+      },
+      {
+        "title": "NSP student portal",
+        "uri": "https://scholarships.gov.in/Students"
+      }
+    ],
+    "eligibility": {
+      "description": "For Indian students with benchmark disability of 40% or more studying recognized post-secondary courses up to master's level; parental income ceiling ₹2.5 lakh. Actual admission/tuition reimbursement up to ₹1.40 lakh per year, plus eligible fee and living allowances.",
+      "minMarks": 0,
+      "maxIncome": 250000
+    },
+    "disability_required": true
+  },
+  {
+    "id": 32,
+    "title": "Top Class Education Scholarship for Students with Benchmark Disabilities 2026-27",
+    "provider": "Department of Empowerment of Persons with Disabilities (Government of India)",
+    "category": "Government",
+    "provider_type": "Central Government",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Diploma",
+      "Engineering",
+      "Medical",
+      "Science",
+      "Commerce",
+      "Arts"
+    ],
+    "education_level": "Regular UG/PG degree or diploma at notified institutions",
+    "level": "Regular UG/PG degree or diploma at notified institutions",
+    "field_of_study": "Bachelors, Masters, Diploma, Engineering, Medical, Science, Commerce, Arts",
+    "eligible_states": [
+      "All India"
+    ],
+    "region": "All India",
+    "eligible_categories": [
+      "All"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 0,
+    "income_limit": 800000,
+    "deadline": "2026-12-31",
+    "description": "For Indian students with benchmark disability of at least 40% pursuing regular graduate or postgraduate degree/diploma at DEPwD-notified institutes of excellence. Parental income ceiling ₹8 lakh. Actual admission/tuition reimbursement up to ₹1.90 lakh per year and eligible additional allowances.",
+    "apply_link": "https://scholarships.gov.in/Students",
+    "link": "https://scholarships.gov.in/Students",
+    "official_source_url": "https://scholarships.gov.in/All-Scholarships",
+    "source_portal": "National Scholarship Portal (DEPwD)",
+    "tags": [
+      "government",
+      "disability",
+      "nsp",
+      "verified"
+    ],
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "amount_label": "Tuition up to ₹1.90 lakh/year + eligible allowances",
+    "required_documents": [
+      "Competent-authority disability certificate (at least 40%) and UDID/UDID enrolment",
+      "Aadhaar biometric authentication; NSP OTR",
+      "Parent/guardian income certificate",
+      "Photograph, age proof, previous academic qualification",
+      "Tuition fee receipt and admission details"
+    ],
+    "application_steps": [
+      "Complete NSP One-Time Registration and sign in to the student portal.",
+      "Choose the matching DEPwD scholarship, confirm course and institution eligibility, and upload required documents.",
+      "Submit online by 31 December 2026 and track institute/nodal verification."
+    ],
+    "combinable_rules": "No concurrent scholarship or stipend under the scheme guidelines.",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-29",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "manual_eligibility_notes": "Check the annexure of notified institutes before applying; distance, part-time and weekend study excluded. Individual may receive this component only once; at most two children with disabilities per family (twin exception). No repeat-year award. Additional eligible allowances may include books, maintenance and first-year assistive aids/computer reimbursement. No fixed academic marks cutoff stated.",
+    "groundingSources": [
+      {
+        "title": "Student application timelines",
+        "uri": "https://scholarships.gov.in/All-Scholarships"
+      },
+      {
+        "title": "Official DEPwD guidelines dated 25 September 2024",
+        "uri": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf"
+      },
+      {
+        "title": "NSP student portal",
+        "uri": "https://scholarships.gov.in/Students"
+      }
+    ],
+    "eligibility": {
+      "description": "For Indian students with benchmark disability of at least 40% pursuing regular graduate or postgraduate degree/diploma at DEPwD-notified institutes of excellence. Parental income ceiling ₹8 lakh. Actual admission/tuition reimbursement up to ₹1.90 lakh per year and eligible additional allowances.",
+      "minMarks": 0,
+      "maxIncome": 800000
+    },
+    "disability_required": true
+  },
+  {
+    "id": 33,
+    "title": "Dr. Rajendra Prasad Scholarship Program 2026-27",
+    "provider": "Buddy4Study",
+    "category": "Private",
+    "provider_type": "Private Foundation",
+    "eligible_courses": [
+      "All"
+    ],
+    "education_level": "Class 10 passed in 2026 or Class 12 passed in 2025/2026",
+    "level": "Class 10 passed in 2026 or Class 12 passed in 2025/2026",
+    "field_of_study": "All",
+    "eligible_states": [
+      "All India"
+    ],
+    "region": "All India",
+    "eligible_categories": [
+      "All"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 65,
+    "income_limit": 800000,
+    "deadline": "2026-12-31",
+    "description": "Merit-cum-means support for Indian students who passed Class 10 in 2026 or Class 12 in 2025 or 2026, scored at least 65% in their previous class and have annual parental income up to ₹8 lakh. One-time award up to ₹30,000 based on fee structure.",
+    "apply_link": "https://www.buddy4study.com/page/dr-rajendra-prasad-scholarship-program",
+    "link": "https://www.buddy4study.com/page/dr-rajendra-prasad-scholarship-program",
+    "official_source_url": "https://www.buddy4study.com/article/dr-rajendra-prasad-scholarship",
+    "source_portal": "Buddy4Study (programme provider)",
+    "tags": [
+      "private",
+      "merit",
+      "need-based",
+      "verified"
+    ],
+    "amount": 30000,
+    "annual_amount_numeric": 0,
+    "amount_label": "Up to ₹30,000 one-time",
+    "required_documents": [
+      "Recent photograph and masked Aadhaar or government ID",
+      "Applicable Class 10 or Class 12 marksheet",
+      "Admission proof and fee receipt or official fee structure",
+      "Income certificate issued by competent authority",
+      "Applicant's bank details"
+    ],
+    "application_steps": [
+      "Open the official programme page and sign in or register.",
+      "Choose Apply Now then Start Application; check eligibility and upload the required documents.",
+      "Review the application and submit before 31 December 2026."
+    ],
+    "combinable_rules": "Confirm programme terms on other financial assistance.",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-29",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "manual_eligibility_notes": "Confirm board exam year (Class 10 passed in 2026 or Class 12 in 2025/2026), current admission, previous class marks, and source-specific terms. Preference for government school graduates, persons with disabilities, students from Northeast or aspirational districts.",
+    "groundingSources": [
+      {
+        "title": "Provider's current programme information",
+        "uri": "https://www.buddy4study.com/article/dr-rajendra-prasad-scholarship"
+      },
+      {
+        "title": "Programme application page",
+        "uri": "https://www.buddy4study.com/page/dr-rajendra-prasad-scholarship-program"
+      }
+    ],
+    "eligibility": {
+      "description": "Merit-cum-means support for Indian students who passed Class 10 in 2026 or Class 12 in 2025 or 2026, scored at least 65% in their previous class and have annual parental income up to ₹8 lakh. One-time award up to ₹30,000 based on fee structure.",
+      "minMarks": 65,
+      "maxIncome": 800000
     }
   }
 ]
