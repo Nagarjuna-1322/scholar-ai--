@@ -108,13 +108,17 @@ export function ScholarshipCard({
 
         {/* Scholarship Title */}
         <h3 className="font-editorial text-[19px] font-semibold leading-[26px] text-[#0f172a] group-hover:text-[#2563eb] transition-colors mb-1.5">
-          <button
-            type="button"
-            onClick={() => onViewDetails(scholarship.id)}
+          <a
+            href={`/scholarships/${scholarship.id}.html`}
+            onClick={event => {
+              if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+              event.preventDefault();
+              onViewDetails(scholarship.id);
+            }}
             className="text-left cursor-pointer focus-visible:outline-none focus-visible:underline"
           >
             {scholarship.title}
-          </button>
+          </a>
         </h3>
 
         {/* Provider */}

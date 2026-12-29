@@ -8,21 +8,25 @@ interface FooterProps {
 }
 
 export function Footer({ activeCount, onNavigate, onSelectTile }: FooterProps) {
+  const navigate = (screen: ScreenRoute) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    onNavigate(screen);
+  };
+
   return (
     <footer className="bg-[#0f172a] text-[#eff1f3] border-t border-slate-800">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
           {/* Institutional Brand Column */}
           <div className="md:col-span-5 space-y-4">
-            <button
-              type="button"
-              onClick={() => onNavigate('discover')}
+            <a href="/" onClick={navigate('discover')}
               className="font-editorial text-2xl font-bold tracking-[-0.015em] text-white hover:text-[#b4c5ff] transition-colors cursor-pointer"
             >
               ScholarAI
-            </button>
+            </a>
             <p className="text-sm leading-6 text-slate-300 max-w-sm">
-              Helping Indian students discover, compare, and track verified Central Government
+              Scholar AI helps Indian students discover, compare, and track Central Government
               (NSP), AICTE, State Portal, and Corporate CSR scholarships with transparent
               eligibility matching and free access to ScholarAI.
             </p>
@@ -38,22 +42,18 @@ export function Footer({ activeCount, onNavigate, onSelectTile }: FooterProps) {
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('discover')}
+                <a href="/" onClick={navigate('discover')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Discover Overview
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('browse')}
+                <a href="/browse.html" onClick={navigate('browse')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Browse All {activeCount} Active {activeCount === 1 ? 'Scheme' : 'Schemes'}
-                </button>
+                </a>
               </li>
               <li>
                 <button
@@ -83,13 +83,11 @@ export function Footer({ activeCount, onNavigate, onSelectTile }: FooterProps) {
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('portals')}
+                <a href="/portals.html" onClick={navigate('portals')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Official Indian Portals
-                </button>
+                </a>
               </li>
             </ul>
           </div>

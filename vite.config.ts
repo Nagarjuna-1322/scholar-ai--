@@ -18,15 +18,24 @@ export default defineConfig(() => {
           const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
           const paths = publicPages.map(page => page.path);
           if (new Set(paths).size !== paths.length) throw new Error('Duplicate public URL');
+          const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+          const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'ScholarAI', alternateName: 'Scholar AI', url: origin + '/' };
           for (const page of publicPages) {
-            if (page.path === '/') continue;
-            const file = path.join(out, page.path);
-            const title = page.title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+            const file = path.join(out, page.path === '/' ? 'index.html' : page.path);
+            const title = escape(page.title);
+            const description = escape(page.description);
+            const links = publicPages
+              .filter(p => p !== page && (p.screen !== 'detail' || page.screen === 'browse'))
+              .map(p => `<li><a href="${p.path}">${escape(p.title.split(' | ')[0])}</a></li>`).join('');
+            const preview = `<main><h1>${title}</h1><p>${description}</p><nav><ul>${links}</ul></nav></main>`;
             fs.mkdirSync(path.dirname(file), { recursive: true });
             fs.writeFileSync(file, html
               .replaceAll(origin + '/"', origin + page.path + '"')
               .replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
-              .replace(/(property="og:title" content=")[^"]*/, (_, prefix) => prefix + title));
+              .replace(/((?:property="og:title"|name="twitter:title") content=")[^"]*/g, (_, prefix) => prefix + title)
+              .replace(/((?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*/g, (_, prefix) => prefix + description)
+              .replace('<div id="root"></div>', () => `<div id="root">${preview}</div>`)
+              .replace('</head>', page.path === '/' ? `<script type="application/ld+json">${JSON.stringify(site)}</script></head>` : '</head>'));
           }
           const entries = paths.map(route => `  <url><loc>${origin}${route}</loc></url>`);
           fs.writeFileSync(path.join(out, 'sitemap.xml'), [

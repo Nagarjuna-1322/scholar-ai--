@@ -112,7 +112,7 @@ test('every open listing exposes a single official application action only below
   test.setTimeout(120_000);
   await page.goto('/');
   for (const scheme of active) {
-    const card = page.locator('article').filter({has:page.getByRole('button',{name:scheme.title,exact:true})});
+    const card = page.locator('article').filter({has:page.getByRole('link',{name:scheme.title,exact:true})});
     await expect(card.getByRole('link',{name:/Apply on official portal/i})).toHaveCount(0);
     await card.getByRole('button',{name:'View details',exact:true}).click();
     await expect(page.getByRole('heading',{name:scheme.title,exact:true,level:1})).toBeVisible();

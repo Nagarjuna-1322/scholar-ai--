@@ -108,6 +108,7 @@ export default function App() {
       history.replaceState(history.state, '', page.path + location.search);
     }
     document.title = page.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', origin + page.path);
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', origin + page.path);
   }, [currentScreen, selectedScholarshipId]);
