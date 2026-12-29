@@ -1,3 +1,4 @@
+import { origin, publicPages } from './publicPages';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, X } from 'lucide-react';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -46,6 +47,7 @@ const STORAGE_KEYS = {
   auth: 'scholar_ai_auth_v2',
 };
 
+const initialPage = publicPages.find(page => page.path === window.location.pathname) ?? publicPages[0];
 const PROTECTED_ROUTES = new Set<ScreenRoute>(['compare', 'tracker', 'eligibility']);
 
 const DEFAULT_FILTERS: FilterState = {
@@ -94,11 +96,22 @@ function loadWorkspaceValue<T>(key: string, fallback: T, uid?: string | null): T
 export default function App() {
   const [scholarships, setScholarships] = useState<Scholarship[]>(SCHOLARSHIPS);
 
-  const [currentScreen, setCurrentScreen] = useState<ScreenRoute>('discover');
+  const [currentScreen, setCurrentScreen] = useState<ScreenRoute>(initialPage.screen);
   const [previousScreen, setPreviousScreen] = useState<ScreenRoute>('browse');
   const [selectedScholarshipId, setSelectedScholarshipId] = useState<number>(
-    SCHOLARSHIPS[0]?.id ?? 1
+    initialPage.screen === 'detail' ? initialPage.id : SCHOLARSHIPS[0]?.id ?? 1
   );
+  useEffect(() => {
+    const page = publicPages.find(p => p.screen === currentScreen &&
+      (p.screen !== 'detail' || p.id === selectedScholarshipId)) ?? publicPages[0];
+    if (location.pathname !== page.path) {
+      history.replaceState(history.state, '', page.path + location.search);
+    }
+    document.title = page.title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', origin + page.path);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', origin + page.path);
+  }, [currentScreen, selectedScholarshipId]);
+
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
 
   const [savedApplications, setSavedApplications] = useState<SavedApplication[]>(() =>
@@ -143,7 +156,7 @@ export default function App() {
       setSavedApplications([]);
       setCompareIds([]);
       setFeePlan(emptyFeePlan());
-      setCurrentScreen('discover');
+      setCurrentScreen(screen => PROTECTED_ROUTES.has(screen) ? 'discover' : screen);
 
       if (!fbUser) {
         setProfile(emptyProfile());
