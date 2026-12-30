@@ -50,7 +50,7 @@
     "annual_amount_numeric": 0,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-29",
+    "last_verified_at": "2026-12-30",
     "application_status": "Open",
     "required_documents": [
       "Class 12 marksheet and board-percentile eligibility (fresh applicants)",
@@ -135,7 +135,7 @@
     "annual_amount_numeric": 50000,
     "source_portal": "AICTE & National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-29",
+    "last_verified_at": "2026-12-30",
     "application_status": "Open",
     "isNew": true,
     "publishedAt": "2026-10-15",
@@ -228,7 +228,7 @@
     "annual_amount_numeric": 50000,
     "source_portal": "National Scholarship Portal & AICTE",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-29",
+    "last_verified_at": "2026-12-30",
     "application_status": "Open",
     "required_documents": [
       "UDID / Disability Certificate (≥ 40% disability issued by competent medical authority)",
@@ -298,19 +298,15 @@
       "Telangana"
     ],
     "eligible_categories": [
-      "SC",
-      "ST",
-      "OBC",
-      "EWS",
-      "Minority"
+      "All"
     ],
     "gender_requirement": "All",
-    "min_marks_percent": 50,
-    "income_limit": 200000,
+    "min_marks_percent": 0,
+    "income_limit": 0,
     "deadline": "2027-03-31",
-    "description": "Official Telangana State ePASS Post-Matric Scholarship providing Reimbursement of Tuition Fee (RTF) and Maintenance Charges (MTF) for eligible SC, ST, BC, EBC, Minority, and Disabled students domiciled in Telangana.",
-    "apply_link": "https://telanganaepass.cgg.gov.in/epassonlinelinks.do",
-    "official_source_url": "https://telanganaepass.cgg.gov.in/epassonlinelinks.do",
+    "description": "Telangana ePASS post-matric fee reimbursement (RTF) and maintenance support (MTF) for eligible students. Eligibility and benefit vary by welfare department, course, admission route and income category.",
+    "apply_link": "https://telanganaepass.cgg.gov.in/epassonlinelinks.jsp",
+    "official_source_url": "https://telanganaepass.cgg.gov.in/epassonlinelinks.jsp",
     "tags": [
       "government",
       "state",
@@ -318,40 +314,52 @@
       "welfare",
       "post-matric"
     ],
-    "amount": 45000,
-    "annual_amount_numeric": 45000,
+    "amount": 0,
+    "annual_amount_numeric": 0,
     "source_portal": "Telangana ePASS Official Portal (telanganaepass.cgg.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-27",
+    "last_verified_at": "2026-12-30",
     "application_status": "Open",
     "isNew": true,
     "publishedAt": "2026-10-20",
     "required_documents": [
-      "MeeSeva Caste Certificate (SC / ST / BC / EBC / Minority)",
-      "MeeSeva Income Certificate (≤ ₹2.0 Lakh Rural/Urban as per category norms)",
-      "SSC (Class 10) Hall Ticket & Pass Memo",
-      "Bonafide Certificates for last 7 consecutive years of study (Residence proof)",
-      "CET Allotment Order (TG EAPCET / TG ICET / TG PGECET) for professional courses",
-      "College Bonafide & Tuition Fee Structure Certificate"
+      "SSC hall ticket and pass particulars",
+      "Aadhaar / EID as applicable",
+      "MeeSeva caste and income certificates as applicable",
+      "Seven-year study/bonafide certificate where required",
+      "Bank account proof and applicable admission or allotment documents"
     ],
     "application_steps": [
-      "Visit telanganaepass.cgg.gov.in and select 'Post Matric Scholarships Services'.",
-      "Click 'Fresh Registration (2026-27)' or 'Renewal Registration' and verify SSC details.",
-      "Enter MeeSeva Caste and Income Certificate transaction numbers for online validation.",
-      "Upload scanned copies of allotment order and bonafide certificate, then complete biometric authentication at MeeSeva/College."
+      "Open Post Matric Student Services and select your fresh or renewal registration route for 2026–27.",
+      "Review prerequisites; verify SSC, Aadhaar and applicable certificates.",
+      "Complete biometric authentication when required and fill in the submission details."
     ],
-    "combinable_rules": "Students claiming Telangana ePASS RTF/MTF cannot simultaneously draw Central Sector NSP maintenance allowances, though private CSR merit grants may be held subject to foundation rules.",
-    "amount_label": "100% Tuition Reimbursement + Monthly Maintenance",
-    "link": "https://telanganaepass.cgg.gov.in/epassonlinelinks.do",
+    "combinable_rules": "Check the applicable welfare department's rules on other financial assistance.",
+    "amount_label": "Eligible tuition reimbursement and maintenance (varies)",
+    "link": "https://telanganaepass.cgg.gov.in/epassonlinelinks.jsp",
     "region": "Telangana",
     "level": "Post-Matric (Intermediate, Diploma, UG, PG, Professional)",
     "field_of_study": "Bachelors, Masters, PhD, Diploma, Engineering, Medical, MBA, Pharmacy",
     "eligibility": {
-      "description": "Official Telangana State ePASS Post-Matric Scholarship providing Reimbursement of Tuition Fee (RTF) and Maintenance Charges (MTF) for eligible SC, ST, BC, EBC, Minority, and Disabled students domiciled in Telangana.",
-      "minMarks": 50,
-      "maxIncome": 200000
+      "description": "Telangana ePASS post-matric fee reimbursement (RTF) and maintenance support (MTF) for eligible students. Eligibility and benefit vary by welfare department, course, admission route and income category.",
+      "minMarks": 0,
+      "maxIncome": 0
     },
-    "manual_eligibility_notes": "Verify the department-specific fresh/renewal route and category, domicile, income and biometric requirements in ePASS."
+    "manual_eligibility_notes": "Verify department and admission eligibility, domicile and caste/disability documentation, category-specific annual income limit and rural/urban distinction. The BC welfare order lists ₹1.5 lakh rural and ₹2 lakh urban for BC post-matric; other departments have their own rules. Confirm actual reimbursement and maintenance rates. No single blanket 50% marks or full tuition guarantee.",
+    "groundingSources": [
+      {
+        "title": "Official student services and 2026–27 dates",
+        "uri": "https://telanganaepass.cgg.gov.in/epassonlinelinks.jsp"
+      },
+      {
+        "title": "Fresh registration prerequisites",
+        "uri": "https://telanganaepass.cgg.gov.in/FreshRegistration202627.do"
+      },
+      {
+        "title": "BC Welfare income ceiling order",
+        "uri": "https://telanganaepass.cgg.gov.in/downloads/G.O.Ms.No.298-BC%20WELFARE.pdf"
+      }
+    ]
   },
   {
     "id": 5,
@@ -462,10 +470,10 @@
       "EWS"
     ],
     "gender_requirement": "All",
-    "min_marks_percent": 60,
-    "income_limit": 450000,
+    "min_marks_percent": 0,
+    "income_limit": 0,
     "deadline": "2026-12-31",
-    "description": "Special UGC scheme awarding 10,000 fresh scholarships annually to students holding domicile of North Eastern states enrolled in general, technical, medical, or paramedical degree courses.",
+    "description": "UGC merit-based award for first regular undergraduate degree students with North-East domicile and Class 12 or equivalent from a recognized school in the North-East. Parental annual income must be strictly below ₹4.5 lakh; selection is state-wise merit based.",
     "apply_link": "https://scholarships.gov.in/Students",
     "official_source_url": "https://scholarships.gov.in/All-Scholarships",
     "tags": [
@@ -475,35 +483,50 @@
       "ugc",
       "nsp"
     ],
-    "amount": 96000,
-    "annual_amount_numeric": 96000,
+    "amount": 80000,
+    "annual_amount_numeric": 80000,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-29",
+    "last_verified_at": "2026-12-30",
     "application_status": "Open",
     "required_documents": [
-      "Domicile Certificate of a North Eastern State (Assam, Meghalaya, Manipur, Mizoram, Tripura, Nagaland, Arunachal, Sikkim)",
-      "Annual Family Income Certificate (≤ ₹4.5 Lakh/year)",
-      "Class 12 Mark Sheet",
-      "First-Year UG Admission Proof & Bonafide Certificate"
+      "Valid North-East domicile certificate",
+      "Parents' annual income certificate",
+      "Class 12 marksheet and admission proof",
+      "Aadhaar-linked KYC bank account"
     ],
     "application_steps": [
-      "Log in to the National Scholarship Portal (scholarships.gov.in) using OTR credentials.",
-      "Select UGC -> Ishan Uday Special Scholarship Scheme for North Eastern Region.",
-      "Upload NER Domicile Certificate, Income Certificate, and College Verification Form."
+      "Sign in to NSP with your OTR and select Ishan Uday.",
+      "Complete the online application and submit supporting documents to your college for verification, as required by the guidelines.",
+      "Submit before the student deadline and follow institute and state verification."
     ],
-    "combinable_rules": "Cannot be combined with any other central or state government scholarship on NSP.",
-    "amount_label": "₹8,000 / month (₹96,000 / year)",
+    "combinable_rules": "Declare any existing award; if selected, choose only one scholarship or monetary benefit.",
+    "amount_label": "₹8,000/month for 10 months (₹80,000/year)",
     "link": "https://scholarships.gov.in/Students",
     "region": "Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura",
     "level": "First-Year Undergraduate Degree",
     "field_of_study": "Bachelors, Engineering, Medical, Science, Arts, Commerce",
     "eligibility": {
-      "description": "Special UGC scheme awarding 10,000 fresh scholarships annually to students holding domicile of North Eastern states enrolled in general, technical, medical, or paramedical degree courses.",
-      "minMarks": 60,
-      "maxIncome": 450000
+      "description": "UGC merit-based award for first regular undergraduate degree students with North-East domicile and Class 12 or equivalent from a recognized school in the North-East. Parental annual income must be strictly below ₹4.5 lakh; selection is state-wise merit based.",
+      "minMarks": 0,
+      "maxIncome": 0
     },
-    "isExpired": false
+    "isExpired": false,
+    "manual_eligibility_notes": "Strict parental income below ₹4,50,000 (not equal). No fixed 60% minimum in linked guidelines; selection uses Class 12 merit. Confirm NER domicile and Class 12 schooling, first regular/full-time UG degree, no management-quota admission, and eligible institution with AISHE code. Renewals require successful progression and annual application.",
+    "groundingSources": [
+      {
+        "title": "Current-cycle NSP deadline",
+        "uri": "https://scholarships.gov.in/All-Scholarships"
+      },
+      {
+        "title": "UGC guidelines with 2026–27 institution criteria",
+        "uri": "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_ISHAN%20UDAY_2324.pdf"
+      },
+      {
+        "title": "UGC FAQ",
+        "uri": "https://scholarships.gov.in/public/FAQ/FAQ_Ishanuday.pdf?v=1"
+      }
+    ]
   },
   {
     "id": 7,
@@ -598,7 +621,8 @@
     ],
     "education_level": "Professional Degree (B.Tech, MBBS, MBA, B.Ed)",
     "academic_years": [
-      "1st Year"
+      "1st Year",
+      "2nd Year"
     ],
     "eligible_states": [
       "All India"
@@ -612,11 +636,11 @@
       "EWS"
     ],
     "gender_requirement": "All",
-    "min_marks_percent": 60,
-    "income_limit": 1200000,
+    "min_marks_percent": 0,
+    "income_limit": 0,
     "armed_forces_ward_only": true,
     "deadline": "2026-12-31",
-    "description": "Encourages technical and professional education for dependent wards and widows of Central Armed Police Forces (CAPF), Assam Rifles, and State Police personnel.",
+    "description": "Professional education support for eligible wards and widows of CAPF and Assam Rifles personnel. Fresh applicants require at least 60% in the minimum entry qualification; renewals require 50% each year. Separate NSP listing exists for wards of State/UT police personnel martyred in terror or Naxal attacks.",
     "apply_link": "https://scholarships.gov.in/Students",
     "official_source_url": "https://scholarships.gov.in/All-Scholarships",
     "tags": [
@@ -625,35 +649,50 @@
       "merit",
       "nsp"
     ],
-    "amount": 36000,
-    "annual_amount_numeric": 36000,
+    "amount": 0,
+    "annual_amount_numeric": 0,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-29",
+    "last_verified_at": "2026-12-30",
     "application_status": "Open",
     "required_documents": [
-      "Service Certificate / Ex-Serviceman Discharge Book of CAPF/Assam Rifles Personnel",
-      "Minimum 60% Marks in Minimum Entry Qualification (Class 12 / Graduation)",
-      "Bonafide Certificate from Professional College",
-      "Aadhaar-linked Bank Account Passbook"
+      "Service certificate for serving personnel, or applicable PPO/discharge/death/disability/gallantry award proof",
+      "Minimum entry qualification marksheet",
+      "Institution bonafide certificate",
+      "Aadhaar or EID and Aadhaar-seeded bank account"
     ],
     "application_steps": [
-      "Apply online via the National Scholarship Portal (scholarships.gov.in) under WARB, Ministry of Home Affairs.",
-      "Upload Service/Force certificate and Class 12 mark sheet.",
-      "Verify online through your institution and force welfare board."
+      "Open NSP and select the CAPF/Assam Rifles PMSS scheme under WARB.",
+      "Complete the form, upload applicable service and academic documents, and submit online.",
+      "Track institution and force verification in NSP."
     ],
-    "combinable_rules": "Cannot be combined with other NSP central scholarships.",
+    "combinable_rules": "Applicants receiving any other scholarship or stipend are not eligible under the PMSS FAQ.",
     "amount_label": "₹36,000 / year (Girls) | ₹30,000 / year (Boys)",
     "link": "https://scholarships.gov.in/Students",
     "region": "All India",
     "level": "Professional Degree (B.Tech, MBBS, MBA, B.Ed)",
     "field_of_study": "Bachelors, Engineering, Medical, Dental, MBA, B.Ed",
     "eligibility": {
-      "description": "Encourages technical and professional education for dependent wards and widows of Central Armed Police Forces (CAPF), Assam Rifles, and State Police personnel.",
-      "minMarks": 60,
-      "maxIncome": 1200000
+      "description": "Professional education support for eligible wards and widows of CAPF and Assam Rifles personnel. Fresh applicants require at least 60% in the minimum entry qualification; renewals require 50% each year. Separate NSP listing exists for wards of State/UT police personnel martyred in terror or Naxal attacks.",
+      "minMarks": 0,
+      "maxIncome": 0
     },
-    "isExpired": false
+    "isExpired": false,
+    "manual_eligibility_notes": "Verify exact service category, rank, ward/widow status and eligible first professional degree (Appendix I). Fresh 60% in entry qualification; renewal 50% annually. Second-year fresh applicants only if directly admitted via lateral entry. Maximum two children per family. No fixed income cap identified in the FAQ; check scheme specifications.",
+    "groundingSources": [
+      {
+        "title": "Current-cycle NSP deadline",
+        "uri": "https://scholarships.gov.in/All-Scholarships"
+      },
+      {
+        "title": "WARB PMSS FAQ",
+        "uri": "https://scholarships.gov.in/public/FAQ/FAQonPMSSS.pdf"
+      },
+      {
+        "title": "Official guidelines",
+        "uri": "https://scholarships.gov.in/public/schemeGuidelines/warb/PMSS_Guidelines_1197_3001-2023-24.pdf"
+      }
+    ]
   },
   {
     "id": 9,
@@ -1643,11 +1682,7 @@
       "Karnataka"
     ],
     "eligible_categories": [
-      "SC",
-      "ST",
-      "OBC",
-      "Minority",
-      "EWS"
+      "All"
     ],
     "gender_requirement": "All",
     "min_marks_percent": 0,
@@ -1666,13 +1701,14 @@
     "annual_amount_numeric": 0,
     "source_portal": "Karnataka SSP Official Portal (ssp.postmatric.karnataka.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-27",
+    "last_verified_at": "2026-12-30",
     "application_status": "Open",
     "required_documents": [
-      "Karnataka Caste & Income Certificate (RD Number starting with RD00...)",
-      "SATS ID / University Registration Number",
-      "College Fee Receipt & Hostel Certificate (for Vidyasiri)",
-      "e-Attestation ID for UG/PG documents (where required)"
+      "Aadhaar and Aadhaar-seeded bank account",
+      "Applicable caste, income or EWS certificate RD number",
+      "Class 10 registration and current educational institution registration number",
+      "NSP OTR for SC, ST and OBC students",
+      "Applicable UDID, counselling details and e-attestation documents"
     ],
     "application_steps": [
       "Create an account on ssp.postmatric.karnataka.gov.in using Aadhaar authentication.",
@@ -1691,7 +1727,7 @@
       "maxIncome": 0
     },
     "deadline_mode": "varies",
-    "manual_eligibility_notes": "Karnataka SSP post-matric deadlines vary: Minority Welfare Dec 30, Tribal/Backward Classes/Technical/Collegiate Dec 31, Social Welfare Jan 31, Medical Mar 31 and AYUSH May 31 (as listed Dec 27). Confirm your exact scheme and eligibility."
+    "manual_eligibility_notes": "Karnataka SSP post-matric deadlines by department (checked Dec 30): Minority Welfare Dec 30; Tribal, Backward Classes, Technical, Collegiate and Brahmin Development Board Dec 31; Social Welfare and Arya Vysya Jan 31; Medical Mar 31; AYUSH May 31. Disability Welfare closed Nov 30. Confirm current department and exact scheme in SSP."
   },
   {
     "id": 23,
@@ -1727,7 +1763,7 @@
     "annual_amount_numeric": 150000,
     "source_portal": "National Scholarship Portal",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-29",
+    "last_verified_at": "2026-12-30",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -1900,7 +1936,7 @@
     ],
     "combinable_rules": "Other Central, State or AICTE scholarships are not permitted. The official guidelines contain additional conditions.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-29",
+    "last_verified_at": "2026-12-30",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -2362,7 +2398,7 @@
     ],
     "combinable_rules": "No concurrent scholarship or stipend under the scheme guidelines.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-29",
+    "last_verified_at": "2026-12-30",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -2446,7 +2482,7 @@
     ],
     "combinable_rules": "No concurrent scholarship or stipend under the scheme guidelines.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-29",
+    "last_verified_at": "2026-12-30",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -2542,6 +2578,172 @@
       "description": "Merit-cum-means support for Indian students who passed Class 10 in 2026 or Class 12 in 2025 or 2026, scored at least 65% in their previous class and have annual parental income up to ₹8 lakh. One-time award up to ₹30,000 based on fee structure.",
       "minMarks": 65,
       "maxIncome": 800000
+    }
+  },
+  {
+    "id": 34,
+    "title": "Labour Welfare Scheme – Post-Matric Education Assistance for Workers’ Wards 2026-27",
+    "provider": "Ministry of Labour & Employment (Government of India)",
+    "category": "Government",
+    "provider_type": "Central Government",
+    "eligible_courses": [
+      "Bachelors",
+      "Masters",
+      "Diploma",
+      "Engineering",
+      "Medical",
+      "Science",
+      "Commerce",
+      "Arts",
+      "MBA",
+      "Law",
+      "ITI"
+    ],
+    "education_level": "Class 11–12, ITI, polytechnic, general and professional degree studies",
+    "field_of_study": "Regular post-matric studies at recognized government or government-aided institutions",
+    "income_limit": 252000,
+    "deadline": "2026-12-31",
+    "description": "Education assistance for wards of eligible beedi, cine, specified mine and mica workers with at least six months of service. Annual family income ceiling ₹2,52,000; first-attempt pass or promotion, regular recognized government/government-aided institution. Contract and home-based workers can qualify.",
+    "apply_link": "https://scholarships.gov.in/Students",
+    "official_source_url": "https://scholarships.gov.in/All-Scholarships",
+    "source_portal": "National Scholarship Portal (Ministry of Labour & Employment)",
+    "tags": [
+      "government",
+      "nsp",
+      "welfare",
+      "workers",
+      "verified"
+    ],
+    "amount_label": "₹3,000 (Class 11–12); ₹6,000 (ITI/polytechnic/general degree); ₹25,000 (eligible professional course) per year",
+    "required_documents": [
+      "Valid worker identity card for eligible parent",
+      "Income certificate from competent district/tehsil authority",
+      "Aadhaar or permitted EID/guardian Aadhaar for minor, linked active mobile number",
+      "DBT-enabled NPCI-mapped bank account",
+      "Academic and institution details for eligibility verification"
+    ],
+    "application_steps": [
+      "Sign in to NSP with OTR and choose the Labour Welfare post-matric scheme.",
+      "Complete the application with worker, income and academic eligibility information.",
+      "Submit online before Dec 31 and track verification."
+    ],
+    "combinable_rules": "The current linked welfare guidelines allow other merit and welfare scholarships subject to applicable scheme rules.",
+    "manual_eligibility_notes": "Confirm qualifying parent occupation (beedi, cine, specified iron/manganese/chrome ore, limestone/dolomite or mica), at least six months service, recognized government/aided institution, regular studies, promotion or first-attempt pass, no repeat year or disallowed second course at same level. Professional course category and admissions rules determine amount.",
+    "groundingSources": [
+      {
+        "title": "Current NSP student deadline",
+        "uri": "https://scholarships.gov.in/All-Scholarships"
+      },
+      {
+        "title": "Ministry guidelines linked by NSP",
+        "uri": "https://scholarships.gov.in/public/schemeGuidelines/Labour_Ministry_Guidelines_of_scholarhsips%20schemes.pdf"
+      },
+      {
+        "title": "NSP student portal",
+        "uri": "https://scholarships.gov.in/Students"
+      }
+    ],
+    "level": "Class 11–12, ITI, polytechnic, general and professional degree studies",
+    "region": "All India",
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 0,
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "link": "https://scholarships.gov.in/Students",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-30",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "eligibility": {
+      "description": "Education assistance for wards of eligible beedi, cine, specified mine and mica workers with at least six months of service. Annual family income ceiling ₹2,52,000; first-attempt pass or promotion, regular recognized government/government-aided institution. Contract and home-based workers can qualify.",
+      "minMarks": 0,
+      "maxIncome": 252000
+    }
+  },
+  {
+    "id": 35,
+    "title": "TSDPL Silver Jubilee Scholarship Program 2026-27",
+    "provider": "Tata Steel Downstream Products Limited",
+    "category": "Private",
+    "provider_type": "PSU / Corporate CSR",
+    "eligible_courses": [
+      "ITI",
+      "Diploma",
+      "Medical",
+      "Dental"
+    ],
+    "education_level": "ITI, Diploma, MBBS or BDS (any year)",
+    "field_of_study": "Technical/vocational ITI or Diploma; undergraduate MBBS/BDS",
+    "income_limit": 500000,
+    "deadline": "2027-01-02",
+    "description": "TSDPL supports eligible ITI/Diploma and MBBS/BDS students from families earning at most ₹5 lakh annually. Class 12 must have been completed in one of the programme's nine eligible locations; academic requirements differ by track.",
+    "apply_link": "https://www.buddy4study.com/page/tsdpl-silver-jubilee-scholarship-program",
+    "official_source_url": "https://www.buddy4study.com/article/tsdpl-silver-jubilee-scholarship",
+    "source_portal": "Buddy4Study (programme operator)",
+    "tags": [
+      "private",
+      "merit",
+      "need-based",
+      "diploma",
+      "medical",
+      "verified"
+    ],
+    "amount_label": "₹50,000 (ITI/Diploma) or ₹1,00,000 (MBBS/BDS) for one year",
+    "required_documents": [
+      "Recent photograph",
+      "Class 10 and 12 marksheets and passing certificates",
+      "Government-issued ID",
+      "Current-year admission proof",
+      "Family income proof",
+      "Applicant bank account details",
+      "Optional sports/extracurricular achievement certificates"
+    ],
+    "application_steps": [
+      "Open the linked TSDPL programme on Buddy4Study and select the applicable track.",
+      "Sign in, complete application details and attach the requested documents.",
+      "Review and submit by 2 January 2027."
+    ],
+    "combinable_rules": "Check exact programme terms for other awards and permitted academic expenses.",
+    "manual_eligibility_notes": "Class 12 schooling, not domicile, must be in Jamshedpur, Kalinganagar, Pantnagar, Faridabad, Pune, Chennai, Tada, Kolkata (Head Office) or Sanand. ITI/Diploma: recognized institution and at least 50% in Class 10. MBBS/BDS: at least 60% in both Classes 10 and 12. TSDPL/Buddy4Study employees' children excluded. Check programme track and schooling proof; course-specific one-year award not included in annual estimates.",
+    "groundingSources": [
+      {
+        "title": "Programme operator notice (10 December 2026)",
+        "uri": "https://www.buddy4study.com/article/tsdpl-silver-jubilee-scholarship"
+      },
+      {
+        "title": "Programme application page",
+        "uri": "https://www.buddy4study.com/page/tsdpl-silver-jubilee-scholarship-program"
+      }
+    ],
+    "level": "ITI, Diploma, MBBS or BDS (any year)",
+    "region": "All India",
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All"
+    ],
+    "gender_requirement": "All",
+    "min_marks_percent": 0,
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "link": "https://www.buddy4study.com/page/tsdpl-silver-jubilee-scholarship-program",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-30",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "eligibility": {
+      "description": "TSDPL supports eligible ITI/Diploma and MBBS/BDS students from families earning at most ₹5 lakh annually. Class 12 must have been completed in one of the programme's nine eligible locations; academic requirements differ by track.",
+      "minMarks": 0,
+      "maxIncome": 500000
     }
   }
 ]
