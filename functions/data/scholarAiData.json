@@ -2601,7 +2601,7 @@
     ],
     "education_level": "Class 11–12, ITI, polytechnic, general and professional degree studies",
     "field_of_study": "Regular post-matric studies at recognized government or government-aided institutions",
-    "income_limit": 252000,
+    "income_limit": 0,
     "deadline": "2026-12-31",
     "description": "Education assistance for wards of eligible beedi, cine, specified mine and mica workers with at least six months of service. Annual family income ceiling ₹2,52,000; first-attempt pass or promotion, regular recognized government/government-aided institution. Contract and home-based workers can qualify.",
     "apply_link": "https://scholarships.gov.in/Students",
@@ -2628,7 +2628,7 @@
       "Submit online before Dec 31 and track verification."
     ],
     "combinable_rules": "The current linked welfare guidelines allow other merit and welfare scholarships subject to applicable scheme rules.",
-    "manual_eligibility_notes": "Confirm qualifying parent occupation (beedi, cine, specified iron/manganese/chrome ore, limestone/dolomite or mica), at least six months service, recognized government/aided institution, regular studies, promotion or first-attempt pass, no repeat year or disallowed second course at same level. Professional course category and admissions rules determine amount.",
+    "manual_eligibility_notes": "Annual family income must be at most ₹2,52,000 (₹21,000/month); exact cap requires manual check because the card rounds non-integer lakh values. Confirm qualifying parent occupation (beedi, cine, specified iron/manganese/chrome ore, limestone/dolomite or mica), at least six months service, recognized government/aided institution, regular studies, promotion or first-attempt pass, no repeat year or disallowed second course at same level. Professional course category and admissions rules determine amount.",
     "groundingSources": [
       {
         "title": "Current NSP student deadline",
@@ -2664,7 +2664,7 @@
     "eligibility": {
       "description": "Education assistance for wards of eligible beedi, cine, specified mine and mica workers with at least six months of service. Annual family income ceiling ₹2,52,000; first-attempt pass or promotion, regular recognized government/government-aided institution. Contract and home-based workers can qualify.",
       "minMarks": 0,
-      "maxIncome": 252000
+      "maxIncome": 0
     }
   },
   {
