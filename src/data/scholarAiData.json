@@ -50,7 +50,7 @@
     "annual_amount_numeric": 0,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-30",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "required_documents": [
       "Class 12 marksheet and board-percentile eligibility (fresh applicants)",
@@ -135,7 +135,7 @@
     "annual_amount_numeric": 50000,
     "source_portal": "AICTE & National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-30",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "isNew": true,
     "publishedAt": "2026-10-15",
@@ -228,7 +228,7 @@
     "annual_amount_numeric": 50000,
     "source_portal": "National Scholarship Portal & AICTE",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-30",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "required_documents": [
       "UDID / Disability Certificate (≥ 40% disability issued by competent medical authority)",
@@ -487,7 +487,7 @@
     "annual_amount_numeric": 80000,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-30",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "required_documents": [
       "Valid North-East domicile certificate",
@@ -577,7 +577,7 @@
     "annual_amount_numeric": 0,
     "source_portal": "MahaDBT Official Portal (mahadbt.maharashtra.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-27",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "required_documents": [
       "Maharashtra Domicile Certificate",
@@ -653,7 +653,7 @@
     "annual_amount_numeric": 0,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-30",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "required_documents": [
       "Service certificate for serving personnel, or applicable PPO/discharge/death/disability/gallantry award proof",
@@ -951,7 +951,7 @@
     "annual_amount_numeric": 18000,
     "source_portal": "Buddy4Study (programme operator)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-28",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "isNew": true,
     "publishedAt": "2026-10-12",
@@ -1701,7 +1701,7 @@
     "annual_amount_numeric": 0,
     "source_portal": "Karnataka SSP Official Portal (ssp.postmatric.karnataka.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-30",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "required_documents": [
       "Aadhaar and Aadhaar-seeded bank account",
@@ -1727,7 +1727,7 @@
       "maxIncome": 0
     },
     "deadline_mode": "varies",
-    "manual_eligibility_notes": "Karnataka SSP post-matric deadlines by department (checked Dec 30): Minority Welfare Dec 30; Tribal, Backward Classes, Technical, Collegiate and Brahmin Development Board Dec 31; Social Welfare and Arya Vysya Jan 31; Medical Mar 31; AYUSH May 31. Disability Welfare closed Nov 30. Confirm current department and exact scheme in SSP."
+    "manual_eligibility_notes": "Karnataka SSP post-matric deadlines checked Dec 31: Minority Welfare extended to Jan 15; Tribal Welfare extended to Jan 31; Backward Classes, Technical, Collegiate and Brahmin Development Board Dec 31; Social Welfare and Arya Vysya Jan 31; Medical Mar 31; AYUSH May 31. Disability Welfare closed Nov 30. Confirm current department and exact scheme in SSP."
   },
   {
     "id": 23,
@@ -1763,7 +1763,7 @@
     "annual_amount_numeric": 150000,
     "source_portal": "National Scholarship Portal",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-30",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -1839,7 +1839,7 @@
     "annual_amount_numeric": 30000,
     "source_portal": "Buddy4Study (programme operator)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-28",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -1936,7 +1936,7 @@
     ],
     "combinable_rules": "Other Central, State or AICTE scholarships are not permitted. The official guidelines contain additional conditions.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-30",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -2019,7 +2019,7 @@
     ],
     "combinable_rules": "Check the provider’s terms regarding other awards.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-28",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -2319,7 +2319,7 @@
     ],
     "combinable_rules": "Check programme terms for other awards.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-28",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -2398,7 +2398,7 @@
     ],
     "combinable_rules": "No concurrent scholarship or stipend under the scheme guidelines.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-30",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -2482,7 +2482,7 @@
     ],
     "combinable_rules": "No concurrent scholarship or stipend under the scheme guidelines.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-30",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -2559,7 +2559,7 @@
     ],
     "combinable_rules": "Confirm programme terms on other financial assistance.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-29",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -2657,7 +2657,7 @@
     "annual_amount_numeric": 0,
     "link": "https://scholarships.gov.in/Students",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-30",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -2736,13 +2736,165 @@
     "annual_amount_numeric": 0,
     "link": "https://www.buddy4study.com/page/tsdpl-silver-jubilee-scholarship-program",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-30",
+    "last_verified_at": "2026-12-31",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
     "eligibility": {
       "description": "TSDPL supports eligible ITI/Diploma and MBBS/BDS students from families earning at most ₹5 lakh annually. Class 12 must have been completed in one of the programme's nine eligible locations; academic requirements differ by track.",
       "minMarks": 0,
+      "maxIncome": 500000
+    }
+  },
+  {
+    "id": 36,
+    "title": "Meghalaya Tribal Students’ Book Grant 2026-27",
+    "provider": "Government of Meghalaya, Directorate of Higher and Technical Education",
+    "category": "Government",
+    "provider_type": "State Government",
+    "eligible_courses": [
+      "Class 11",
+      "Class 12",
+      "Bachelors",
+      "Masters",
+      "Arts",
+      "Commerce",
+      "Science"
+    ],
+    "education_level": "Class XI to postgraduate (non-technical and non-vocational courses)",
+    "eligible_states": [
+      "Meghalaya"
+    ],
+    "eligible_categories": [
+      "ST"
+    ],
+    "min_marks_percent": 60,
+    "income_limit": 0,
+    "deadline": "2027-01-08",
+    "description": "Book-purchase assistance for permanent residents of Meghalaya belonging to eligible Scheduled Tribes, studying Class XI through postgraduate level, with at least 60% in the preceding examination. Vocational, engineering, medical and paramedical courses are excluded.",
+    "apply_link": "https://megedistrict.gov.in/directApply.do?serviceId=1397",
+    "official_source_url": "https://megeducation.gov.in/dhte/notices_and_circulars/2026/ADVT%20State%20Merit%2C%20Book%20Grant%2C%20Free%20studentship%2C%20PG.%2C%20Border%202026-27.pdf",
+    "source_portal": "Meghalaya e-District / Directorate of Higher and Technical Education",
+    "tags": [
+      "government",
+      "meghalaya",
+      "st",
+      "book-grant",
+      "verified"
+    ],
+    "amount_label": "Book grant; current award rate not stated in 2026–27 notice",
+    "required_documents": [
+      "Competent-authority certificate of eligible tribal status",
+      "Preceding examination marksheet",
+      "Confirm the current portal's residence, admission and other supporting-document requirements"
+    ],
+    "application_steps": [
+      "Use the official e-District application link from the current DHTE notice.",
+      "Provide a working personal email and complete the online form; attach the required readable scans.",
+      "Review every field and submit online by 8 January 2027; the notice does not require a hard copy."
+    ],
+    "combinable_rules": "Verify current restrictions on other funding with the Directorate; rules do not allow a further book grant for a changed course.",
+    "manual_eligibility_notes": "Check permanent Meghalaya residency and eligible tribe certificate, a regular recognized institution, prior aggregate marks at least 60%, no employment under government, and exact non-technical/non-vocational course. Selection is means-cum-merit and subject to funds. The current notice excludes engineering, medical and paramedical courses and covers Class XI through postgraduate studies; older published rates are not confirmed for this cycle. No current numeric income limit stated.",
+    "groundingSources": [
+      {
+        "title": "Official advertisement dated 2 December 2026",
+        "uri": "https://megeducation.gov.in/dhte/notices_and_circulars/2026/ADVT%20State%20Merit%2C%20Book%20Grant%2C%20Free%20studentship%2C%20PG.%2C%20Border%202026-27.pdf"
+      },
+      {
+        "title": "DHTE Book Grant rules",
+        "uri": "https://megeducation.gov.in/dhte/pages/schpostmatric-education.html"
+      }
+    ],
+    "level": "Class XI to postgraduate (non-technical and non-vocational courses)",
+    "region": "Meghalaya",
+    "field_of_study": "Class 11, Class 12, Bachelors, Masters, Arts, Commerce, Science",
+    "gender_requirement": "All",
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "link": "https://megedistrict.gov.in/directApply.do?serviceId=1397",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-31",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "eligibility": {
+      "description": "Book-purchase assistance for permanent residents of Meghalaya belonging to eligible Scheduled Tribes, studying Class XI through postgraduate level, with at least 60% in the preceding examination. Vocational, engineering, medical and paramedical courses are excluded.",
+      "minMarks": 60,
+      "maxIncome": 0
+    }
+  },
+  {
+    "id": 37,
+    "title": "TP Scholarship Program 2026-27",
+    "provider": "TP (formerly Teleperformance) India",
+    "category": "Private",
+    "provider_type": "Corporate CSR",
+    "eligible_courses": [
+      "Class 11",
+      "Class 12",
+      "Bachelors"
+    ],
+    "education_level": "Class XI–XII or undergraduate (any year)",
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All"
+    ],
+    "min_marks_percent": 60,
+    "income_limit": 500000,
+    "deadline": "2027-01-03",
+    "description": "TP's CSR scholarship provides fixed education assistance to eligible Class XI–XII students nationwide and undergraduates whose institution is in a location where TP has an office. Minimum 60% in the most recent class or semester and annual parental income at most ₹5 lakh.",
+    "apply_link": "https://www.buddy4study.com/page/teleperformance-scholarship",
+    "official_source_url": "https://www.buddy4study.com/article/tp-scholarship",
+    "source_portal": "Buddy4Study (programme operator)",
+    "tags": [
+      "private",
+      "merit",
+      "need-based",
+      "verified"
+    ],
+    "amount_label": "₹24,000 (Class XI–XII) or ₹30,000 (UG), fixed scholarship",
+    "required_documents": [
+      "Recent photograph and government-issued ID",
+      "School/college ID, admission proof or bonafide certificate",
+      "Latest class or semester marksheet and Class 10 (school) or Class 12 (UG) marksheet",
+      "Fee receipts and fee structure; UG bonafide showing annual fees and expenses",
+      "Family income proof and bank passbook",
+      "Applicable disability or transgender supporting documents"
+    ],
+    "application_steps": [
+      "Open the official programme page and choose the relevant school or undergraduate track.",
+      "Sign in or register with Buddy4Study, select Start Application, and complete the eligibility and application questions.",
+      "Upload requested documents, review the preview, and submit by 3 January 2027."
+    ],
+    "combinable_rules": "Confirm programme terms for concurrent awards; assistance covers educational expenses.",
+    "manual_eligibility_notes": "School students may be anywhere in India; UG applicants MUST study at a college/institute in an eligible TP office location (not a domicile requirement). Verify the location list on the operator form; location eligibility cannot be determined from an all-India profile. Children of TP and Buddy4Study employees are excluded. Preference for girls, PwD and transgender applicants; partner-NGO students are preferred at school level. Fixed award based on track; recurrence not stated, so no annual estimate.",
+    "groundingSources": [
+      {
+        "title": "Programme operator's revised deadline and criteria",
+        "uri": "https://www.buddy4study.com/article/tp-scholarship"
+      },
+      {
+        "title": "Programme application page",
+        "uri": "https://www.buddy4study.com/page/teleperformance-scholarship"
+      }
+    ],
+    "level": "Class XI–XII or undergraduate (any year)",
+    "region": "All India",
+    "field_of_study": "Class 11, Class 12, Bachelors",
+    "gender_requirement": "All",
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "link": "https://www.buddy4study.com/page/teleperformance-scholarship",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2026-12-31",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "eligibility": {
+      "description": "TP's CSR scholarship provides fixed education assistance to eligible Class XI–XII students nationwide and undergraduates whose institution is in a location where TP has an office. Minimum 60% in the most recent class or semester and annual parental income at most ₹5 lakh.",
+      "minMarks": 60,
       "maxIncome": 500000
     }
   }
