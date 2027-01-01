@@ -50,8 +50,8 @@
     "annual_amount_numeric": 0,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
-    "application_status": "Open",
+    "last_verified_at": "2027-01-01",
+    "application_status": "Closed",
     "required_documents": [
       "Class 12 marksheet and board-percentile eligibility (fresh applicants)",
       "Family Income Certificate (≤ ₹4.5 Lakh/year)",
@@ -76,7 +76,7 @@
       "minMarks": 0,
       "maxIncome": 450000
     },
-    "isExpired": false,
+    "isExpired": true,
     "manual_eligibility_notes": "Fresh: above the 80th percentile of successful Class XII board candidates in the relevant stream, NOT a fixed 80% marks cutoff; regular recognized degree, no diploma/distance course. Renewal: at least 50% annual examination marks and 75% attendance; check renewal-specific application window. NSP student page lists an earlier renewal deadline. Award ₹12,000/year for first 3 UG years; ₹20,000 at PG level and years 4–5 of eligible five-year professional courses; B.Tech/B.Engg year 4 ₹20,000. Income certificate for fresh applicants.",
     "groundingSources": [
       {
@@ -135,8 +135,8 @@
     "annual_amount_numeric": 50000,
     "source_portal": "AICTE & National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
-    "application_status": "Open",
+    "last_verified_at": "2027-01-01",
+    "application_status": "Closed",
     "isNew": true,
     "publishedAt": "2026-10-15",
     "required_documents": [
@@ -164,7 +164,7 @@
       "minMarks": 0,
       "maxIncome": 800000
     },
-    "isExpired": false,
+    "isExpired": true,
     "manual_eligibility_notes": "Fresh applicants: first year or lateral entry to second year of an AICTE-approved technical degree/diploma, maximum two girls per family. Guidelines do not prescribe a fixed minimum marks percentage. Renewal requires promotion and passing certificate; confirm admission-gap, award restrictions and selection rules in the linked programme guidelines.",
     "groundingSources": [
       {
@@ -228,8 +228,8 @@
     "annual_amount_numeric": 50000,
     "source_portal": "National Scholarship Portal & AICTE",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
-    "application_status": "Open",
+    "last_verified_at": "2027-01-01",
+    "application_status": "Closed",
     "required_documents": [
       "UDID / Disability Certificate (≥ 40% disability issued by competent medical authority)",
       "Family Income Certificate (≤ ₹8.0 Lakh/year)",
@@ -254,7 +254,7 @@
       "minMarks": 0,
       "maxIncome": 800000
     },
-    "isExpired": false,
+    "isExpired": true,
     "manual_eligibility_notes": "Fresh applicants: first year or lateral entry to second year of an AICTE-approved technical degree/diploma, disability at least 40%. Guidelines do not prescribe a fixed minimum marks percentage. Renewal requires promotion and passing certificate; confirm admission-gap, award restrictions and selection rules in the linked programme guidelines.",
     "groundingSources": [
       {
@@ -487,8 +487,8 @@
     "annual_amount_numeric": 80000,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
-    "application_status": "Open",
+    "last_verified_at": "2027-01-01",
+    "application_status": "Closed",
     "required_documents": [
       "Valid North-East domicile certificate",
       "Parents' annual income certificate",
@@ -511,7 +511,7 @@
       "minMarks": 0,
       "maxIncome": 0
     },
-    "isExpired": false,
+    "isExpired": true,
     "manual_eligibility_notes": "Strict parental income below ₹4,50,000 (not equal). No fixed 60% minimum in linked guidelines; selection uses Class 12 merit. Confirm NER domicile and Class 12 schooling, first regular/full-time UG degree, no management-quota admission, and eligible institution with AISHE code. Renewals require successful progression and annual application.",
     "groundingSources": [
       {
@@ -653,8 +653,8 @@
     "annual_amount_numeric": 0,
     "source_portal": "National Scholarship Portal (scholarships.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
-    "application_status": "Open",
+    "last_verified_at": "2027-01-01",
+    "application_status": "Closed",
     "required_documents": [
       "Service certificate for serving personnel, or applicable PPO/discharge/death/disability/gallantry award proof",
       "Minimum entry qualification marksheet",
@@ -677,7 +677,7 @@
       "minMarks": 0,
       "maxIncome": 0
     },
-    "isExpired": false,
+    "isExpired": true,
     "manual_eligibility_notes": "Verify exact service category, rank, ward/widow status and eligible first professional degree (Appendix I). Fresh 60% in entry qualification; renewal 50% annually. Second-year fresh applicants only if directly admitted via lateral entry. Maximum two children per family. No fixed income cap identified in the FAQ; check scheme specifications.",
     "groundingSources": [
       {
@@ -936,7 +936,7 @@
     "gender_requirement": "All",
     "min_marks_percent": 60,
     "income_limit": 400000,
-    "deadline": "2026-12-31",
+    "deadline": "2027-01-15",
     "description": "Tata Capital CSR support for Classes 11–12 and eligible general undergraduate, diploma and ITI students in recognized institutions. At least 60% in the preceding class, semester or academic year; parental income at most ₹4 lakh. Awards depend on actual tuition and marks.",
     "apply_link": "https://www.buddy4study.com/page/the-tata-capital-pankh-scholarship-programme",
     "official_source_url": "https://www.buddy4study.com/article/the-tata-capital-pankh-scholarship",
@@ -951,7 +951,7 @@
     "annual_amount_numeric": 18000,
     "source_portal": "Buddy4Study (programme operator)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
+    "last_verified_at": "2027-01-01",
     "application_status": "Open",
     "isNew": true,
     "publishedAt": "2026-10-12",
@@ -983,7 +983,7 @@
     "manual_eligibility_notes": "General graduation, diploma or ITI tracks; verify the exact institution/course, score-dependent fee reimbursement and employee-child exclusion. Do not assume professional engineering or medicine degree eligibility.",
     "groundingSources": [
       {
-        "title": "Programme operator update (26 December 2026)",
+        "title": "Programme operator deadline (rechecked 1 January 2027)",
         "uri": "https://www.buddy4study.com/article/the-tata-capital-pankh-scholarship"
       },
       {
@@ -1701,7 +1701,7 @@
     "annual_amount_numeric": 0,
     "source_portal": "Karnataka SSP Official Portal (ssp.postmatric.karnataka.gov.in)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
+    "last_verified_at": "2027-01-01",
     "application_status": "Open",
     "required_documents": [
       "Aadhaar and Aadhaar-seeded bank account",
@@ -1727,7 +1727,7 @@
       "maxIncome": 0
     },
     "deadline_mode": "varies",
-    "manual_eligibility_notes": "Karnataka SSP post-matric deadlines checked Dec 31: Minority Welfare extended to Jan 15; Tribal Welfare extended to Jan 31; Backward Classes, Technical, Collegiate and Brahmin Development Board Dec 31; Social Welfare and Arya Vysya Jan 31; Medical Mar 31; AYUSH May 31. Disability Welfare closed Nov 30. Confirm current department and exact scheme in SSP."
+    "manual_eligibility_notes": "Karnataka SSP post-matric deadlines checked Jan 1: Minority Welfare Jan 15; Social Welfare, Tribal Welfare, Brahmin Development Board (extended) and Arya Vysya Jan 31; Medical Mar 31; AYUSH May 31. Backward Classes, Technical and Collegiate Education closed Dec 31; Disability Welfare closed Nov 30. Confirm current department and exact scheme in SSP."
   },
   {
     "id": 23,
@@ -1763,9 +1763,9 @@
     "annual_amount_numeric": 150000,
     "source_portal": "National Scholarship Portal",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
-    "application_status": "Open",
-    "isExpired": false,
+    "last_verified_at": "2027-01-01",
+    "application_status": "Closed",
+    "isExpired": true,
     "isNew": true,
     "required_documents": [
       "Documents required by the eligible institution for NSP verification",
@@ -1839,9 +1839,9 @@
     "annual_amount_numeric": 30000,
     "source_portal": "Buddy4Study (programme operator)",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
-    "application_status": "Open",
-    "isExpired": false,
+    "last_verified_at": "2027-01-01",
+    "application_status": "Closed",
+    "isExpired": true,
     "isNew": true,
     "required_documents": [
       "Recent photograph and government ID or masked Aadhaar",
@@ -1936,9 +1936,9 @@
     ],
     "combinable_rules": "Other Central, State or AICTE scholarships are not permitted. The official guidelines contain additional conditions.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
-    "application_status": "Open",
-    "isExpired": false,
+    "last_verified_at": "2027-01-01",
+    "application_status": "Closed",
+    "isExpired": true,
     "isNew": true,
     "manual_eligibility_notes": "Verify qualifying hardship category, regular approved institution, merit and restrictions on other awards; no fixed marks cutoff is specified.",
     "groundingSources": [
@@ -2398,9 +2398,9 @@
     ],
     "combinable_rules": "No concurrent scholarship or stipend under the scheme guidelines.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
-    "application_status": "Open",
-    "isExpired": false,
+    "last_verified_at": "2027-01-01",
+    "application_status": "Closed",
+    "isExpired": true,
     "isNew": true,
     "manual_eligibility_notes": "Check recognized course, disability/UDID, at most two children with disabilities per family (twin exception), no repeat year, and detailed course exclusions. Employed applicants receive eligible fee reimbursement only if combined income meets cap. Award subject to available slots. No fixed academic marks cutoff in listed eligibility.",
     "groundingSources": [
@@ -2482,9 +2482,9 @@
     ],
     "combinable_rules": "No concurrent scholarship or stipend under the scheme guidelines.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
-    "application_status": "Open",
-    "isExpired": false,
+    "last_verified_at": "2027-01-01",
+    "application_status": "Closed",
+    "isExpired": true,
     "isNew": true,
     "manual_eligibility_notes": "Check the annexure of notified institutes before applying; distance, part-time and weekend study excluded. Individual may receive this component only once; at most two children with disabilities per family (twin exception). No repeat-year award. Additional eligible allowances may include books, maintenance and first-year assistive aids/computer reimbursement. No fixed academic marks cutoff stated.",
     "groundingSources": [
@@ -2555,15 +2555,15 @@
     "application_steps": [
       "Open the official programme page and sign in or register.",
       "Choose Apply Now then Start Application; check eligibility and upload the required documents.",
-      "Review the application and submit before 31 December 2026."
+      "Review and submit within the operator-confirmed application window; this cycle is now closed."
     ],
     "combinable_rules": "Confirm programme terms on other financial assistance.",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
-    "application_status": "Open",
-    "isExpired": false,
+    "last_verified_at": "2027-01-01",
+    "application_status": "Closed",
+    "isExpired": true,
     "isNew": true,
-    "manual_eligibility_notes": "Confirm board exam year (Class 10 passed in 2026 or Class 12 in 2025/2026), current admission, previous class marks, and source-specific terms. Preference for government school graduates, persons with disabilities, students from Northeast or aspirational districts. The award is one-time, not recurring; excluded from annual award estimates.",
+    "manual_eligibility_notes": "Confirm board exam year (Class 10 passed in 2026 or Class 12 in 2025/2026), current admission, previous class marks, and source-specific terms. Preference for government school graduates, persons with disabilities, students from Northeast or aspirational districts. The award is one-time, not recurring; excluded from annual award estimates. Current intake is closed as of Jan 1. Operator article now gives Dec 30 while the previously verified application page gave Dec 31; both dates have passed. The earlier recorded deadline is retained for history.",
     "groundingSources": [
       {
         "title": "Provider's current programme information",
@@ -2657,9 +2657,9 @@
     "annual_amount_numeric": 0,
     "link": "https://scholarships.gov.in/Students",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
-    "application_status": "Open",
-    "isExpired": false,
+    "last_verified_at": "2027-01-01",
+    "application_status": "Closed",
+    "isExpired": true,
     "isNew": true,
     "eligibility": {
       "description": "Education assistance for wards of eligible beedi, cine, specified mine and mica workers with at least six months of service. Annual family income ceiling ₹2,52,000; first-attempt pass or promotion, regular recognized government/government-aided institution. Contract and home-based workers can qualify.",
@@ -2736,7 +2736,7 @@
     "annual_amount_numeric": 0,
     "link": "https://www.buddy4study.com/page/tsdpl-silver-jubilee-scholarship-program",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
+    "last_verified_at": "2027-01-01",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -2888,7 +2888,7 @@
     "annual_amount_numeric": 0,
     "link": "https://www.buddy4study.com/page/teleperformance-scholarship",
     "verification_status": "Verified Source",
-    "last_verified_at": "2026-12-31",
+    "last_verified_at": "2027-01-01",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -2896,6 +2896,238 @@
       "description": "TP's CSR scholarship provides fixed education assistance to eligible Class XI–XII students nationwide and undergraduates whose institution is in a location where TP has an office. Minimum 60% in the most recent class or semester and annual parental income at most ₹5 lakh.",
       "minMarks": 60,
       "maxIncome": 500000
+    }
+  },
+  {
+    "id": 38,
+    "title": "Meghalaya Post Graduate Research Scholarship 2026-27",
+    "provider": "Government of Meghalaya, Directorate of Higher and Technical Education",
+    "category": "Government",
+    "provider_type": "State Government",
+    "eligible_courses": [
+      "PhD",
+      "M.Phil"
+    ],
+    "education_level": "M.Phil or Ph.D. research programme",
+    "eligible_states": [
+      "Meghalaya"
+    ],
+    "eligible_categories": [
+      "General",
+      "SC",
+      "ST"
+    ],
+    "min_marks_percent": 50,
+    "income_limit": 0,
+    "deadline": "2027-01-08",
+    "description": "State research scholarship for permanent Meghalaya residents in SC, ST or general categories enrolled in M.Phil or Ph.D. at a university or research institution, with at least 50% at master's level. The current advertisement invites fresh and renewal applications.",
+    "apply_link": "https://megedistrict.gov.in/directApply.do?serviceId=1367",
+    "official_source_url": "https://megeducation.gov.in/dhte/notices_and_circulars/2026/ADVT%20State%20Merit%2C%20Book%20Grant%2C%20Free%20studentship%2C%20PG.%2C%20Border%202026-27.pdf",
+    "source_portal": "Meghalaya e-District / Directorate of Higher and Technical Education",
+    "tags": [
+      "government",
+      "meghalaya",
+      "research",
+      "verified"
+    ],
+    "amount_label": "Research scholarship; current award rate not specified in notice",
+    "required_documents": [
+      "Master's qualification marksheet",
+      "Evidence of current research enrollment and institutional recommendation as required by the rules",
+      "Check the portal's applicable residency, category and other document requirements"
+    ],
+    "application_steps": [
+      "Use the linked Meghalaya e-District service for fresh or renewal applications.",
+      "Complete the online form with a functional email and attach clear scans; confirm institutional endorsement requirements.",
+      "Review and submit online by 8 January 2027; no hard copy is required by this notice."
+    ],
+    "combinable_rules": "Confirm applicable other-award and renewal conditions with the Directorate.",
+    "manual_eligibility_notes": "Verify permanent residency, exact category, current registration for M.Phil/Ph.D., master's result and applicable institutional recommendation. The published general scheme rules provide for selected subjects and may require a government service agreement; continuation depends on progress. Check current DHTE terms. No current income cap or amount specified.",
+    "groundingSources": [
+      {
+        "title": "Official advertisement dated 2 December 2026",
+        "uri": "https://megeducation.gov.in/dhte/notices_and_circulars/2026/ADVT%20State%20Merit%2C%20Book%20Grant%2C%20Free%20studentship%2C%20PG.%2C%20Border%202026-27.pdf"
+      },
+      {
+        "title": "DHTE general and research scholarship rules",
+        "uri": "https://megeducation.gov.in/dhte/pages/schstate-general.html"
+      }
+    ],
+    "level": "M.Phil or Ph.D. research programme",
+    "region": "Meghalaya",
+    "field_of_study": "PhD, M.Phil",
+    "gender_requirement": "All",
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "link": "https://megedistrict.gov.in/directApply.do?serviceId=1367",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2027-01-01",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "eligibility": {
+      "description": "State research scholarship for permanent Meghalaya residents in SC, ST or general categories enrolled in M.Phil or Ph.D. at a university or research institution, with at least 50% at master's level. The current advertisement invites fresh and renewal applications.",
+      "minMarks": 50,
+      "maxIncome": 0
+    }
+  },
+  {
+    "id": 39,
+    "title": "Protean e-Gov UG Scholarship Scheme 2026-27",
+    "provider": "Protean eGov Technologies Limited",
+    "category": "Private",
+    "provider_type": "Corporate CSR",
+    "eligible_courses": [
+      "Engineering",
+      "Bachelors",
+      "BCA"
+    ],
+    "education_level": "Full-time B.E./B.Tech. or BCA",
+    "field_of_study": "B.E./B.Tech. or BCA; listed computing and technology specializations",
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All"
+    ],
+    "min_marks_percent": 50,
+    "income_limit": 0,
+    "deadline": "2027-01-04",
+    "description": "CSR assistance up to ₹25,000 for one year for qualifying full-time B.E./B.Tech. or BCA students with eligible technology specializations. Family income must be strictly below ₹6 lakh a year; 50% minimum marks in applicable prior qualifications. Reimbursement is based on documented actual expenses.",
+    "apply_link": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1821/Protean-eGov-Technologies",
+    "official_source_url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/resources/35/1821_2.html",
+    "source_portal": "Vidyasaarathi (Protean's own scholarship portal)",
+    "tags": [
+      "private",
+      "verified",
+      "technology",
+      "need-based",
+      "csr"
+    ],
+    "amount_label": "Up to ₹25,000 for one year, at actual eligible expenses",
+    "required_documents": [
+      "Address and identity proof",
+      "Class 12 and applicable previous academic or qualifying marksheets",
+      "Admission confirmation and bonafide certificate",
+      "College fee receipts",
+      "Recent income certificate and student's bank passbook"
+    ],
+    "application_steps": [
+      "Use the official UG programme registration link; existing users sign in to Vidyasaarathi.",
+      "Select the 2026–27 undergraduate scheme for new applicants, not the separate renewal track.",
+      "Complete the eligibility and application details, attach clear documents in supported formats, review and submit by 4 January 2027."
+    ],
+    "combinable_rules": "The provider declaration excludes students who have received or are receiving scholarship financial support from other providers. Confirm eligibility before applying.",
+    "manual_eligibility_notes": "Strict family income < ₹6,00,000 (not ≤). Check at least 50% in applicable Class 12 or diploma qualifications and previous academic year. The provider lists B.E./B.Tech. or BCA and specializations such as software development, data science, blockchain, fintech, full-stack, Java, AI, cloud/virtualization, IoT and robotics. Employees and their children excluded; branch proximity is a preference, not a blanket domicile requirement. Active bank account required. The award may be paid directly to the institution; not guaranteed or recurring. New intake, not renewal.",
+    "groundingSources": [
+      {
+        "title": "Protean's official current-year programme criteria",
+        "uri": "https://www.vidyasaarathi.co.in/Vidyasaarathi/resources/35/1821_2.html"
+      },
+      {
+        "title": "Programme-specific public registration route",
+        "uri": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1821/Protean-eGov-Technologies"
+      },
+      {
+        "title": "Provider scholarship directory",
+        "uri": "https://www.vidyasaarathi.co.in/Vidyasaarathi/scholarship"
+      }
+    ],
+    "level": "Full-time B.E./B.Tech. or BCA",
+    "region": "All India",
+    "gender_requirement": "All",
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "link": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1821/Protean-eGov-Technologies",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2027-01-01",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "eligibility": {
+      "description": "CSR assistance up to ₹25,000 for one year for qualifying full-time B.E./B.Tech. or BCA students with eligible technology specializations. Family income must be strictly below ₹6 lakh a year; 50% minimum marks in applicable prior qualifications. Reimbursement is based on documented actual expenses.",
+      "minMarks": 50,
+      "maxIncome": 0
+    }
+  },
+  {
+    "id": 40,
+    "title": "Protean e-Gov PG Scholarship Scheme 2026-27",
+    "provider": "Protean eGov Technologies Limited",
+    "category": "Private",
+    "provider_type": "Corporate CSR",
+    "eligible_courses": [
+      "Masters",
+      "Engineering",
+      "MCA",
+      "MBA"
+    ],
+    "education_level": "Full-time M.Tech, MCA, M.Sc. IT or MBA (Technology/IT)",
+    "field_of_study": "M.Tech, MCA, M.Sc. IT or MBA (Technology/IT); listed computing and technology specializations",
+    "eligible_states": [
+      "All India"
+    ],
+    "eligible_categories": [
+      "All"
+    ],
+    "min_marks_percent": 50,
+    "income_limit": 0,
+    "deadline": "2027-01-04",
+    "description": "CSR assistance up to ₹30,000 for one year for qualifying full-time M.Tech, MCA, M.Sc. IT or MBA (Technology/IT) students with eligible technology specializations. Family income must be strictly below ₹6 lakh a year; 50% minimum marks in applicable prior qualifications. Reimbursement is based on documented actual expenses.",
+    "apply_link": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1820/Protean-eGov-Technologies",
+    "official_source_url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/resources/35/1820_2.html",
+    "source_portal": "Vidyasaarathi (Protean's own scholarship portal)",
+    "tags": [
+      "private",
+      "verified",
+      "technology",
+      "need-based",
+      "csr"
+    ],
+    "amount_label": "Up to ₹30,000 for one year, at actual eligible expenses",
+    "required_documents": [
+      "Address and identity proof",
+      "Class 12 and applicable previous academic or qualifying marksheets",
+      "Admission confirmation and bonafide certificate",
+      "College fee receipts",
+      "Recent income certificate and student's bank passbook"
+    ],
+    "application_steps": [
+      "Use the official PG programme registration link; existing users sign in to Vidyasaarathi.",
+      "Select the 2026–27 postgraduate scheme for new applicants, not the separate renewal track.",
+      "Complete the eligibility and application details, attach clear documents in supported formats, review and submit by 4 January 2027."
+    ],
+    "combinable_rules": "The provider declaration excludes students who have received or are receiving scholarship financial support from other providers. Confirm eligibility before applying.",
+    "manual_eligibility_notes": "Strict family income < ₹6,00,000 (not ≤). Check at least 50% in applicable Class 12, diploma and graduation qualifications and previous academic year. The provider lists M.Tech, MCA, M.Sc. IT or MBA (Technology/IT) and specializations such as software development, data science, blockchain, fintech, full-stack, Java, AI, cloud/virtualization, IoT and robotics. Employees and their children excluded; branch proximity is a preference, not a blanket domicile requirement. Active bank account required. The award may be paid directly to the institution; not guaranteed or recurring. New intake, not renewal.",
+    "groundingSources": [
+      {
+        "title": "Protean's official current-year programme criteria",
+        "uri": "https://www.vidyasaarathi.co.in/Vidyasaarathi/resources/35/1820_2.html"
+      },
+      {
+        "title": "Programme-specific public registration route",
+        "uri": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1820/Protean-eGov-Technologies"
+      },
+      {
+        "title": "Provider scholarship directory",
+        "uri": "https://www.vidyasaarathi.co.in/Vidyasaarathi/scholarship"
+      }
+    ],
+    "level": "Full-time M.Tech, MCA, M.Sc. IT or MBA (Technology/IT)",
+    "region": "All India",
+    "gender_requirement": "All",
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "link": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1820/Protean-eGov-Technologies",
+    "verification_status": "Verified Source",
+    "last_verified_at": "2027-01-01",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "eligibility": {
+      "description": "CSR assistance up to ₹30,000 for one year for qualifying full-time M.Tech, MCA, M.Sc. IT or MBA (Technology/IT) students with eligible technology specializations. Family income must be strictly below ₹6 lakh a year; 50% minimum marks in applicable prior qualifications. Reimbursement is based on documented actual expenses.",
+      "minMarks": 50,
+      "maxIncome": 0
     }
   }
 ]
