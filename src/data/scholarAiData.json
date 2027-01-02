@@ -2736,7 +2736,7 @@
     "annual_amount_numeric": 0,
     "link": "https://www.buddy4study.com/page/tsdpl-silver-jubilee-scholarship-program",
     "verification_status": "Verified Source",
-    "last_verified_at": "2027-01-01",
+    "last_verified_at": "2027-01-02",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -2888,7 +2888,7 @@
     "annual_amount_numeric": 0,
     "link": "https://www.buddy4study.com/page/teleperformance-scholarship",
     "verification_status": "Verified Source",
-    "last_verified_at": "2027-01-01",
+    "last_verified_at": "2027-01-02",
     "application_status": "Open",
     "isExpired": false,
     "isNew": true,
@@ -3127,6 +3127,347 @@
     "eligibility": {
       "description": "CSR assistance up to ₹30,000 for one year for qualifying full-time M.Tech, MCA, M.Sc. IT or MBA (Technology/IT) students with eligible technology specializations. Family income must be strictly below ₹6 lakh a year; 50% minimum marks in applicable prior qualifications. Reimbursement is based on documented actual expenses.",
       "minMarks": 50,
+      "maxIncome": 0
+    }
+  },
+  {
+    "id": 41,
+    "title": "PHINIA Aspire Scholarship Program 2026-27",
+    "provider": "PHINIA Delphi India Private Limited",
+    "category": "Private",
+    "provider_type": "Corporate CSR",
+    "eligible_courses": [
+      "Engineering"
+    ],
+    "education_level": "First-year B.Tech.",
+    "academic_years": [
+      "1st Year"
+    ],
+    "eligible_states": [
+      "Haryana"
+    ],
+    "eligible_categories": [
+      "All"
+    ],
+    "min_marks_percent": 60,
+    "income_limit": 800000,
+    "deadline": "2027-01-20",
+    "description": "Fee reimbursement for Haryana-domiciled first-year B.Tech. students at institutions in the top 100 of the NIRF 2025 Engineering ranking. Class 12 marks must be at least 60%; annual parental income must not exceed ₹8 lakh. Selected scholars receive ₹1.5 lakh per year, subject to programme terms.",
+    "apply_link": "https://www.buddy4study.com/page/phinia-aspire-scholarship-program",
+    "official_source_url": "https://www.buddy4study.com/page/phinia-aspire-scholarship-program",
+    "source_portal": "Buddy4Study (programme operator)",
+    "tags": [
+      "private",
+      "csr",
+      "engineering",
+      "haryana",
+      "merit",
+      "verified"
+    ],
+    "amount": 150000,
+    "amount_label": "₹1,50,000 per year for fee reimbursement; renewal conditional",
+    "required_documents": [
+      "Class 12 marksheet and Haryana domicile proof",
+      "First-year B.Tech. enrolment proof",
+      "Parental income proof",
+      "Current academic-year fee structure and receipts",
+      "Applicant bank passbook or cancelled cheque",
+      "Declaration of no other scholarship; applicable disability, single-parent or orphan documentation"
+    ],
+    "application_steps": [
+      "Open the programme page and choose Apply Now.",
+      "Sign in or register with Buddy4Study; open the current scholarship application.",
+      "Complete the form, upload the requested documents, and review the preview before submitting by the deadline."
+    ],
+    "combinable_rules": "Applicants must not receive another government or private scholarship.",
+    "manual_eligibility_notes": "Check Haryana domicile, first-year B.Tech., exact NIRF 2025 Engineering top-100 ranking, and Class 12 marks (not current semester marks). Children of PHINIA, Buddy4Study India Foundation and affiliate employees or contractual employees are excluded. Single-parent, orphan and disabled students receive preference. Renewal up to four years is subject to renewal criteria, funding and PHINIA approval.",
+    "groundingSources": [
+      {
+        "title": "Current programme and active application",
+        "uri": "https://www.buddy4study.com/page/phinia-aspire-scholarship-program"
+      },
+      {
+        "title": "Programme operator announcement",
+        "uri": "https://in.linkedin.com/company/buddy4study-com/"
+      }
+    ],
+    "level": "First-year B.Tech.",
+    "region": "Haryana",
+    "field_of_study": "Engineering",
+    "gender_requirement": "All",
+    "link": "https://www.buddy4study.com/page/phinia-aspire-scholarship-program",
+    "annual_amount_numeric": 150000,
+    "verification_status": "Verified Source",
+    "last_verified_at": "2027-01-02",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "eligibility": {
+      "description": "Fee reimbursement for Haryana-domiciled first-year B.Tech. students at institutions in the top 100 of the NIRF 2025 Engineering ranking. Class 12 marks must be at least 60%; annual parental income must not exceed ₹8 lakh. Selected scholars receive ₹1.5 lakh per year, subject to programme terms.",
+      "minMarks": 60,
+      "maxIncome": 800000
+    }
+  },
+  {
+    "id": 42,
+    "title": "Covestro Kind Circle Scholarship for Meritorious Students 2026-27",
+    "provider": "Covestro Kind Circle",
+    "category": "Private",
+    "provider_type": "Corporate CSR",
+    "eligible_courses": [
+      "Class 11",
+      "Class 12",
+      "Engineering",
+      "Bachelors",
+      "Science",
+      "Medical",
+      "Pharmacy",
+      "Nursing",
+      "Architecture",
+      "Agriculture"
+    ],
+    "education_level": "Class XI–XII Science or Mathematics; eligible STEM and professional/technical UG",
+    "eligible_states": [
+      "Gujarat"
+    ],
+    "eligible_categories": [
+      "All"
+    ],
+    "min_marks_percent": 50,
+    "income_limit": 700000,
+    "deadline": "2027-01-10",
+    "description": "One-time assistance for Gujarat residents studying science or mathematics in Classes XI–XII or eligible STEM and professional/technical undergraduate programmes. Minimum 50% in preceding class or semester; annual family income at most ₹7 lakh. Award varies by course.",
+    "apply_link": "https://www.buddy4study.com/page/covestro-kind-circle-scholarship-for-meritorious-students",
+    "official_source_url": "https://www.buddy4study.com/page/covestro-kind-circle-scholarship-for-meritorious-students",
+    "source_portal": "Buddy4Study (programme operator)",
+    "tags": [
+      "private",
+      "csr",
+      "gujarat",
+      "merit",
+      "stem",
+      "verified"
+    ],
+    "amount_label": "One-time: up to ₹25,000 (school), ₹36,000 (general STEM UG) or ₹75,000 (professional/technical UG)",
+    "required_documents": [
+      "Recent photograph and government identity proof",
+      "Gujarat residence or domicile proof",
+      "Previous marksheet and current admission proof/institutional ID",
+      "Parental income proof and current fees/fee structure where applicable",
+      "Applicant bank details and applicable single-parent/orphan documentation"
+    ],
+    "application_steps": [
+      "Open the programme page and choose Apply Now.",
+      "Sign in or register with Buddy4Study; open the current scholarship application.",
+      "Complete the form, upload the requested documents, and review the preview before submitting by the deadline."
+    ],
+    "combinable_rules": "Confirm restrictions on concurrent awards under the current operator terms before accepting an award.",
+    "manual_eligibility_notes": "Verify Gujarat residence (not merely place of study), science/maths subject at school level or eligible UG course, and exact fee-related requirements. Bharuch/Ankleshwar students, female students, second-year or higher engineering students (especially chemical/environmental engineering), single-parent and orphan applicants receive preference, not blanket eligibility restrictions. The live operator programme has an active Apply Now button and 10 January 2027 deadline; an older Hindi article stated 7 January. This is not an annual award.",
+    "groundingSources": [
+      {
+        "title": "Current operator programme and application deadline",
+        "uri": "https://www.buddy4study.com/page/covestro-kind-circle-scholarship-for-meritorious-students"
+      },
+      {
+        "title": "Operator's earlier Hindi programme article; check current application page for updated date",
+        "uri": "https://hindi.buddy4study.com/covestro-kind-circle-scholarship"
+      }
+    ],
+    "level": "Class XI–XII Science or Mathematics; eligible STEM and professional/technical UG",
+    "region": "Gujarat",
+    "field_of_study": "Class 11, Class 12, Engineering, Bachelors, Science, Medical, Pharmacy, Nursing, Architecture, Agriculture",
+    "gender_requirement": "All",
+    "link": "https://www.buddy4study.com/page/covestro-kind-circle-scholarship-for-meritorious-students",
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "verification_status": "Verified Source",
+    "last_verified_at": "2027-01-02",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "eligibility": {
+      "description": "One-time assistance for Gujarat residents studying science or mathematics in Classes XI–XII or eligible STEM and professional/technical undergraduate programmes. Minimum 50% in preceding class or semester; annual family income at most ₹7 lakh. Award varies by course.",
+      "minMarks": 50,
+      "maxIncome": 700000
+    }
+  },
+  {
+    "id": 43,
+    "title": "Haryana Post-Matric Scholarship for SC Students 2026-27",
+    "provider": "Government of Haryana, SEWA Department / Ministry of Social Justice and Empowerment",
+    "category": "Government",
+    "provider_type": "State Government",
+    "eligible_courses": [
+      "Class 11",
+      "Class 12",
+      "Bachelors",
+      "Masters",
+      "Diploma",
+      "Engineering",
+      "Medical",
+      "Pharmacy",
+      "PhD"
+    ],
+    "education_level": "Recognized post-matric and post-secondary courses",
+    "eligible_states": [
+      "Haryana"
+    ],
+    "eligible_categories": [
+      "SC"
+    ],
+    "min_marks_percent": 0,
+    "income_limit": 0,
+    "deadline": "2027-01-31",
+    "description": "Haryana-domiciled Scheduled Caste students in recognized post-matric courses can apply for fresh or renewal assistance via NSP. The scheme assists with eligible compulsory non-refundable fees and academic allowance. Consult the current income and course-specific rules.",
+    "apply_link": "https://scholarships.gov.in/Students",
+    "official_source_url": "https://scholarships.gov.in/allschemesdomicile?stateidschems=78",
+    "source_portal": "National Scholarship Portal (NSP), Haryana SEWA",
+    "tags": [
+      "government",
+      "state",
+      "haryana",
+      "sc",
+      "post-matric",
+      "nsp",
+      "verified"
+    ],
+    "amount_label": "Eligible compulsory fees and academic allowance; amount varies by course and rules",
+    "required_documents": [
+      "Parivar Pehchan Patra (PPP) and domicile proof",
+      "Aadhaar, income and caste certificates",
+      "Matriculation DMC and last passed exam marksheet",
+      "Institute Nodal Officer-verified fee structure",
+      "Applicant Aadhaar-seeded bank account details and undertaking"
+    ],
+    "application_steps": [
+      "Use the NSP student services page for OTR and sign in using your OTR ID.",
+      "Choose Haryana Post Matric Scholarship for SC Students, or its renewal as applicable; fill in information and upload required files.",
+      "Review and submit the student application before 31 January 2027; track institutional verification separately."
+    ],
+    "combinable_rules": "Confirm with the scheme rules whether any other award may be received; do not assume fee reimbursement can be combined.",
+    "manual_eligibility_notes": "Confirm Haryana domicile, SC certificate, institution/course recognition and the current income criterion. Ministry guidance cites not exceeding ₹2.5 lakh; the Haryana department's older eligibility page says less than ₹2.5 lakh. Check the current application rule for the exact boundary rather than auto-matching income. Current notice confirms both fresh and renewal intake; separate verification deadlines are not student deadlines.",
+    "groundingSources": [
+      {
+        "title": "NSP Haryana current student application status",
+        "uri": "https://scholarships.gov.in/allschemesdomicile?stateidschems=78"
+      },
+      {
+        "title": "Haryana government 1 October 2026 notice",
+        "uri": "https://prms.prharyana.gov.in/press-release/8033"
+      },
+      {
+        "title": "Haryana SC scheme details",
+        "uri": "https://sewa.haryana.gov.in/post-matric-scholarship-scheme-for-sc-students-2/"
+      },
+      {
+        "title": "NSP Haryana application FAQ and documents",
+        "uri": "https://scholarships.gov.in/public/FAQ/FAQs_3099.pdf"
+      },
+      {
+        "title": "Central ministry programme guidelines",
+        "uri": "https://socialjustice.gov.in/schemes/25"
+      }
+    ],
+    "level": "Recognized post-matric and post-secondary courses",
+    "region": "Haryana",
+    "field_of_study": "Class 11, Class 12, Bachelors, Masters, Diploma, Engineering, Medical, Pharmacy, PhD",
+    "gender_requirement": "All",
+    "link": "https://scholarships.gov.in/Students",
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "verification_status": "Verified Source",
+    "last_verified_at": "2027-01-02",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "eligibility": {
+      "description": "Haryana-domiciled Scheduled Caste students in recognized post-matric courses can apply for fresh or renewal assistance via NSP. The scheme assists with eligible compulsory non-refundable fees and academic allowance. Consult the current income and course-specific rules.",
+      "minMarks": 0,
+      "maxIncome": 0
+    }
+  },
+  {
+    "id": 44,
+    "title": "Himachal Pradesh Technical Education Scholarship – Degree Level 2026-27",
+    "provider": "Government of Himachal Pradesh, Directorate of Technical Education",
+    "category": "Government",
+    "provider_type": "State Government",
+    "eligible_courses": [
+      "Engineering",
+      "Bachelors",
+      "Architecture"
+    ],
+    "education_level": "Recognized technical degree courses",
+    "eligible_states": [
+      "Himachal Pradesh"
+    ],
+    "eligible_categories": [
+      "All"
+    ],
+    "min_marks_percent": 0,
+    "income_limit": 0,
+    "deadline": "2027-01-05",
+    "description": "Technical education scholarship for bona fide Himachal Pradesh students studying eligible recognized engineering or technical degree courses in India. Selection and category-specific award criteria are specified by the technical education directorate; check the scheme before applying.",
+    "apply_link": "https://scholarships.gov.in/Students",
+    "official_source_url": "https://scholarships.gov.in/allschemesdomicile?stateidschems=63",
+    "source_portal": "National Scholarship Portal (NSP), Himachal Pradesh Technical Education",
+    "tags": [
+      "government",
+      "state",
+      "himachal-pradesh",
+      "engineering",
+      "technical",
+      "nsp",
+      "verified"
+    ],
+    "amount_label": "Category- and scheme-dependent award; confirm current rate",
+    "required_documents": [
+      "Valid Aadhaar or applicable enrolment ID",
+      "Himachal Pradesh bona fide residence documentation",
+      "Current institution, qualifying academic and applicable category documents",
+      "Applicant bank details and prescribed income certificate if required for the merit-cum-poverty category",
+      "Scheme-specific documents confirmed by institution"
+    ],
+    "application_steps": [
+      "Open the NSP student services page and register for OTR or use existing OTR credentials.",
+      "Select Technical Education Scholarship Scheme for Degree Level – Himachal Pradesh, not the separate diploma/ITI scheme; fill the current form and attach documents.",
+      "Submit by 5 January 2027 and follow the institution's verification and document instructions."
+    ],
+    "combinable_rules": "The programme rules exclude beneficiaries of another scholarship; confirm applicability with the Directorate.",
+    "manual_eligibility_notes": "Confirm bona fide Himachali status, eligible recognized technical degree/course and current category, merit and poverty-cum-brilliance criteria. General-category merit selection differs from SC/ST award eligibility. The official current window specifies degree-level only; the older rules also describe other programs. No universal numeric cutoff or current award rate is asserted. Check the institute-specific documentation and renewal rules.",
+    "groundingSources": [
+      {
+        "title": "NSP current student application deadline",
+        "uri": "https://scholarships.gov.in/allschemesdomicile?stateidschems=63"
+      },
+      {
+        "title": "Technical education degree scheme specifications",
+        "uri": "https://scholarships.gov.in/public/schemeGuidelines/HP_state_scheme/Guidelines_3051.pdf"
+      },
+      {
+        "title": "Himachal Pradesh technical education FAQ",
+        "uri": "https://scholarships.gov.in/public/schemeGuidelines/HP_state_scheme/FAQ_3051.pdf"
+      },
+      {
+        "title": "Department degree-level programme notification",
+        "uri": "https://techedu.hp.gov.in/?q=node%2F2377"
+      }
+    ],
+    "level": "Recognized technical degree courses",
+    "region": "Himachal Pradesh",
+    "field_of_study": "Engineering, Bachelors, Architecture",
+    "gender_requirement": "All",
+    "link": "https://scholarships.gov.in/Students",
+    "amount": 0,
+    "annual_amount_numeric": 0,
+    "verification_status": "Verified Source",
+    "last_verified_at": "2027-01-02",
+    "application_status": "Open",
+    "isExpired": false,
+    "isNew": true,
+    "eligibility": {
+      "description": "Technical education scholarship for bona fide Himachal Pradesh students studying eligible recognized engineering or technical degree courses in India. Selection and category-specific award criteria are specified by the technical education directorate; check the scheme before applying.",
+      "minMarks": 0,
       "maxIncome": 0
     }
   }
